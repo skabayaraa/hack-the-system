@@ -1,6 +1,6 @@
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap");
 :root{
-  --bg:#CFE7FA; --card:#fff; --line:#c9dcec; --ink:#13263a; --ink2:#3d5266; --muted:#6a7d90; --grid:#e6eef6;
+  --bg:#0B2363; --card:#fff; --line:#c9dcec; --ink:#13263a; --ink2:#3d5266; --muted:#6a7d90; --grid:#e6eef6;
   /* хугацааны шугам (шалгасан палитр) */
   --state:#2a6fb5; --private:#1a9a8a; --overlap:#d9483b;
   /* эрсдэлийн түвшин */
@@ -8,7 +8,7 @@
   --r:14px;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 "Montserrat","Segoe UI",system-ui,sans-serif}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 h1,h2,h3{margin:0;line-height:1.25}
 .muted{color:var(--muted)}
@@ -130,3 +130,13 @@ body.staff .who .id{font-size:14px;white-space:normal}
 body.staff .why{font-size:15px}
 @media (max-width:1100px){body.staff .cands{grid-template-columns:repeat(3,340px)}}
 .tl .lbl.sm{font-size:11px}
+
+/* гүн цэнхэр суурь дээрх картын гаднах текст */
+.title h1{color:#fff}
+.title p{color:#c9d6f2}
+.legend{background:#fff;border-radius:12px;padding:10px 16px;color:var(--ink2)}
+.demo-note{background:#ffffff14;border:1px solid #ffffff33;color:#dfe7f8}
+.privacy-bar{margin:0 0 12px;font-size:14px;font-weight:600;color:#0d2236;background:#e8f1fb;border-radius:10px;padding:8px 12px}
+.foot{color:#b8c6e6}
+.login{border-color:#ffffff33}
+dialog{font-family:"Montserrat","Segoe UI",system-ui,sans-serif}

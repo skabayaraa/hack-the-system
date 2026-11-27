@@ -1,6 +1,6 @@
 "use strict";
-// Өгөгдлийг серверээс авна: олон нийтэд /api/vacancy (далдалсан), ажилтанд /api/vacancy/unlock (кодоор, далдлалгүй).
-// Бүтэн хувилбар зөвхөн санах ойд — хуудсыг шинэчлэхэд дахин далдлагдана.
+// Өгөгдлийг серверээс авна: олон нийтэд /api/vacancy (нууцалсан), ажилтанд /api/vacancy/unlock (кодоор, нууцлалгүй).
+// Бүтэн хувилбар зөвхөн санах ойд — хуудсыг шинэчлэхэд дахин нууцлагдана.
 let D = null;
 
 const TYPE = {
@@ -133,8 +133,9 @@ function render() {
   const staff = !D.masked;
   document.body.classList.toggle("staff", staff);
   $("staffBar").hidden = !staff;
+  $("privBar").hidden = staff;
   $("loginT").textContent = staff ? "Гарах" : "Ажилтны нэвтрэх";
-  $("loginS").textContent = staff ? "Ажилтны горим — дахин далдлах" : "Нэвтэрвэл далдлалгүй дэлгэрэнгүй мэдээлэл харагдана";
+  $("loginS").textContent = staff ? "Ажилтны горим — дахин нууцлах" : "Нэвтэрвэл нууцлалгүй дэлгэрэнгүй мэдээлэл харагдана";
   $("vacT").textContent = D.vacancy.title;
   $("post").textContent = D.vacancy.post;
   $("duties").replaceChildren(...D.vacancy.duties.map((d) => el("li", { text: d })));

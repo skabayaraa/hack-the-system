@@ -210,7 +210,10 @@ function tabSummary(c, el) {
     h("div", { class: "row" }, priorityChip(c)),
     c.signals.length ? h("ul", { class: "found" }, c.signals.map((s) => h("li", { class: s.severity === "Нягтлах шаардлагатай" ? "check" : "" }, s.title))) : null,
     conf && conf.decision === "reject" ? h("p", { class: "err" }, "Мэдээллийн тохирлыг ахлах шинжээч татгалзсан тул эдгээрийг энэ нэр дэвшигчид хамааруулахгүй.") : null,
-    h("h3", { style: "margin-top:12px" }, "Гол дүгнэлт"), h("ul", {}, c.summary.map((s) => h("li", {}, s))));
+    h("h3", { style: "margin-top:12px" }, "Гол дүгнэлт"), h("ul", {}, c.summary.map((s) => h("li", {}, s))),
+    c.nextSteps ? h("h3", { style: "margin-top:12px" }, "Шинжээчийн дараагийн алхам") : null,
+    c.nextSteps ? h("ol", { class: "steps" }, c.nextSteps.map((s) => h("li", {}, s))) : null,
+    h("p", { class: "small muted", style: "margin-top:10px" }, "Анхаарах тэмдэг нь зөрчил гэсэн үг биш. Нэр дэвшигчийн тайлбарыг сонссоны дараа эрх бүхий албан тушаалтан шийднэ."));
   el.append(big);
   if (c.companies && c.companies.length)
     el.append(h("section", { class: "card" }, h("h2", {}, "Эзэмшлийн сүлжээ"),
@@ -252,6 +255,7 @@ function tabSignals(c, el) {
         chip(s.severity, s.severity === "Нягтлах шаардлагатай" ? "check" : "warn")),
       h("div", { class: "basis " + (s.basis === "Бүртгэлээр нотлогдсон" ? "ok" : "hint") }, s.basis),
       h("div", { class: "q" }, s.question),
+      s.recommendation ? h("div", { class: "rec" }, h("strong", {}, "Зөвлөмж: "), s.recommendation) : null,
       h("ul", {}, s.items.map((i) => h("li", { class: i.hint ? "hint" : "" }, i.text))),
       dec ? h("p", { class: "small" }, chip("Шийдвэр: " + dec.decision, dec.decision === "Зөрчил нотлогдсон" ? "check" : "ok"),
         ` ${dec.by} · ${dec.at.replace("T", " ")}${dec.note ? " — " + dec.note : ""}`) : null);

@@ -39,6 +39,16 @@ NOM = {"spouse": "эхнэр/нөхөр", "sibling": "ах/эгч/дүү", "chil
 GEN = {"spouse": "эхнэр/нөхрийн", "sibling": "ах/эгч/дүүгийн", "child": "хүүхдийн", "parent": "эцэг/эхийн"}
 CLOSE = {"spouse", "sibling", "child", "parent"}
 
+# Илэрсэн зүйл бүрт шинжээчийн хийх дараагийн алхам (зөвлөмж). Яллах биш — нягтлах арга.
+RECOMMEND = {
+    "sector_overlap": "Нэр дэвшигчээс компанийн оролцоо, удирдлагын үүргээ хэрхэн зохицуулах (татгалзах, итгэмжлэлд шилжүүлэх) төлөвлөгөө авах.",
+    "pre_nomination_transfer": "Шилжүүлгийн гэрээ, төлбөр бодитоор хийгдсэн эсэх, шилжүүлэн авагчтай ямар холбоотойг тодруулах.",
+    "round_trip": "Түр эзэмшигчтэй хийсэн гэрээ, эзэмшлээ эргүүлэн авсан шалтгааныг нэр дэвшигчээр тайлбарлуулах.",
+    "declaration_gap": "Ашиг сонирхлын мэдүүлгийг нөхөж, шинэчлэн гаргуулахыг АТГ-аар дамжуулан хүсэх.",
+    "new_entity": "Шинэ компанийн үйл ажиллагаа, төрийн байгууллагатай байгуулсан гэрээ, тендерийг шалгах.",
+    "opendata_hint": "Холбоо бодит эсэхийг ураг төрлийн бүртгэл эсвэл нэр дэвшигчийн тайлбараар батлах; батлагдахаас өмнө дүгнэлтэд ашиглахгүй.",
+}
+
 SIGNAL_META = {
     "sector_overlap": ("Албан тушаалын салбартай давхцал",
                        "Холбогдох компани энэ албан тушаалын хариуцах салбарт үйл ажиллагаа явуулдаг уу?"),
@@ -543,6 +553,7 @@ def assess(pid, pos, D, cfg):
         signals.append({"key": k, "title": title, "question": question, "strength": round(s["strength"], 2),
                         "severity": "Нягтлах шаардлагатай" if s["strength"] >= S["check_required"] else "Анхаарах",
                         "basis": "Нотлогдоогүй таамаг" if all(hints) else "Хэсэгчлэн нотлогдсон" if any(hints) else "Бүртгэлээр нотлогдсон",
+                        "recommendation": RECOMMEND[k],
                         "items": [{"text": x["text"], "company": x["company"], "hint": x["hint"]} for x in items]})
     signals.sort(key=lambda s: (-s["strength"], list(SIGNAL_META).index(s["key"])))
     pr = sum(S["priority_weights"][s["key"]] * s["strength"] for s in signals)
@@ -571,6 +582,8 @@ def assess(pid, pos, D, cfg):
               for p, (l, _) in relmap.items() if p != pid and p in D.persons]
     return {"headline": headline, "signalCount": len(signals), "checkRequiredCount": n, "priority": priority,
             "nominationDate": nom.isoformat(),
+            "nextSteps": [s["recommendation"] for s in signals] or
+                         ["Нэмэлт нягталгаа шаардлагагүй. Ердийн журмаар томилгоог үргэлжлүүлнэ."],
             "signals": signals, "summary": summary, "notes": info, "missingData": missing,
             "companies": sorted(companies, key=lambda c: c["name"]), "people": people,
             "declaration": {"date": dc.get("statementDate"), "conclusion": dc.get("conclusion")} if dc else None,

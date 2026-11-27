@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap");
 :root{
   --bg:#0B2363; --card:#fff; --line:#c9dcec; --ink:#13263a; --ink2:#3d5266; --muted:#6a7d90; --grid:#e6eef6;
   /* хугацааны шугам (шалгасан палитр) */
@@ -8,7 +7,7 @@
   --r:14px;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 "Montserrat","Segoe UI",system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 Arial,Helvetica,sans-serif}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 h1,h2,h3{margin:0;line-height:1.25}
 .muted{color:var(--muted)}
@@ -42,11 +41,11 @@ h1,h2,h3{margin:0;line-height:1.25}
 
 /* нэр дэвшигч */
 .cand-h{display:flex;gap:16px;align-items:flex-start;justify-content:space-between}
-.who .id{font-family:"JetBrains Mono",monospace;font-size:15px;color:var(--ink2)}
+.who .id{font-family:Arial,Helvetica,sans-serif;font-size:15px;color:var(--ink2)}
 .who h3{font-size:20px;margin-top:2px}
 .who .now{font-size:14px;color:var(--muted)}
 .badge{flex:none;text-align:right;border-radius:12px;padding:8px 14px;min-width:150px}
-.badge .pct{display:block;font:700 30px/1.1 "JetBrains Mono",monospace;color:var(--ink)}
+.badge .pct{display:block;font:700 30px/1.1 Arial,Helvetica,sans-serif;color:var(--ink)}
 .badge .lvl{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:600;color:var(--ink)}
 .badge .dot{width:10px;height:10px;border-radius:50%}
 .badge.hi{background:var(--hi-bg);border-left:5px solid var(--hi)}
@@ -60,13 +59,13 @@ h1,h2,h3{margin:0;line-height:1.25}
 .facts li{margin:2px 0}
 .parts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
 .parts span{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--ink2);background:#f7fafd}
-.parts b{font-family:"JetBrains Mono",monospace;color:var(--ink)}
+.parts b{font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
 
 .tl{margin-top:14px;border-top:1px solid var(--grid);padding-top:12px}
 .tl h4{margin:0 0 4px;font-size:14px;font-weight:600;color:var(--ink2)}
 .tl svg{display:block;width:100%;height:auto}
 .tl .lbl{font-size:12.5px;fill:var(--ink2)}
-.tl .yr{font-size:11.5px;fill:var(--muted);font-family:"JetBrains Mono",monospace}
+.tl .yr{font-size:11.5px;fill:var(--muted);font-family:Arial,Helvetica,sans-serif}
 .tl .seg{cursor:default}
 .tl .seg:hover rect,.tl .seg:focus rect{stroke:var(--ink);stroke-width:1.5}
 
@@ -75,12 +74,12 @@ h1,h2,h3{margin:0;line-height:1.25}
 .cmp{display:grid;gap:14px;margin-top:16px}
 .cmp-row{display:grid;grid-template-columns:200px 1fr 64px;gap:14px;align-items:center}
 .cmp-row .nm{font-size:14.5px;font-weight:600}
-.cmp-row .nm small{display:block;font-family:"JetBrains Mono",monospace;font-weight:500;color:var(--muted);font-size:12px}
+.cmp-row .nm small{display:block;font-family:Arial,Helvetica,sans-serif;font-weight:500;color:var(--muted);font-size:12px}
 .cmp-row .track{position:relative;height:26px;background:var(--grid);border-radius:4px}
 .cmp-row .bar{height:100%;border-radius:0 4px 4px 0}
-.cmp-row .v{font:700 17px "JetBrains Mono",monospace;text-align:right}
+.cmp-row .v{font:700 17px Arial,Helvetica,sans-serif;text-align:right}
 .cmp-row .track .th{position:absolute;top:-4px;bottom:-4px;border-left:1px dashed #8aa0b5}
-.axis{display:grid;grid-template-columns:200px 1fr 64px;gap:14px;font:11.5px "JetBrains Mono",monospace;color:var(--muted)}
+.axis{display:grid;grid-template-columns:200px 1fr 64px;gap:14px;font:11.5px Arial,Helvetica,sans-serif;color:var(--muted)}
 .axis div{position:relative;height:16px}
 .axis span{position:absolute;transform:translateX(-50%)}
 .tbl{margin-top:16px;font-size:14px}
@@ -112,7 +111,7 @@ dialog{border:1px solid var(--line);border-radius:16px;padding:24px;width:min(38
 dialog::backdrop{background:#0d223655}
 dialog h3{font-size:20px;margin-bottom:4px}
 dialog .muted{font-size:14px;margin:0 0 14px}
-#code{width:100%;font:700 24px "JetBrains Mono",monospace;letter-spacing:.4em;text-align:center;padding:10px;border:1px solid var(--line);border-radius:10px}
+#code{width:100%;font:700 24px Arial,Helvetica,sans-serif;letter-spacing:.4em;text-align:center;padding:10px;border:1px solid var(--line);border-radius:10px}
 #code:focus{outline:2px solid var(--state);outline-offset:1px}
 .err{min-height:22px;margin:8px 0 0;color:#b3261e;font-size:14px}
 .dlg-act{display:flex;gap:10px;justify-content:flex-end;margin-top:8px}
@@ -139,4 +138,5 @@ body.staff .why{font-size:15px}
 .privacy-bar{margin:0 0 12px;font-size:14px;font-weight:600;color:#0d2236;background:#e8f1fb;border-radius:10px;padding:8px 12px}
 .foot{color:#b8c6e6}
 .login{border-color:#ffffff33}
-dialog{font-family:"Montserrat","Segoe UI",system-ui,sans-serif}
+dialog{font-family:Arial,Helvetica,sans-serif}
+.co{font-weight:700;color:#0d2236}

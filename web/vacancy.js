@@ -26,6 +26,16 @@ const ym = (s) => { const [y, m] = s.split("-").map(Number); return y + (m - 1) 
 const months = (a, b) => Math.round((ym(b) - ym(a)) * 12);
 const fmtYm = (s) => { const [y, m] = s.split("-"); return `${y}.${m}`; };
 const dur = (a, b) => { const n = months(a, b), y = Math.floor(n / 12), m = n % 12; return [y ? `${y} жил` : "", m ? `${m} сар` : ""].filter(Boolean).join(" ") || "1 сараас бага"; };
+// Компанийн нэрийг («Замын Хөгжил ХХК», «Зам-***** ХХК») тодоор: текстийг хэсэгчлэн <b>/tspan болгоно (innerHTML ашиглахгүй)
+const W_ = "[А-ЯӨҮЁ][А-Яа-яӨөҮүЁё*\-]*";
+const CO_RE = new RegExp(`(${W_}(?: ${W_})? ХХК)`, "g");
+function rich(text, svg) {
+  return String(text).split(CO_RE).filter((p) => p !== "").map((p, i, arr) => {
+    const co = CO_RE.test(p); CO_RE.lastIndex = 0;
+    if (svg) return el("svg:tspan", co ? { "font-weight": 700, fill: "#13263a", text: p } : { text: p });
+    return co ? el("b", { class: "co", text: p }) : document.createTextNode(p);
+  });
+}
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 const tip = $("tip");
@@ -53,7 +63,7 @@ function overlaps(rows) {
 
 // compact: нарийн багана (ажилтны горим) — нэрийг баганын дээр, мөрийг бүтэн өргөнөөр
 function timeline(c, compact) {
-  const Y0 = 2014, Y1 = 2027, W = compact ? 400 : 1000, LW = compact ? 0 : 330, PAD = compact ? 30 : 14;
+  const Y0 = 2014, Y1 = 2027, W = compact ? 400 : 1000, LW = compact ? 0 : 330, PAD = compact ? 30 : 34;
   const RH = compact ? 46 : 34, TOP = compact ? 18 : 8, BAR = compact ? 22 : 7;
   const H = TOP + c.rows.length * RH + 30;
   const x = (s) => LW + PAD / 2 + ((ym(s) - Y0) / (Y1 - Y0)) * (W - LW - PAD);
@@ -75,7 +85,7 @@ function timeline(c, compact) {
         stroke: type === "overlap" ? "#fff" : "none", "stroke-width": type === "overlap" ? 2 : 0 })));
   };
   c.rows.forEach((r, i) => {
-    svg.append(el("svg:text", { x: compact ? PAD / 2 : 0, y: TOP + i * RH + (compact ? 14 : 20), class: compact ? "lbl sm" : "lbl", text: r.label }));
+    svg.append(el("svg:text", { x: compact ? PAD / 2 : 0, y: TOP + i * RH + (compact ? 14 : 20), class: compact ? "lbl sm" : "lbl" }, rich(r.label, true)));
     seg(r, i, r.type);
   });
   overlaps(c.rows).forEach((o) => seg(o, o.row, "overlap", `<br>Тэр үед: ${esc(o.with)}`));
@@ -93,13 +103,13 @@ function card(c, i, compact) {
       el("div", { class: "who" },
         el("div", { class: "id", text: `РД: ${c.reg}  |  Нэр: ${c.name}` }),
         el("h3", { id: `c${i}`, text: `Нэр дэвшигч ${i + 1}` }),
-        el("div", { class: "now", text: `Одоогийн ажил: ${c.now}` })),
+        el("div", { class: "now" }, "Одоогийн ажил: ", rich(c.now))),
       el("div", { class: `badge ${L.k}` },
         el("span", { class: "pct", text: `${c.pct}%` }),
         el("span", { class: "lvl" }, el("span", { class: "dot", style: `background:${L.c}`, "aria-hidden": "true" }), L.t),
         el("div", { class: "meter", "aria-hidden": "true" }, el("b", { style: `width:${c.pct}%;background:${L.c}` })))),
-    el("p", { class: "why", text: c.why }),
-    el("ul", { class: "facts" }, c.facts.map((f) => el("li", { text: f }))),
+    el("p", { class: "why" }, rich(c.why)),
+    el("ul", { class: "facts" }, c.facts.map((f) => el("li", {}, rich(f)))),
     el("div", { class: "parts", "aria-label": "Эрсдэлийн индексийн задаргаа" },
       c.parts.map(([n, v]) => el("span", {}, `${n} `, el("b", { text: `+${v}` })))),
     timeline(c, compact));

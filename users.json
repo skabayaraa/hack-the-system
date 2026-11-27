@@ -18,6 +18,15 @@
     ]
   },
   {
+    "tokenHash": "56adb5e175d7bd1bb32037eef4d587fe5cc1981f81cc8232d8fb34891b12aac5",
+    "user": "analyst.road",
+    "role": "analyst",
+    "displayName": "Шинжээч (зам тээвэр)",
+    "positions": [
+      "POS-ROAD-01"
+    ]
+  },
+  {
     "tokenHash": "2d03eb454767ba244cf4c2c61fa06733ab69e4406ede3a873d6cef1b981192e0",
     "user": "supervisor",
     "role": "supervisor",
@@ -42,5 +51,12 @@
     "role": "candidate",
     "displayName": "Горилогч 5",
     "candidateId": "cand-5"
+  },
+  {
+    "tokenHash": "fdec93bff228677ffb833e833459a073f3c734d2c55a27f037471e8d421b426e",
+    "user": "candidate.road",
+    "role": "candidate",
+    "displayName": "Горилогч 1 (Зам тээврийн яам)",
+    "candidateId": "cand-7"
   }
 ]

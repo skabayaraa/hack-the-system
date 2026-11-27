@@ -169,7 +169,7 @@ class ServerTest(unittest.TestCase):
                 self.assertEqual(c["hidden"], 0 < c["value"] < 3, c)
             flagged = p["stats"]["Анхаарах тэмдэгтэй"]["value"]
             self.assertTrue(all(s["value"] <= flagged for s in p["signals"]), "Анхаарах тэмдэгтэй ≥ ангилал бүр")
-            self.assertEqual(len(p["signals"]), 7, "0 утгатай төрөл ч харагдана")
+            self.assertEqual(len(p["signals"]), 8, "0 утгатай төрөл ч харагдана")
 
     def test_open_access_guest_is_read_only(self):
         app = server.Handler.app
@@ -178,7 +178,7 @@ class ServerTest(unittest.TestCase):
         try:
             code, r = self.raw("/api/cases")
             self.assertEqual(code, 200)
-            self.assertEqual(len(r["cases"]), 6, "нэвтрээгүй хүн бүх хэргийг харна")
+            self.assertEqual(len(r["cases"]), 9, "нэвтрээгүй хүн бүх хэргийг харна")
             self.assertEqual(self.raw("/api/cases/cand-1")[0], 200, "зорилго шаардахгүй")
             self.assertEqual(self.raw("/api/cases/cand-1/decisions", {"signalKey": "", "decision": "Зөрчил нотлогдсон"})[0], 403)
             self.assertEqual(self.raw("/api/cases/cand-1/confirm-match", {"decision": "confirm"})[0], 403)

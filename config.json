@@ -93,16 +93,19 @@
       "pass_through_max_days": "180 хоногоос богино хугацаанд эзэмшээд цааш шилжүүлсэн бол дамжуулагч эзэмшигч байж болзошгүй.",
       "kin_hint": "OpenData-д ураг төрлийн холбоос байхгүй. Ижил эцгийн нэр + ургийн овог нь ах дүү байж БОЛЗОШГҮЙ гэсэн баталгаажаагүй шинж л юм.",
       "kin_hint_requires_shared_company": "2000 хүнтэй синтетик популяцид ганц нэр+овгоор 28 хуурамч 'хамаатан' гарч, хамааралгүй горилогчид дохио өгсөн. Тиймээс горилогчийн компанийн түүхэд оролцсон байх нөхцөлтэй."
-    }
+    },
+    "role_overlap_years": 12,
+    "role_overlap_min_days": 28
   },
   "signals": {
     "trigger": 0.3,
     "check_required": 0.7,
     "priority_weights": {
       "conflict_path": 0.2,
-      "sector_overlap": 0.25,
-      "pre_nomination_transfer": 0.2,
-      "round_trip": 0.15,
+      "sector_overlap": 0.2,
+      "pre_nomination_transfer": 0.15,
+      "role_overlap": 0.15,
+      "round_trip": 0.1,
       "declaration_gap": 0.1,
       "new_entity": 0.05,
       "opendata_hint": 0.05
@@ -152,5 +155,11 @@
     "signature_payload": "{accessToken}.{timeStamp}",
     "timeout_s": 20,
     "max_per_run": 200
+  },
+  "display": {
+    "_note": "Вэбэд (out/results.json) харуулах жишээ албан тушаал. Тест, eval бүх өгөгдлөөр ажиллана.",
+    "positions": [
+      "POS-ROAD-01"
+    ]
   }
 }

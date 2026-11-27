@@ -23,7 +23,7 @@
       "fnRate": 0.0,
       "precision": 1.0,
       "recall": 1.0,
-      "n": 36
+      "n": 63
     },
     {
       "name": "  · салбартай давхцал",
@@ -31,7 +31,7 @@
       "fnRate": 0.0,
       "precision": 1.0,
       "recall": 1.0,
-      "n": 6
+      "n": 9
     },
     {
       "name": "  · эзэмшлийн шилжүүлэг",
@@ -39,7 +39,15 @@
       "fnRate": 0.0,
       "precision": 1.0,
       "recall": 1.0,
-      "n": 6
+      "n": 9
+    },
+    {
+      "name": "  · давхардсан хугацаа",
+      "fpRate": 0.0,
+      "fnRate": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "n": 9
     },
     {
       "name": "  · эргүүлэн авалт",
@@ -47,7 +55,7 @@
       "fnRate": 0.0,
       "precision": 1.0,
       "recall": 1.0,
-      "n": 6
+      "n": 9
     },
     {
       "name": "  · мэдүүлгийн зөрүү",
@@ -55,7 +63,7 @@
       "fnRate": 0.0,
       "precision": 1.0,
       "recall": 1.0,
-      "n": 6
+      "n": 9
     },
     {
       "name": "  · шинэ компани",
@@ -63,7 +71,7 @@
       "fnRate": 0.0,
       "precision": 1.0,
       "recall": 1.0,
-      "n": 6
+      "n": 9
     },
     {
       "name": "  · дам холбоо",
@@ -71,7 +79,7 @@
       "fnRate": 0.0,
       "precision": 1.0,
       "recall": 1.0,
-      "n": 6
+      "n": 9
     },
     {
       "name": "Энгийн хүнд «Өндөр» гэж буруу гарсан (300 хүн)",
@@ -123,8 +131,8 @@
   "background": {
     "n": 300,
     "urgentShare": 0.0,
-    "mediumShare": 0.21666666666666667,
-    "meanIndex": 6.9,
-    "maxIndex": 28
+    "mediumShare": 0.0,
+    "meanIndex": 5.6,
+    "maxIndex": 23.0
   }
 }

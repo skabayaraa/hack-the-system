@@ -29,6 +29,7 @@ from matching import STATUS_MN, load_config, resolve
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 OWNER_ROLES = {"Үүсгэн байгуулагч", "Эцсийн өмчлөгч", "Хувьцаа эзэмшигч"}
+EXEC_ROLES = {"Эрх барих этгээд", "Гүйцэтгэх захирал", "Удирдах албан тушаалтан"}
 RELATED = {"self", "close", "indirect", "kin_hint"}
 FAMILY = {"self", "close", "indirect", "kin_hint"}
 LEVEL_RANK = {"self": 6, "close": 5, "indirect": 4, "kin_hint": 3, "business": 2, "none": 0}
@@ -41,6 +42,8 @@ CLOSE = {"spouse", "sibling", "child", "parent"}
 
 # Илэрсэн зүйл бүрт шинжээчийн хийх дараагийн алхам (зөвлөмж). Яллах биш — нягтлах арга.
 RECOMMEND = {
+    "role_overlap": "Давхардсан хугацаанд компанийн шийдвэрт оролцсон эсэх, тухайн үеийн хөрөнгө, орлогын мэдүүлгийг (ХОМ) "
+                    "болон албан тушаалын хуулийн хориглолтыг шалгах.",
     "conflict_path": "Гэрээг байгуулах шийдвэрт горилогч болон түүний хамаарал бүхий хүн оролцсон эсэхийг шалгах; томилогдвол "
                      "уг компанитай холбоотой шийдвэрээс татгалзах үүргийг (ашиг сонирхлын зөрчлөөс урьдчилан сэргийлэх) тогтоох.",
     "sector_overlap": "Горилогчоос компанийн оролцоо, удирдлагын үүргээ хэрхэн зохицуулах (татгалзах, итгэмжлэлд шилжүүлэх) төлөвлөгөө авах.",
@@ -52,6 +55,8 @@ RECOMMEND = {
 }
 
 SIGNAL_META = {
+    "role_overlap": ("Төрийн албатай давхардсан хугацаа",
+                     "Горилогч төрийн албан тушаал хашиж байхдаа энэ албан тушаалын салбарын компанийг эзэмшиж, удирдаж байсан уу?"),
     "conflict_path": ("Ашиг сонирхлын зөрчлийн зам",
                       "Горилогч эсвэл хамаарал бүхий хүний компани энэ албан тушаалын байгууллагаас гэрээ, санхүүжилт авсан уу?"),
     "sector_overlap": ("Албан тушаалын салбартай давхцал",
@@ -115,6 +120,9 @@ def gen(name):
     last = name.split()[-1] if name.split() else name
     if _is_abbr(last):
         return name + "-ийн"
+    special = {"яам": "яамны", "газар": "газрын", "төв": "төвийн", "хороо": "хорооны", "алба": "албаны"}
+    if last.lower() in special:
+        return name[: len(name) - len(last)] + special[last.lower()]
     v = _last_vowel(last)
     back = v in BACK or v == "о" or v == "у"
     if last[-1].lower() in "аэиоөуүяеёю":
@@ -199,6 +207,9 @@ class Data:
         self.kin = t["kinship"]
         self.positions = t["positions"]
         self.decl = {r["personRecordId"]: r for r in t["declarations"]}
+        self.employment = defaultdict(list)      # ТАЗ-ийн анкет: горилогчийн төрийн албан дахь ажлын түүх
+        for r in t.get("employment", []):
+            self.employment[r["personRecordId"]].append(r)
         self.contracts = defaultdict(list)       # төрийн байгууллагын гэрээ: entityId → [гэрээ]
         for r in t.get("contracts", []):
             self.contracts[r["entityId"]].append(r)
@@ -582,7 +593,7 @@ def assess(pid, pos, D, cfg):
                 only_hint = fam_owners and all(o["level"] == "kin_hint" for o in fam_owners) and not recent_out
                 who = fam_owners[0]["label"] if fam_owners else "горилогч (сүүлийн 2 жилд эзэмшиж байсан)"
                 add("declaration_gap", 0.6 if only_hint else 1.0,
-                    f"{acc(name)} ашиг сонирхлын мэдүүлэгт тусгаагүй байна. Эзэмшигч: {low1(who)}.", eid, hint=only_hint)
+                    f"{acc(name)} хөрөнгө, орлогын мэдүүлэгт (ХОМ) тусгаагүй байна. Эзэмшигч: {low1(who)}.", eid, hint=only_hint)
             elif eid in declared and sec >= 1 and fam_owners and dc.get("conclusion") == "Зөрчилгүй":
                 add("declaration_gap", 0.5,
                     f"{acc(name)} мэдүүлэгт тусгасан боловч салбартай давхцалтай уг компанийг хамаарал бүхий этгээд "
@@ -670,6 +681,30 @@ def assess(pid, pos, D, cfg):
         info.append(f"{mn_date(t['date'])}: нэр дэвшсэний дараа эзэмшил шилжсэн ({low1(t['fromLabel'])}). "
                     f"Үнэлгээний хугацаанаас гадуур тул тооцоогүй.")
 
+    # 8. Төрийн албатай давхардсан хугацаа (ТАЗ-ийн анкетын ажлын түүх × улсын бүртгэлийн эзэмшил, удирдлага)
+    if pos:
+        since = date(nom.year - A.get("role_overlap_years", 10), nom.month, min(nom.day, 28))
+        for job in D.employment.get(pid, []):
+            js = d(job["startDate"])
+            je = d(job["endDate"]) if job.get("endDate") else nom
+            for iv in D.intervals:
+                if iv["party"] != pid or iv["subject"] not in D.entities or                         (iv["role"] not in OWNER_ROLES and iv["role"] not in EXEC_ROLES):
+                    continue
+                a = max(js, d(iv["start"]), since)
+                b = min(je, d(iv["end"]) if iv["end"] else nom, nom)
+                if (b - a).days < A.get("role_overlap_min_days", 28):
+                    continue
+                sec, sec_desc, _ = sector_of(D.acts.get(iv["subject"], []), pos, A)
+                if sec <= 0:
+                    continue
+                cname = D.entities[iv["subject"]]["name"]
+                role = "хувьцаа эзэмшигч" if iv["role"] in OWNER_ROLES else "удирдах албан тушаалтан"
+                add("role_overlap", sec,
+                    f"Горилогч {gen(job['organization'])} {job.get('title') or 'албан хаагч'} байхдаа {mn_date(a.isoformat())} – "
+                    f"{mn_date(b.isoformat())} хооронд ({months((b - a).days)}) {gen(cname)} {role} байсан. Компанийн үйл "
+                    f"ажиллагаа ({sec_desc}) энэ албан тушаалын чиг үүрэгтэй {'шууд' if sec >= 1 else 'шууд бусаар'} холбоотой.",
+                    iv["subject"])
+
     signals = []
     for k, (title, question) in SIGNAL_META.items():
         s = sig[k]
@@ -686,7 +721,7 @@ def assess(pid, pos, D, cfg):
     pr = sum(S["priority_weights"][s["key"]] * s["strength"] for s in signals)
     breakdown = [{"key": k, "title": SIGNAL_META[k][0], "weight": round(100 * w),
                   "strength": round(next((x["strength"] for x in signals if x["key"] == k), 0.0), 2),
-                  "points": round(100 * w * next((x["strength"] for x in signals if x["key"] == k), 0.0))}
+                  "points": round(100 * w * next((x["strength"] for x in signals if x["key"] == k), 0.0), 1)}
                  for k, w in S["priority_weights"].items()]
     priority = next(lbl for lim, lbl in S["priority_bands"] if pr >= lim)
     n = sum(1 for s in signals if s["severity"] == "Нягтлах шаардлагатай")
@@ -700,7 +735,7 @@ def assess(pid, pos, D, cfg):
         missing.append("Ураг төрлийн бүртгэлээс энэ хүний гэр бүлийн мэдээлэл олдсонгүй. Энэ нь гэр бүлийн гишүүн "
                        "байхгүй гэсэн үг биш.")
     if not dc:
-        missing.append("Ашиг сонирхлын мэдүүлэг олдсонгүй. Тиймээс мэдүүлэг ба бүртгэлийн зөрүүг тооцоогүй.")
+        missing.append("Хөрөнгө, орлогын мэдүүлэг (ХОМ) олдсонгүй. Тиймээс мэдүүлэг ба бүртгэлийн зөрүүг тооцоогүй.")
     if not pos:
         missing.append("Албан тушаалын хариуцах салбарын мэдээлэл олдсонгүй. Тиймээс салбартай давхцлыг тооцоогүй.")
     if not linked:
@@ -722,7 +757,7 @@ def assess(pid, pos, D, cfg):
             "declaration": {"date": dc.get("statementDate"), "conclusion": dc.get("conclusion")} if dc else None,
             "_priorityScore": round(pr, 3),
             # Эрсдэлийн индекс (0–100%): шинжээчийн жингийн нийлбэр. Зөрчлийн магадлал БИШ; калибровк хийгдээгүй.
-            "riskIndex": sum(r["points"] for r in breakdown),
+            "riskIndex": round(sum(r["points"] for r in breakdown), 1),
             "riskBreakdown": breakdown,
             "riskIndexNote": "Эрсдэлийн индекс нь илэрсэн зүйлсийн жинлэсэн нийлбэр. Зөрчил, авлигын магадлал биш; "
                              "бодит хэргээр калибровк хийгдээгүй. Зөвхөн шинжээчийн хяналтын дарааллыг тогтооход ашиглана."}
@@ -759,7 +794,7 @@ def run(data_dir, candidates_path, cfg):
         out.append(item)
     cfg_hash = hashlib.sha256(json.dumps(cfg, sort_keys=True).encode()).hexdigest()[:12]
     # Бүх компани, хүн туршилтын (SYN) бол synthetic=True. Бодит өгөгдөлд нээлттэй горим автоматаар унтарна.
-    synthetic = all(e.get("name", "").startswith("SYN") for e in D.entities.values()) and         all(p["recordId"].startswith("mn-person-SYN") or p["recordId"].startswith("mn-person-N") for p in D.persons.values())
+    synthetic = all(e.get("name", "").startswith("SYN") or e["recordId"].startswith("mn-le-SYN") for e in D.entities.values()) and         all(p["recordId"].startswith("mn-person-SYN") or p["recordId"].startswith("mn-person-N") for p in D.persons.values())
     return {"generatedAt": datetime.now().isoformat(timespec="seconds"), "configVersion": cfg_hash,
             "synthetic": synthetic,
             "source": os.path.basename(candidates_path), "positions": D.positions, "candidates": out,
@@ -778,6 +813,12 @@ def main():
     a = ap.parse_args()
     cfg = load_config(a.config)
     payload = run(a.data, a.candidates, cfg)
+    show = (cfg.get("display") or {}).get("positions")
+    if show:   # вэбэд харуулах жишээ албан тушаал (тест, eval бүх өгөгдлөөр ажилладаг)
+        payload["candidates"] = [c for c in payload["candidates"] if c["positionId"] in show]
+        payload["positions"] = [p for p in payload["positions"] if p["positionId"] in show]
+        for i, c in enumerate(payload["candidates"], 1):
+            c["label"] = f"Горилогч {i}"
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, "results.json"), "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)

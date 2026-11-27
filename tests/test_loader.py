@@ -75,7 +75,7 @@ class LoaderTest(unittest.TestCase):
 
     def test_candidates_and_position_mapping(self):
         cands = loader.read_candidates(os.path.join(ROOT, "data", "candidates.csv"))
-        self.assertEqual(len(cands), 6)
+        self.assertEqual(len(cands), 9)
         pos = [{"positionId": "X", "organization": cands[0]["organization"], "positionName": cands[0]["positionName"]}]
         self.assertEqual(loader.position_for(cands[0], pos)["positionId"], "X")
         self.assertIsNone(loader.position_for(cands[5], pos))

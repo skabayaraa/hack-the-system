@@ -645,7 +645,7 @@ def link(d, candidates_path, out_dir, cfg, db=None, extra=None, mapping=None, id
     T["relationships"] = relationships_rows(rel_rows.values(), ints)
     T["entity_events"] = events
     if xt:
-        for n in ("positions", "kinship", "declarations", "contracts"):
+        for n in ("positions", "kinship", "declarations", "contracts", "employment"):
             T[n] = xt[n]
     report = {"source": os.path.abspath(d), "counts": {n: len(v) for n, v in T.items()}, "warnings": [], "errors": []}
     if not T["kinship"]:

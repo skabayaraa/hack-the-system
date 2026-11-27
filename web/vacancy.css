@@ -169,3 +169,4 @@ b.num{color:var(--ink);font-weight:700}
 .rank.mid{background:var(--mid-bg);border:1px solid var(--mid)}
 .rank.lo{background:var(--lo-bg);border:1px solid var(--lo)}
 .privacy-bar{font-weight:600;font-size:13.5px}
+.cand .none{margin:0;font-size:14.5px;color:var(--ink2)}

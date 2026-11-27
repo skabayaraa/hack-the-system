@@ -42,6 +42,8 @@ SCHEMA = {
     "kinship": ["personA", "personB", "relation", "source"],
     "declarations": ["personRecordId", "statementDate", "declaredEntities", "declaredTransfers", "conclusion"],
     "contracts": ["contractId", "agency", "entityId", "date", "amountMNT", "title"],
+    # ТАЗ-ийн анкет: горилогчийн төрийн албан дахь ажлын түүх
+    "employment": ["personRecordId", "organization", "title", "startDate", "endDate"],
     "positions": ["positionId", "organization", "department", "positionName", "plainSector", "directCodes",
                   "nearCodes", "overseenLicenseOrgs", "nominationDate"],
     "entity_events": ["recordId", "date", "kind", "detail"],
@@ -56,8 +58,9 @@ REQUIRED = {
     "positions": ["organization", "positionName", "directCodes", "nominationDate"],
     "entity_events": ["recordId", "date", "kind"],
     "contracts": ["agency", "entityId"],
+    "employment": ["personRecordId", "organization", "startDate"],
 }
-OPTIONAL_TABLES = {"kinship", "declarations", "entity_events", "contracts"}
+OPTIONAL_TABLES = {"kinship", "declarations", "entity_events", "contracts", "employment"}
 
 ALIASES = {
     "recordId": ["recordid", "record_id", "id", "personid", "entityid", "бичлэгийндугаар", "дугаар"],
@@ -111,6 +114,7 @@ TABLE_FIELDS_EXTRA = {"persons": ["fullName"]}
 
 FILE_KEYS = [
     ("contracts", ["contract", "гэрээ", "tender", "procurement", "худалданавах"]),
+    ("employment", ["employment", "ажлынтүүх", "анкет"]),
     ("relationships", ["relationship", "ownership", "эзэмш", "interest"]),
     ("activities", ["activit", "үйлажил", "isic"]),
     ("declarations", ["declaration", "мэдүүлэг"]),

@@ -128,6 +128,7 @@ function card(c, i, compact) {
         el("div", { class: "meter", "aria-hidden": "true" }, el("b", { style: `width:${c.pct}%;background:${L.c}` })))),
     el("div", { class: "tldr" }, el("span", { class: "tldr-k", text: "Гол дүгнэлт" }), el("p", {}, rich(c.summary))),
     el("h4", { class: "sec", text: "Шалтгаан" }),
+    c.reasons.length ? null : el("p", { class: "none", text: "Эрсдэл нэмэгдүүлэх зүйл илрээгүй." }),
     el("ul", { class: "reasons" }, c.reasons.map((r) => el("li", {},
       el("span", { class: "r-h" }, el("b", { text: r.label }), el("span", { class: `pts ${L.k}`, text: `+${fmtPts(r.pts)}%`, title: "Эрсдэлийн индекст нэмэгдсэн хувь" })),
       el("span", { class: "r-t" }, rich(r.text))))),

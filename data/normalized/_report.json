@@ -5,7 +5,7 @@
       "file": "activities.csv",
       "table": "activities",
       "encoding": "utf-8",
-      "rows": 10,
+      "rows": 14,
       "mapped": {
         "recordId": "recordId",
         "status": "status",
@@ -22,7 +22,7 @@
       "file": "contracts.csv",
       "table": "contracts",
       "encoding": "utf-8",
-      "rows": 3,
+      "rows": 4,
       "mapped": {
         "contractId": "contractId",
         "agency": "agency",
@@ -37,7 +37,7 @@
       "file": "declarations.csv",
       "table": "declarations",
       "encoding": "utf-8",
-      "rows": 5,
+      "rows": 8,
       "mapped": {
         "personRecordId": "personRecordId",
         "statementDate": "statementDate",
@@ -48,10 +48,24 @@
       "unmapped": []
     },
     {
+      "file": "employment.csv",
+      "table": "employment",
+      "encoding": "utf-8",
+      "rows": 3,
+      "mapped": {
+        "personRecordId": "personRecordId",
+        "organization": "organization",
+        "title": "title",
+        "startDate": "startDate",
+        "endDate": "endDate"
+      },
+      "unmapped": []
+    },
+    {
       "file": "entities.csv",
       "table": "entities",
       "encoding": "utf-8",
-      "rows": 10,
+      "rows": 14,
       "mapped": {
         "recordId": "recordId",
         "statementId": "statementId",
@@ -84,7 +98,7 @@
       "file": "persons.csv",
       "table": "persons",
       "encoding": "utf-8",
-      "rows": 19,
+      "rows": 25,
       "mapped": {
         "recordId": "recordId",
         "statementId": "statementId",
@@ -103,7 +117,7 @@
       "file": "positions.csv",
       "table": "positions",
       "encoding": "utf-8",
-      "rows": 2,
+      "rows": 3,
       "mapped": {
         "positionId": "positionId",
         "organization": "organization",
@@ -121,7 +135,7 @@
       "file": "relationships.csv",
       "table": "relationships",
       "encoding": "utf-8",
-      "rows": 31,
+      "rows": 44,
       "mapped": {
         "recordId": "recordId",
         "statementId": "statementId",
@@ -139,14 +153,15 @@
   "warnings": [],
   "errors": [],
   "counts": {
-    "persons": 19,
-    "entities": 10,
-    "activities": 10,
-    "relationships": 31,
+    "persons": 25,
+    "entities": 14,
+    "activities": 14,
+    "relationships": 44,
     "kinship": 5,
-    "declarations": 5,
-    "contracts": 3,
-    "positions": 2,
+    "declarations": 8,
+    "contracts": 4,
+    "employment": 3,
+    "positions": 3,
     "entity_events": 0
   }
 }

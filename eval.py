@@ -94,7 +94,7 @@ def signal_eval(cfg):
     payload = run(os.path.join(HERE, "data", "normalized"), os.path.join(HERE, "data", "candidates.csv"), cfg)
     tp = fp = fn = tn = 0
     per = defaultdict(lambda: [0, 0, 0, 0])
-    keys = ["sector_overlap", "pre_nomination_transfer", "round_trip", "declaration_gap", "new_entity", "opendata_hint"]
+    keys = ["sector_overlap", "pre_nomination_transfer", "role_overlap", "round_trip", "declaration_gap", "new_entity", "opendata_hint"]
     errors = []
     for c in payload["candidates"]:
         got = {s["key"] for s in c["signals"]}
@@ -172,7 +172,7 @@ def main():
         sweep.append({"autoLink": thr, **rates(tp, fp, fn, tn)})
     (tp, fp, fn, tn), per, errors = signal_eval(cfg)
     rows.append({"name": "Анхаарах тэмдэг — бүх төрөл (6 туршилтын горилогч)", **rates(tp, fp, fn, tn), "n": tp + fp + fn + tn})
-    names = {"sector_overlap": "салбартай давхцал", "pre_nomination_transfer": "эзэмшлийн шилжүүлэг", "round_trip": "эргүүлэн авалт",
+    names = {"sector_overlap": "салбартай давхцал", "pre_nomination_transfer": "эзэмшлийн шилжүүлэг", "round_trip": "эргүүлэн авалт", "role_overlap": "давхардсан хугацаа",
              "declaration_gap": "мэдүүлгийн зөрүү", "new_entity": "шинэ компани", "opendata_hint": "дам холбоо"}
     for k, v in per.items():
         rows.append({"name": f"  · {names[k]}", **rates(*v), "n": sum(v)})

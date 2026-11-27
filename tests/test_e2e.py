@@ -53,7 +53,7 @@ class EndToEnd(unittest.TestCase):
     def test_guest_sees_cases_with_gantt_data(self):
         _, _, body = self.get("/api/cases")
         cases = json.loads(body)["cases"]
-        self.assertEqual(len(cases), 6)
+        self.assertEqual(len(cases), 9)
         _, _, body = self.get("/api/cases/cand-5")
         c = json.loads(body)
         self.assertEqual(c["nominationDate"], "2026-11-01")

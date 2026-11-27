@@ -5,7 +5,10 @@
     "cand-3": "mn-person-SYN0301",
     "cand-4": "mn-person-SYN0401",
     "cand-5": "mn-person-SYN0501",
-    "cand-6": null
+    "cand-6": null,
+    "cand-7": "mn-person-SYN0701",
+    "cand-8": "mn-person-SYN0801",
+    "cand-9": "mn-person-SYN0950"
   },
   "signals": {
     "cand-1": [
@@ -35,6 +38,18 @@
       "declaration_gap",
       "opendata_hint"
     ],
-    "cand-6": []
+    "cand-6": [],
+    "cand-7": [
+      "role_overlap",
+      "conflict_path",
+      "sector_overlap",
+      "pre_nomination_transfer",
+      "declaration_gap"
+    ],
+    "cand-8": [
+      "role_overlap",
+      "sector_overlap"
+    ],
+    "cand-9": []
   }
 }

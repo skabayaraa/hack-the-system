@@ -102,6 +102,22 @@ class EngineTest(unittest.TestCase):
         hint = next(s for s in c["signals"] if s["key"] == "opendata_hint")
         self.assertEqual(hint["basis"], "Нотлогдоогүй таамаг")
 
+    def test_vacancy_page_numbers_come_from_engine(self):
+        """Сонгон шалгаруулалтын хуудасны (data/vacancy_demo.json) хувь, оноо нь хөдөлгүүрийн гаргасантай ижил."""
+        demo = json.load(open(os.path.join(ROOT, "data", "vacancy_demo.json"), encoding="utf-8"))
+        by_id = self.by
+        for cid, v in zip(("cand-7", "cand-8", "cand-9"), demo["candidates"]):
+            c = by_id[cid]
+            self.assertEqual(c["riskIndex"], v["pct"], cid)
+            self.assertEqual(sorted(r["points"] for r in c["riskBreakdown"] if r["points"]),
+                             sorted(float(r["pts"]) for r in v["reasons"]), cid)
+
+    def test_role_overlap_from_employment_history(self):
+        c = self.by["cand-8"]
+        s = next(x for x in c["signals"] if x["key"] == "role_overlap")
+        self.assertIn("2021 оны 3 дугаар сарын 1", s["items"][0]["text"])
+        self.assertIn("Логистик Плюс ХХК", s["items"][0]["text"])
+
     def test_conflict_path_through_family_to_ministry_contract(self):
         c1 = self.by["cand-1"]
         p = c1["conflictPaths"][0]

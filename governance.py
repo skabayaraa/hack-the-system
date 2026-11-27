@@ -310,10 +310,12 @@ class Store:
 DEMO = [
     ("demo-analyst-min", "analyst.min", "analyst", "Шинжээч (уул уурхай)", {"positions": ["POS-MIN-01"]}),
     ("demo-analyst-edu", "analyst.edu", "analyst", "Шинжээч (боловсрол)", {"positions": ["POS-EDU-01"]}),
+    ("demo-analyst-road", "analyst.road", "analyst", "Шинжээч (зам тээвэр)", {"positions": ["POS-ROAD-01"]}),
     ("demo-supervisor", "supervisor", "supervisor", "Ахлах шинжээч", {}),
     ("demo-auditor", "auditor", "auditor", "Дотоод аудитор", {}),
     ("demo-candidate-1", "candidate.1", "candidate", "Горилогч 1", {"candidateId": "cand-1"}),
     ("demo-candidate-5", "candidate.5", "candidate", "Горилогч 5", {"candidateId": "cand-5"}),
+    ("demo-candidate-road", "candidate.road", "candidate", "Горилогч 1 (Зам тээврийн яам)", {"candidateId": "cand-7"}),
 ]
 
 if __name__ == "__main__":

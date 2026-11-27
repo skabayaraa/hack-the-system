@@ -213,7 +213,4 @@ $("dlgForm").addEventListener("submit", async (e) => {
   window.scrollTo({ top: 0 });
 });
 
-$("legend").append(
-  ...["state", "private", "overlap"].map((k) => el("span", {}, el("i", { style: `background:${TYPE[k].color}` }), TYPE[k].name)),
-  el("span", {}, el("i", { class: "nom" }), "Томилгооны огноо"));
 loadPublic();

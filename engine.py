@@ -557,6 +557,10 @@ def assess(pid, pos, D, cfg):
                         "items": [{"text": x["text"], "company": x["company"], "hint": x["hint"]} for x in items]})
     signals.sort(key=lambda s: (-s["strength"], list(SIGNAL_META).index(s["key"])))
     pr = sum(S["priority_weights"][s["key"]] * s["strength"] for s in signals)
+    breakdown = [{"key": k, "title": SIGNAL_META[k][0], "weight": round(100 * w),
+                  "strength": round(next((x["strength"] for x in signals if x["key"] == k), 0.0), 2),
+                  "points": round(100 * w * next((x["strength"] for x in signals if x["key"] == k), 0.0))}
+                 for k, w in S["priority_weights"].items()]
     priority = next(lbl for lim, lbl in S["priority_bands"] if pr >= lim)
     n = sum(1 for s in signals if s["severity"] == "Нягтлах шаардлагатай")
     headline = (f"Нягтлах {len(signals)} асуудал" if signals else "Онцгой зөрчил ажиглагдаагүй")
@@ -587,7 +591,12 @@ def assess(pid, pos, D, cfg):
             "signals": signals, "summary": summary, "notes": info, "missingData": missing,
             "companies": sorted(companies, key=lambda c: c["name"]), "people": people,
             "declaration": {"date": dc.get("statementDate"), "conclusion": dc.get("conclusion")} if dc else None,
-            "_priorityScore": round(pr, 3)}
+            "_priorityScore": round(pr, 3),
+            # Эрсдэлийн индекс (0–100%): шинжээчийн жингийн нийлбэр. Зөрчлийн магадлал БИШ; калибровк хийгдээгүй.
+            "riskIndex": sum(r["points"] for r in breakdown),
+            "riskBreakdown": breakdown,
+            "riskIndexNote": "Эрсдэлийн индекс нь илэрсэн зүйлсийн жинлэсэн нийлбэр. Зөрчил, авлигын магадлал биш; "
+                             "бодит хэргээр калибровк хийгдээгүй. Зөвхөн шинжээчийн хяналтын дарааллыг тогтооход ашиглана."}
 
 
 def run(data_dir, candidates_path, cfg):
@@ -613,7 +622,7 @@ def run(data_dir, candidates_path, cfg):
         if ok:
             item.update(assess(best["personRecordId"], pos, D, cfg))
         else:
-            item.update({"headline": "Үнэлгээ хийгээгүй", "signalCount": 0, "checkRequiredCount": 0,
+            item.update({"headline": "Үнэлгээ хийгээгүй", "signalCount": 0, "checkRequiredCount": 0, "riskIndex": None,
                          "priority": "—", "signals": [], "notes": [], "companies": [], "people": [],
                          "missingData": [], "declaration": None,
                          "summary": ["OpenData-д энэ хүнтэй найдвартай таарах бичлэг олдсонгүй (зөвхөн нэрээр таарах "

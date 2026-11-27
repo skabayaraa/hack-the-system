@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-27T19:03:58",
-  "configVersion": "5cdeeb35f166",
+  "generatedAt": "2026-11-27T19:14:12",
+  "configVersion": "da8808262fdd",
   "synthetic": true,
   "source": "candidates.csv",
   "positions": [
@@ -421,7 +421,53 @@
         "date": "2026-09-01",
         "conclusion": "Зөрчилгүй"
       },
-      "_priorityScore": 0.73
+      "_priorityScore": 0.73,
+      "riskIndex": 73,
+      "riskBreakdown": [
+        {
+          "key": "sector_overlap",
+          "title": "Албан тушаалын салбартай давхцал",
+          "weight": 30,
+          "strength": 1.0,
+          "points": 30
+        },
+        {
+          "key": "pre_nomination_transfer",
+          "title": "Томилгооны өмнөх эзэмшлийн өөрчлөлт",
+          "weight": 25,
+          "strength": 1.0,
+          "points": 25
+        },
+        {
+          "key": "round_trip",
+          "title": "Шилжүүлээд эргүүлэн авсан, түр зуурын эзэмшил",
+          "weight": 20,
+          "strength": 0.0,
+          "points": 0
+        },
+        {
+          "key": "declaration_gap",
+          "title": "Хөрөнгө орлогын мэдүүлэг ба улсын бүртгэлийн зөрүү",
+          "weight": 15,
+          "strength": 1.0,
+          "points": 15
+        },
+        {
+          "key": "new_entity",
+          "title": "Томилгооны өмнө шинээр байгуулсан компани",
+          "weight": 5,
+          "strength": 0.6,
+          "points": 3
+        },
+        {
+          "key": "opendata_hint",
+          "title": "Дам холбоо (нотлогдоогүй)",
+          "weight": 5,
+          "strength": 0.0,
+          "points": 0
+        }
+      ],
+      "riskIndexNote": "Эрсдэлийн индекс нь илэрсэн зүйлсийн жинлэсэн нийлбэр. Зөрчил, авлигын магадлал биш; бодит хэргээр калибровк хийгдээгүй. Зөвхөн шинжээчийн хяналтын дарааллыг тогтооход ашиглана."
     },
     {
       "id": "cand-2",
@@ -621,7 +667,53 @@
         "date": "2026-09-01",
         "conclusion": "Зөрчилгүй"
       },
-      "_priorityScore": 0.255
+      "_priorityScore": 0.255,
+      "riskIndex": 25,
+      "riskBreakdown": [
+        {
+          "key": "sector_overlap",
+          "title": "Албан тушаалын салбартай давхцал",
+          "weight": 30,
+          "strength": 0.5,
+          "points": 15
+        },
+        {
+          "key": "pre_nomination_transfer",
+          "title": "Томилгооны өмнөх эзэмшлийн өөрчлөлт",
+          "weight": 25,
+          "strength": 0.42,
+          "points": 10
+        },
+        {
+          "key": "round_trip",
+          "title": "Шилжүүлээд эргүүлэн авсан, түр зуурын эзэмшил",
+          "weight": 20,
+          "strength": 0.0,
+          "points": 0
+        },
+        {
+          "key": "declaration_gap",
+          "title": "Хөрөнгө орлогын мэдүүлэг ба улсын бүртгэлийн зөрүү",
+          "weight": 15,
+          "strength": 0.0,
+          "points": 0
+        },
+        {
+          "key": "new_entity",
+          "title": "Томилгооны өмнө шинээр байгуулсан компани",
+          "weight": 5,
+          "strength": 0.0,
+          "points": 0
+        },
+        {
+          "key": "opendata_hint",
+          "title": "Дам холбоо (нотлогдоогүй)",
+          "weight": 5,
+          "strength": 0.0,
+          "points": 0
+        }
+      ],
+      "riskIndexNote": "Эрсдэлийн индекс нь илэрсэн зүйлсийн жинлэсэн нийлбэр. Зөрчил, авлигын магадлал биш; бодит хэргээр калибровк хийгдээгүй. Зөвхөн шинжээчийн хяналтын дарааллыг тогтооход ашиглана."
     },
     {
       "id": "cand-3",
@@ -776,7 +868,53 @@
         "date": "2026-09-01",
         "conclusion": "Зөрчилгүй"
       },
-      "_priorityScore": 0
+      "_priorityScore": 0,
+      "riskIndex": 0,
+      "riskBreakdown": [
+        {
+          "key": "sector_overlap",
+          "title": "Албан тушаалын салбартай давхцал",
+          "weight": 30,
+          "strength": 0.0,
+          "points": 0
+        },
+        {
+          "key": "pre_nomination_transfer",
+          "title": "Томилгооны өмнөх эзэмшлийн өөрчлөлт",
+          "weight": 25,
+          "strength": 0.0,
+          "points": 0
+        },
+        {
+          "key": "round_trip",
+          "title": "Шилжүүлээд эргүүлэн авсан, түр зуурын эзэмшил",
+          "weight": 20,
+          "strength": 0.0,
+          "points": 0
+        },
+        {
+          "key": "declaration_gap",
+          "title": "Хөрөнгө орлогын мэдүүлэг ба улсын бүртгэлийн зөрүү",
+          "weight": 15,
+          "strength": 0.0,
+          "points": 0
+        },
+        {
+          "key": "new_entity",
+          "title": "Томилгооны өмнө шинээр байгуулсан компани",
+          "weight": 5,
+          "strength": 0.0,
+          "points": 0
+        },
+        {
+          "key": "opendata_hint",
+          "title": "Дам холбоо (нотлогдоогүй)",
+          "weight": 5,
+          "strength": 0.0,
+          "points": 0
+        }
+      ],
+      "riskIndexNote": "Эрсдэлийн индекс нь илэрсэн зүйлсийн жинлэсэн нийлбэр. Зөрчил, авлигын магадлал биш; бодит хэргээр калибровк хийгдээгүй. Зөвхөн шинжээчийн хяналтын дарааллыг тогтооход ашиглана."
     },
     {
       "id": "cand-4",
@@ -1043,7 +1181,53 @@
         "date": "2026-09-01",
         "conclusion": "Зөрчилгүй"
       },
-      "_priorityScore": 0.565
+      "_priorityScore": 0.565,
+      "riskIndex": 56,
+      "riskBreakdown": [
+        {
+          "key": "sector_overlap",
+          "title": "Албан тушаалын салбартай давхцал",
+          "weight": 30,
+          "strength": 0.5,
+          "points": 15
+        },
+        {
+          "key": "pre_nomination_transfer",
+          "title": "Томилгооны өмнөх эзэмшлийн өөрчлөлт",
+          "weight": 25,
+          "strength": 0.4,
+          "points": 10
+        },
+        {
+          "key": "round_trip",
+          "title": "Шилжүүлээд эргүүлэн авсан, түр зуурын эзэмшил",
+          "weight": 20,
+          "strength": 0.7,
+          "points": 14
+        },
+        {
+          "key": "declaration_gap",
+          "title": "Хөрөнгө орлогын мэдүүлэг ба улсын бүртгэлийн зөрүү",
+          "weight": 15,
+          "strength": 1.0,
+          "points": 15
+        },
+        {
+          "key": "new_entity",
+          "title": "Томилгооны өмнө шинээр байгуулсан компани",
+          "weight": 5,
+          "strength": 0.0,
+          "points": 0
+        },
+        {
+          "key": "opendata_hint",
+          "title": "Дам холбоо (нотлогдоогүй)",
+          "weight": 5,
+          "strength": 0.5,
+          "points": 2
+        }
+      ],
+      "riskIndexNote": "Эрсдэлийн индекс нь илэрсэн зүйлсийн жинлэсэн нийлбэр. Зөрчил, авлигын магадлал биш; бодит хэргээр калибровк хийгдээгүй. Зөвхөн шинжээчийн хяналтын дарааллыг тогтооход ашиглана."
     },
     {
       "id": "cand-5",
@@ -1374,7 +1558,53 @@
         "date": "2026-09-01",
         "conclusion": "Зөрчилгүй"
       },
-      "_priorityScore": 0.85
+      "_priorityScore": 0.85,
+      "riskIndex": 85,
+      "riskBreakdown": [
+        {
+          "key": "sector_overlap",
+          "title": "Албан тушаалын салбартай давхцал",
+          "weight": 30,
+          "strength": 1.0,
+          "points": 30
+        },
+        {
+          "key": "pre_nomination_transfer",
+          "title": "Томилгооны өмнөх эзэмшлийн өөрчлөлт",
+          "weight": 25,
+          "strength": 1.0,
+          "points": 25
+        },
+        {
+          "key": "round_trip",
+          "title": "Шилжүүлээд эргүүлэн авсан, түр зуурын эзэмшил",
+          "weight": 20,
+          "strength": 1.0,
+          "points": 20
+        },
+        {
+          "key": "declaration_gap",
+          "title": "Хөрөнгө орлогын мэдүүлэг ба улсын бүртгэлийн зөрүү",
+          "weight": 15,
+          "strength": 0.5,
+          "points": 8
+        },
+        {
+          "key": "new_entity",
+          "title": "Томилгооны өмнө шинээр байгуулсан компани",
+          "weight": 5,
+          "strength": 0.0,
+          "points": 0
+        },
+        {
+          "key": "opendata_hint",
+          "title": "Дам холбоо (нотлогдоогүй)",
+          "weight": 5,
+          "strength": 0.5,
+          "points": 2
+        }
+      ],
+      "riskIndexNote": "Эрсдэлийн индекс нь илэрсэн зүйлсийн жинлэсэн нийлбэр. Зөрчил, авлигын магадлал биш; бодит хэргээр калибровк хийгдээгүй. Зөвхөн шинжээчийн хяналтын дарааллыг тогтооход ашиглана."
     },
     {
       "id": "cand-6",
@@ -1404,6 +1634,7 @@
       "headline": "Үнэлгээ хийгээгүй",
       "signalCount": 0,
       "checkRequiredCount": 0,
+      "riskIndex": null,
       "priority": "—",
       "signals": [],
       "notes": [],

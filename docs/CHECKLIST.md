@@ -25,8 +25,8 @@
 | | Зүйл | Хаана |
 |---|---|---|
 | ✅ | "Анхаарах тэмдэг нь зөрчил биш" | Хэргийн хуудас бүрийн дээд хэсэг, хураангуйн доод хэсэг, `/public` |
-| ✅ | Хувь (%), оноо гаргахгүй | Тест `test_no_percent_in_output` |
-| ✅ | Бүтэн нэр, регистр харагдахгүй | Тест `test_no_names_or_full_registers_leak`, `test_no_percent_risk_and_no_full_names` |
+| ✅ | Эрсдэлийн индекс (%) бүрэлдэхүүн, "магадлал биш" анхааруулгатай; нийтэд, нэр дэвшигчид харуулахгүй | Тест `test_risk_index_is_explained`, `test_risk_index_never_public_and_no_full_names`, `test_candidate_only_own_case_and_no_priority` |
+| ✅ | Бүтэн нэр, регистр харагдахгүй | Тест `test_no_names_or_full_registers_leak`, `test_risk_index_never_public_and_no_full_names` |
 | ✅ | Нийтэд 1–2 тоог нууцлах | Тест `test_public_summary_has_no_personal_data` |
 | ✅ | Бодит өгөгдөлд нэвтрэлт заавал | Тест `test_open_access_never_on_real_data` |
 | ✅ | Чухал шийдвэрт баталгаажуулах цонх | Тохирол батлах, татгалзах, шийдвэр бүртгэх |

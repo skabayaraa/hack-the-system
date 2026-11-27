@@ -80,9 +80,14 @@ class EngineTest(unittest.TestCase):
             got = sorted(s["key"] for s in self.by[cid]["signals"])
             self.assertEqual(got, sorted(want), cid)
 
-    def test_no_percent_in_output(self):
+    def test_risk_index_is_explained(self):
         for c in self.out["candidates"]:
-            self.assertNotIn("riskPct", c)
+            if c["riskIndex"] is None:
+                self.assertEqual(c["match"]["status"], "unresolved")
+                continue
+            self.assertTrue(0 <= c["riskIndex"] <= 100)
+            self.assertIn("магадлал биш", c["riskIndexNote"])
+            self.assertEqual(sum(r["points"] for r in c["riskBreakdown"]), c["riskIndex"], c["id"])
             self.assertTrue(c["headline"].startswith(("Нягтлах", "Онцгой", "Үнэлгээ")))
 
     def test_round_trip_same_party(self):

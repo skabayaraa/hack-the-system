@@ -118,7 +118,8 @@ async function loadCases() {
 
 function priorityChip(c) {
   if (!c.priority || c.priority === "—") return null;
-  return chip("Хянах зэрэг: " + c.priority, c.priority === "Яаралтай" ? "check" : c.priority === "Дунд" ? "warn" : "muted");
+  const tone = c.priority === "Яаралтай" ? "check" : c.priority === "Дунд" ? "warn" : "muted";
+  return chip((c.riskIndex !== undefined && c.riskIndex !== null ? `Эрсдэл ${c.riskIndex}% · ` : "") + c.priority, tone);
 }
 
 function renderList() {
@@ -180,6 +181,7 @@ function matchCard(c) {
   const m = c.match, conf = c.workflow.matchConfirmation;
   const card = h("section", { class: "card" }, h("h2", {}, "Мэдээллийн тохирол"),
     h("div", { class: "row" }, chip(m.statusText, m.status === "linked" ? "ok" : m.status === "review" ? "warn" : "muted"),
+      m.confidence ? chip(`Тохирлын магадлал: ${(m.confidence * 100).toFixed(1)}%`, m.status === "linked" ? "ok" : "warn") : null,
       m.pseudonymId ? chip("Нууц нэр: " + m.pseudonymId, "muted") : null,
       conf ? chip(conf.decision === "confirm" ? `Ахлах шинжээч баталсан (${conf.at.slice(0, 10)})` : "Ахлах шинжээч татгалзсан", conf.decision === "confirm" ? "ok" : "check")
            : (m.status === "linked" || m.status === "review") ? chip("Тохирол хараахан батлагдаагүй", "hint") : null));
@@ -215,6 +217,7 @@ function tabSummary(c, el) {
     c.nextSteps ? h("ol", { class: "steps" }, c.nextSteps.map((s) => h("li", {}, s))) : null,
     h("p", { class: "small muted", style: "margin-top:10px" }, "Анхаарах тэмдэг нь зөрчил гэсэн үг биш. Нэр дэвшигчийн тайлбарыг сонссоны дараа эрх бүхий албан тушаалтан шийднэ."));
   el.append(big);
+  if (c.riskIndex !== undefined && c.riskIndex !== null && c.riskBreakdown) el.append(riskCard(c));
   if (c.companies && c.companies.length)
     el.append(h("section", { class: "card" }, h("h2", {}, "Эзэмшлийн сүлжээ"),
       h("p", { class: "small muted" }, "Нэр дэвшигч, түүний холбогдох компани, бусад эзэмшигчид. Хүнийг нууц нэр эсвэл хамаарлаар нь харуулна."),
@@ -238,6 +241,25 @@ function tabSummary(c, el) {
   }
   if (c.notes && c.notes.length) el.append(h("section", { class: "card" }, h("h2", {}, "Нэмэлт мэдээлэл"),
     h("ul", { class: "small" }, c.notes.map((x) => h("li", {}, x)))));
+}
+
+
+function riskCard(c) {
+  const tone = c.riskIndex >= 55 ? "check" : c.riskIndex >= 25 ? "warn" : "ok";
+  const rows = c.riskBreakdown.filter((r) => r.points > 0);
+  return h("section", { class: "card risk" },
+    h("div", { class: "risk-top" },
+      h("div", { class: "risk-num " + tone }, `${c.riskIndex}%`),
+      h("div", {},
+        h("h2", { style: "margin:0" }, "Эрсдэлийн индекс"),
+        h("p", { class: "small muted", style: "margin:2px 0 0" }, `Хянах зэрэг: ${c.priority}. Илэрсэн зүйлсийн жинлэсэн нийлбэр (0–100).`))),
+    h("div", { class: "risk-bar", role: "img", "aria-label": `Эрсдэлийн индекс ${c.riskIndex} хувь` },
+      ...rows.map((r) => h("span", { class: "seg", style: `width:${r.points}%`, title: `${r.title}: ${r.points}` }))),
+    h("table", { class: "risk-tbl" },
+      h("tr", {}, h("th", {}, "Бүрэлдэхүүн"), h("th", {}, "Жин"), h("th", {}, "Хүч"), h("th", {}, "Оноо")),
+      c.riskBreakdown.map((r) => h("tr", { class: r.points ? "" : "zero" },
+        h("td", {}, r.title), h("td", {}, `${r.weight}%`), h("td", {}, r.strength.toFixed(2)), h("td", {}, h("b", {}, String(r.points)))))),
+    h("p", { class: "risk-note" }, "⚠ ", c.riskIndexNote));
 }
 
 function lastDecision(c, key) {

@@ -159,3 +159,12 @@ tr:nth-child(even) td{background:#fafbfc}
 
 .rec{background:#eef6f8;border-left:3px solid #1d5f7a;border-radius:6px;padding:8px 12px;margin:4px 0 10px;font-size:15px}
 ol.steps{margin:6px 0 0;padding-left:22px;line-height:1.7}
+.risk-top{display:flex;gap:18px;align-items:center}
+.risk-num{font-family:"JetBrains Mono",monospace;font-size:44px;font-weight:700;line-height:1;min-width:120px}
+.risk-num.check{color:var(--check)} .risk-num.warn{color:var(--warn)} .risk-num.ok{color:var(--ok)}
+.risk-bar{display:flex;height:14px;background:#eef1f4;border-radius:7px;overflow:hidden;margin:16px 0 12px}
+.risk-bar .seg{background:#1d5f7a;border-right:2px solid #fff}
+.risk-bar .seg:nth-child(2){background:#2f7f97}.risk-bar .seg:nth-child(3){background:#a8321c}.risk-bar .seg:nth-child(4){background:#8a5a00}.risk-bar .seg:nth-child(5){background:#5b4fa8}
+.risk-tbl td:nth-child(n+2),.risk-tbl th:nth-child(n+2){text-align:right;width:70px}
+.risk-tbl tr.zero td{color:#9aa4ae}
+.risk-note{margin:12px 0 0;padding:10px 12px;background:#fdf8ee;border-left:3px solid #8a5a00;border-radius:6px;font-size:14px}

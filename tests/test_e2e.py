@@ -68,9 +68,10 @@ class EndToEnd(unittest.TestCase):
         for _, _, page in (self.get("/app.js"), self.get("/public.js"), self.get("/public")):
             self.assertNotRegex(page, r"[\"'>]\s*(Дохио|Тулгалт)")
 
-    def test_no_percent_risk_and_no_full_names(self):
+    def test_risk_index_never_public_and_no_full_names(self):
+        _, _, pub = self.get("/api/public")
+        self.assertNotIn("riskIndex", pub, "нийтийн хэсэгт хувь хүний индекс гарахгүй")
         _, _, body = self.get("/api/cases")
-        self.assertNotIn("riskPct", body)
         self.assertFalse(re.search(r"[а-яөү]{2}\d{8}", body), "бүтэн регистр гарах ёсгүй")
 
     def test_public_insights(self):

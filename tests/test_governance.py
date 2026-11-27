@@ -201,6 +201,7 @@ class ServerTest(unittest.TestCase):
         code, c = self.call("/api/cases/cand-5", "demo-candidate-5")
         self.assertEqual(code, 200)
         self.assertNotIn("priority", c)
+        self.assertNotIn("riskIndex", c, "нэр дэвшигчид индекс харуулахгүй")
         self.assertEqual(self.call("/api/cases/cand-1", "demo-candidate-5")[0], 403)
 
     def test_explanation_with_attachment_type_check(self):

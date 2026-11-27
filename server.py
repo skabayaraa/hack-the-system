@@ -59,11 +59,12 @@ def public_case(c, user, full=True):
     """Дүрээс хамааран хариуг багасгана."""
     keep = {k: v for k, v in c.items() if not k.startswith("_")}
     if user["role"] == "candidate":
-        keep.pop("priority", None)
+        for k in ("priority", "riskIndex", "riskBreakdown"):
+            keep.pop(k, None)
         keep["match"] = {k: v for k, v in c["match"].items() if k in ("status", "statusText", "pseudonymId")}
     if not full:
         keep = {k: keep[k] for k in ("id", "label", "positionId", "positionName", "organization", "masked",
-                                     "headline", "signalCount", "checkRequiredCount", "priority", "match")
+                                     "headline", "signalCount", "checkRequiredCount", "priority", "riskIndex", "match")
                 if k in keep}
     return keep
 

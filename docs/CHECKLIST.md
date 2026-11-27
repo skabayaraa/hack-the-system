@@ -14,7 +14,7 @@
 | ✅ | Ёс зүй, хууль зүйн нийцэл | `README.md` §5, `docs/GOVERNANCE.md`, `docs/THREAT_MODEL.md` |
 | ✅ | Код, сан, өгөгдөл, AI-ийн мэдүүлэг | `docs/ATTRIBUTION.md`, `README.md` §6 |
 | ✅ | Цааш хөгжүүлэх төлөвлөгөө | `docs/ROADMAP.md` |
-| ✅ | Тест | `tests/` — 64 тест |
+| ✅ | Тест | `tests/` — 65 тест |
 | ✅ | Нарийвчлалын хэмжилт (FP/FN) | `eval.py`, `out/eval.json`, `docs/CALIBRATION.md` |
 | ✅ | Нууц түлхүүр, бодит өгөгдөл репод ороогүй | `.gitignore` (`var/`, `*.key`, `opendata/`) |
 | ✅ | `LICENSE` файл | MIT |

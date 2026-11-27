@@ -12,6 +12,8 @@
 import argparse
 import base64
 import hashlib
+import hmac
+import time
 import json
 import mimetypes
 import os
@@ -29,6 +31,28 @@ ATT = os.path.join(HERE, "var", "attachments")
 MAGIC = {b"%PDF": ("application/pdf", ".pdf"), b"\x89PNG": ("image/png", ".png"), b"\xff\xd8\xff": ("image/jpeg", ".jpg")}
 
 
+def _mask(x, pairs):
+    if isinstance(x, str):
+        for full, m in pairs:
+            x = x.replace(full, m)
+        return x
+    if isinstance(x, list):
+        return [_mask(v, pairs) for v in x]
+    if isinstance(x, dict):
+        return {k: _mask(v, pairs) for k, v in x.items()}
+    return x
+
+
+def vacancy_data(masked=True):
+    """Зохиомол сонгон шалгаруулалт. masked=True үед бүх мөрөнд 'masks'-ын далдлалтыг хэрэглэнэ."""
+    with open(os.path.join(HERE, "data", "vacancy_demo.json"), encoding="utf-8") as f:
+        d = json.load(f)
+    masks = d.pop("masks", {})
+    d.pop("_note", None)
+    d["masked"] = masked
+    return _mask(d, sorted(masks.items(), key=lambda kv: -len(kv[0]))) if masked else d
+
+
 class App:
     def __init__(self, results_path, users_path=None, var_dir=None):
         self.cfg = load_config()
@@ -39,6 +63,7 @@ class App:
         self.store = Store(os.path.join(vd, "state.json"))
         self.sessions = Sessions(self.users)
         self.vault = AttachmentVault(vd)
+        self.vac_fail = {}           # ip → (буруу оролдлого, түгжээ дуусах хугацаа)
         self.audit.anchor()          # эхлэх бүрт гинжийн толгойг бэхэлнэ
         self.reload()
 
@@ -179,6 +204,8 @@ class Handler(BaseHTTPRequestHandler):
                               "ethics": A.results["ethics"]})
         if path == "/api/public":
             return self.send(public_summary(A))
+        if path == "/api/vacancy":        # сонгон шалгаруулалтын демо: олон нийтэд ДАЛДАЛСАН хувилбар
+            return self.send(vacancy_data(masked=True))
         if path == "/api/sectors":        # бодит өгөгдөл: салбар тус бүрийн нэгтгэсэн хэв маяг
             sp = os.path.join(os.path.dirname(A.results_path), "sector_insights.json")
             return self.send(json.load(open(sp, encoding="utf-8")) if os.path.exists(sp) else {"rows": []})
@@ -285,6 +312,26 @@ class Handler(BaseHTTPRequestHandler):
         path = urlparse(self.path).path
         A = self.app
         ip = self.client_address[0]
+        if path == "/api/vacancy/unlock":   # ажилтны код → далдлалгүй хувилбар (буруу 5 удаа → 5 мин түгжинэ)
+            now_t = time.time()
+            fails, until = A.vac_fail.get(ip, (0, 0))
+            if until > now_t:
+                A.audit.append(None, "vacancy.locked", detail={"ip": ip}, result="denied")
+                return self.err(429, "Олон удаа буруу оролдсон тул 5 минут түгжигдлээ")
+            try:
+                code = str(self.body(1_000).get("code") or "").strip()
+            except (ValueError, json.JSONDecodeError):
+                return self.err(400, "Буруу хүсэлт")
+            want = A.cfg["security"].get("vacancy_code_sha256", "")
+            got = hashlib.sha256(("ilt-vacancy:" + code).encode()).hexdigest()
+            if want and hmac.compare_digest(want, got):
+                A.vac_fail.pop(ip, None)
+                A.audit.append({"user": "vacancy-staff", "role": "analyst"}, "vacancy.unlock", detail={"ip": ip})
+                return self.send(vacancy_data(masked=False))
+            fails += 1
+            A.vac_fail[ip] = (0, now_t + 300) if fails >= 5 else (fails, 0)
+            A.audit.append(None, "vacancy.fail", detail={"ip": ip}, result="denied")
+            return self.err(401, "Код буруу байна")
         if path == "/api/login":
             try:
                 tok = (self.body(10_000).get("token") or "").strip()

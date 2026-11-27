@@ -1,56 +1,7 @@
 "use strict";
-// ЗОХИОМОЛ жишээ өгөгдөл. Хүн, компани бодит биш.
-const NOMINATION = "2026-06";
-const TODAY = "2026-11";
-const DUTIES = ["Яамны төсөв, санхүүжилт", "Замын хөрөнгө оруулалтын төсөл сонгох", "Худалдан авах ажиллагаа, гэрээний санхүүжилт", "Төслийн гүйцэтгэлийн төлбөр батлах"];
-
-const CANDS = [
-  {
-    reg: "УП85****45", name: "Б.Төмөр*****", now: "Хувийн хэвшил — гүйцэтгэх захирал", pct: 78,
-    why: "Нэр дэвшигчийн 12 жил эзэмшсэн замын барилгын компани энэ яамнаас гэрээ авсан, эзэмшлээ томилгооноос 4 сарын өмнө эхнэр, нөхөртөө шилжүүлсэн. Нэр дэвшигч томилогдвол яг энэ компанийн гэрээний санхүүжилт, төлбөрийг батлах эрхтэй болно.",
-    facts: [
-      "Зам-***** ХХК 2025 оны 9 дүгээр сард Зам тээврийн яамнаас 3.4 тэрбум ₮-ийн гэрээ авсан.",
-      "2016–2019 онд яамны хөрөнгө оруулалтын мэргэжилтэн байхдаа тус компанийн хувьцааг эзэмшиж байсан (давхардсан хугацаа).",
-      "60%-ийн эзэмшлийг 2026 оны 2 дугаар сард эхнэр, нөхөртөө шилжүүлсэн; ашиг сонирхлын мэдүүлэгт тусгаагүй.",
-      "Хайрга-*** ХХК (2020 онд байгуулсан) замын материал нийлүүлдэг — албан тушаалын чиг үүрэгтэй давхцана.",
-    ],
-    parts: [["Зөрчлийн зам (гэрээ)", 20], ["Салбартай давхцал", 25], ["Томилгооны өмнөх шилжүүлэг", 20], ["Мэдүүлгийн зөрүү", 10], ["Шинэ компани", 3]],
-    rows: [
-      { label: "ЗТЯ — хөрөнгө оруулалтын мэргэжилтэн", type: "state", from: "2016-03", to: "2019-08" },
-      { label: "Зам-***** ХХК — хувьцаа эзэмшигч (60%)", type: "private", from: "2014-05", to: "2026-02" },
-      { label: "Эхнэр, нөхөр — Зам-***** ХХК (60%)", type: "private", from: "2026-02", to: TODAY },
-      { label: "Хайрга-*** ХХК — гүйцэтгэх захирал", type: "private", from: "2020-01", to: TODAY },
-    ],
-  },
-  {
-    reg: "ЧД79****12", name: "Г.Оюун*****", now: "Төрийн аудитын газар — ахлах аудитор", pct: 41,
-    why: "Нэр дэвшигч өмнө нь ачаа тээврийн компанийг удирдаж, хувьцааг нь эзэмшиж байсан. Тээврийн салбар энэ яамны зохицуулалтад хамаарна. Эзэмшлээ 2020 онд худалдсан ч төрийн албанд орсны дараа 3 сар захирлын албан тушаалаа хавсран хашсан.",
-    facts: [
-      "Логистик-*** ХХК (ачаа тээвэр) — 2015–2021 онд гүйцэтгэх захирал, 2015–2020 онд 20%-ийн хувьцаа эзэмшигч.",
-      "2021 оны 3–6 дугаар сард аудитор, компанийн захирал хоёр албыг давхар хашсан.",
-      "Одоогоор тус компанид эзэмшилгүй; яамнаас гэрээ авсан бүртгэл олдоогүй.",
-    ],
-    parts: [["Салбартай давхцал", 18], ["Давхардсан хугацаа", 15], ["Мэдүүлгийн зөрүү", 8]],
-    rows: [
-      { label: "Логистик-*** ХХК — гүйцэтгэх захирал", type: "private", from: "2015-02", to: "2021-06" },
-      { label: "Логистик-*** ХХК — хувьцаа эзэмшигч (20%)", type: "private", from: "2015-02", to: "2020-12" },
-      { label: "Төрийн аудитын газар — ахлах аудитор", type: "state", from: "2021-03", to: TODAY },
-    ],
-  },
-  {
-    reg: "ИЕ90****07", name: "Д.Номин*****", now: "Сангийн яам — ахлах эдийн засагч", pct: 12,
-    why: "Нэр дэвшигч хэвлэлийн жижиг компанийн хувьцааг 2 жил эзэмшээд төрийн албанд орохоосоо өмнө худалдсан. Энэ салбар зам тээврийн яамны чиг үүрэгтэй давхцахгүй, төрийн албатай давхардсан хугацаа байхгүй.",
-    facts: [
-      "Хэвлэл-*** ХХК — 2017–2019 онд хувьцаа эзэмшигч; төрийн албанд орохоос 3 сарын өмнө худалдсан.",
-      "Ижил хаягт бүртгэлтэй нэг компани илэрсэн — хамаарал нотлогдоогүй.",
-    ],
-    parts: [["Эзэмшлийн өөрчлөлт", 7], ["Дам холбоо (нотлогдоогүй)", 5]],
-    rows: [
-      { label: "Хэвлэл-*** ХХК — хувьцаа эзэмшигч", type: "private", from: "2017-04", to: "2019-02" },
-      { label: "Сангийн яам — эдийн засагч, ахлах эдийн засагч", type: "state", from: "2019-05", to: TODAY },
-    ],
-  },
-];
+// Өгөгдлийг серверээс авна: олон нийтэд /api/vacancy (далдалсан), ажилтанд /api/vacancy/unlock (кодоор, далдлалгүй).
+// Бүтэн хувилбар зөвхөн санах ойд — хуудсыг шинэчлэхэд дахин далдлагдана.
+let D = null;
 
 const TYPE = {
   state: { name: "Төрийн албан тушаал", color: "var(--state)" },
@@ -75,13 +26,14 @@ const ym = (s) => { const [y, m] = s.split("-").map(Number); return y + (m - 1) 
 const months = (a, b) => Math.round((ym(b) - ym(a)) * 12);
 const fmtYm = (s) => { const [y, m] = s.split("-"); return `${y}.${m}`; };
 const dur = (a, b) => { const n = months(a, b), y = Math.floor(n / 12), m = n % 12; return [y ? `${y} жил` : "", m ? `${m} сар` : ""].filter(Boolean).join(" ") || "1 сараас бага"; };
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 const tip = $("tip");
 function showTip(e, html) {
   tip.innerHTML = html; tip.hidden = false;
   const r = (e.currentTarget || e.target).getBoundingClientRect();
   const x = e.clientX ?? r.left + r.width / 2, y = e.clientY ?? r.top;
-  tip.style.left = Math.min(x + 14, innerWidth - tip.offsetWidth - 8) + "px";
+  tip.style.left = Math.max(8, Math.min(x + 14, innerWidth - tip.offsetWidth - 8)) + "px";
   tip.style.top = Math.max(y - tip.offsetHeight - 12, 8) + "px";
 }
 const hideTip = () => { tip.hidden = true; };
@@ -99,41 +51,42 @@ function overlaps(rows) {
   return out;
 }
 
-function timeline(c) {
-  const Y0 = 2014, Y1 = 2027, W = 1000, LW = 330, PAD = 14, RH = 34, TOP = 8;
+// compact: нарийн багана (ажилтны горим) — нэрийг баганын дээр, мөрийг бүтэн өргөнөөр
+function timeline(c, compact) {
+  const Y0 = 2014, Y1 = 2027, W = compact ? 400 : 1000, LW = compact ? 0 : 330, PAD = compact ? 30 : 14;
+  const RH = compact ? 46 : 34, TOP = compact ? 18 : 8, BAR = compact ? 22 : 7;
   const H = TOP + c.rows.length * RH + 30;
-  const x = (s) => LW + ((ym(s) - Y0) / (Y1 - Y0)) * (W - LW - PAD);
+  const x = (s) => LW + PAD / 2 + ((ym(s) - Y0) / (Y1 - Y0)) * (W - LW - PAD);
   const svg = el("svg:svg", { viewBox: `0 0 ${W} ${H}`, role: "img",
     "aria-label": `${c.name}: эзэмшил, албан тушаалын хугацааны шугам` });
   for (let y = Y0; y <= Y1; y++) {
     const gx = x(`${y}-01`);
     svg.append(el("svg:line", { x1: gx, x2: gx, y1: TOP - 4, y2: H - 24, stroke: "#e6eef6", "stroke-width": 1 }));
-    if (y % 2 === 0 || y === Y1) svg.append(el("svg:text", { x: gx, y: H - 8, "text-anchor": "middle", class: "yr", text: y }));
+    if (y % (compact ? 3 : 2) === 0 || y === Y1) svg.append(el("svg:text", { x: gx, y: H - 8, "text-anchor": "middle", class: "yr", text: y }));
   }
   const seg = (r, i, type, extra) => {
-    const x1 = x(r.from), x2 = Math.max(x(r.to), x1 + 3), yy = TOP + i * RH + 7;
-    const title = `${type === "overlap" ? "Давхардсан хугацаа" : r.label}`;
-    const g = el("svg:g", { class: "seg", tabindex: 0, "aria-label": `${title}: ${fmtYm(r.from)} – ${fmtYm(r.to)}, ${dur(r.from, r.to)}`,
-      onmousemove: (e) => showTip(e, `<b>${title}</b>${fmtYm(r.from)} – ${fmtYm(r.to)} · ${dur(r.from, r.to)}${extra || ""}`),
-      onmouseleave: hideTip, onfocus: (e) => showTip(e, `<b>${title}</b>${fmtYm(r.from)} – ${fmtYm(r.to)} · ${dur(r.from, r.to)}${extra || ""}`), onblur: hideTip },
+    const x1 = x(r.from), x2 = Math.max(x(r.to), x1 + 3), yy = TOP + i * RH + BAR;
+    const title = type === "overlap" ? "Давхардсан хугацаа" : r.label;
+    const html = `<b>${esc(title)}</b>${fmtYm(r.from)} – ${fmtYm(r.to)} · ${dur(r.from, r.to)}${extra || ""}`;
+    svg.append(el("svg:g", { class: "seg", tabindex: 0, "aria-label": `${title}: ${fmtYm(r.from)} – ${fmtYm(r.to)}, ${dur(r.from, r.to)}`,
+      onmousemove: (e) => showTip(e, html), onmouseleave: hideTip, onfocus: (e) => showTip(e, html), onblur: hideTip },
       el("svg:rect", { x: x1, y: yy - 4, width: x2 - x1, height: 26, fill: "transparent" }),
       el("svg:rect", { x: x1, y: yy, width: x2 - x1, height: 18, rx: 4, fill: TYPE[type].color,
-        stroke: type === "overlap" ? "#fff" : "none", "stroke-width": type === "overlap" ? 2 : 0 }));
-    svg.append(g);
+        stroke: type === "overlap" ? "#fff" : "none", "stroke-width": type === "overlap" ? 2 : 0 })));
   };
   c.rows.forEach((r, i) => {
-    svg.append(el("svg:text", { x: 0, y: TOP + i * RH + 20, class: "lbl", text: r.label }));
+    svg.append(el("svg:text", { x: compact ? PAD / 2 : 0, y: TOP + i * RH + (compact ? 14 : 20), class: compact ? "lbl sm" : "lbl", text: r.label }));
     seg(r, i, r.type);
   });
-  overlaps(c.rows).forEach((o) => seg(o, o.row, "overlap", `<br>Тэр үед: ${o.with}`));
-  const nx = x(NOMINATION);
+  overlaps(c.rows).forEach((o) => seg(o, o.row, "overlap", `<br>Тэр үед: ${esc(o.with)}`));
+  const nx = x(D.nomination);
   svg.append(el("svg:line", { x1: nx, x2: nx, y1: TOP - 6, y2: H - 24, stroke: "#13263a", "stroke-width": 1.5, "stroke-dasharray": "4 3" }));
-  svg.append(el("svg:text", { x: nx - 4, y: TOP + 2, "text-anchor": "end", class: "yr", text: "томилгоо" }));
+  svg.append(el("svg:text", { x: nx - 4, y: TOP - 8, "text-anchor": "end", class: "yr", text: "томилгоо" }));
   return el("div", { class: "tl" }, el("h4", { text: "Эзэмшил, албан тушаалын хугацааны шугам" }), svg);
 }
 
 // ------------------------------------------------------------------ карт
-function card(c, i) {
+function card(c, i, compact) {
   const L = level(c.pct);
   return el("article", { class: "card cand", "aria-labelledby": `c${i}` },
     el("div", { class: "cand-h" },
@@ -149,15 +102,16 @@ function card(c, i) {
     el("ul", { class: "facts" }, c.facts.map((f) => el("li", { text: f }))),
     el("div", { class: "parts", "aria-label": "Эрсдэлийн индексийн задаргаа" },
       c.parts.map(([n, v]) => el("span", {}, `${n} `, el("b", { text: `+${v}` })))),
-    timeline(c));
+    timeline(c, compact));
 }
 
 // ------------------------------------------------------------------ харьцуулалт
 function compare() {
-  const box = $("cmp");
-  CANDS.forEach((c, i) => {
+  const box = $("cmp"), C = D.candidates;
+  box.replaceChildren();
+  C.forEach((c, i) => {
     const L = level(c.pct);
-    const html = `<b>Нэр дэвшигч ${i + 1} · ${c.name}</b>${c.pct}% — ${L.t}`;
+    const html = `<b>Нэр дэвшигч ${i + 1} · ${esc(c.name)}</b>${c.pct}% — ${L.t}`;
     box.append(el("div", { class: "cmp-row" },
       el("div", { class: "nm" }, `Нэр дэвшигч ${i + 1}`, el("small", { text: c.name })),
       el("div", { class: "track", tabindex: 0, "aria-label": `Нэр дэвшигч ${i + 1}: ${c.pct}%, ${L.t}`,
@@ -169,15 +123,52 @@ function compare() {
   });
   box.append(el("div", { class: "axis", "aria-hidden": "true" }, el("i"),
     el("div", {}, [0, 25, 55, 100].map((v) => el("span", { style: `left:${v}%`, text: `${v}%` }))), el("i")));
-  $("cmpTable").append(
+  $("cmpTable").replaceChildren(
     el("tr", {}, ["Нэр дэвшигч", "РД", "Эрсдэл", "Түвшин"].map((t) => el("th", { text: t }))),
-    CANDS.map((c, i) => el("tr", {}, [`${i + 1}. ${c.name}`, c.reg, `${c.pct}%`, level(c.pct).t].map((t) => el("td", { text: t })))));
+    ...C.map((c, i) => el("tr", {}, [`${i + 1}. ${c.name}`, c.reg, `${c.pct}%`, level(c.pct).t].map((t) => el("td", { text: t })))));
 }
 
-// ------------------------------------------------------------------ эхлэх
-$("duties").append(...DUTIES.map((d) => el("li", { text: d })));
+// ------------------------------------------------------------------ зурах
+function render() {
+  const staff = !D.masked;
+  document.body.classList.toggle("staff", staff);
+  $("staffBar").hidden = !staff;
+  $("loginT").textContent = staff ? "Гарах" : "Ажилтны нэвтрэх";
+  $("loginS").textContent = staff ? "Ажилтны горим — дахин далдлах" : "Нэвтэрвэл далдлалгүй дэлгэрэнгүй мэдээлэл харагдана";
+  $("vacT").textContent = D.vacancy.title;
+  $("post").textContent = D.vacancy.post;
+  $("duties").replaceChildren(...D.vacancy.duties.map((d) => el("li", { text: d })));
+  $("cands").replaceChildren(...D.candidates.map((c, i) => card(c, i, staff)));
+  compare();
+}
+
+async function loadPublic() {
+  const r = await fetch("/api/vacancy");
+  D = await r.json();
+  render();
+}
+
+// ------------------------------------------------------------------ ажилтны нэвтрэлт
+const dlg = $("dlg");
+$("loginBtn").addEventListener("click", () => {
+  if (D && !D.masked) { loadPublic(); return; }          // гарах → дахин далдална
+  $("code").value = ""; $("dlgErr").textContent = "";
+  dlg.showModal(); $("code").focus();
+});
+$("dlgCancel").addEventListener("click", () => dlg.close());
+$("dlgForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const r = await fetch("/api/vacancy/unlock", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ code: $("code").value }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { $("dlgErr").textContent = j.error || "Алдаа гарлаа"; $("code").select(); return; }
+  dlg.close();
+  D = j;
+  render();
+  window.scrollTo({ top: 0 });
+});
+
 $("legend").append(
   ...["state", "private", "overlap"].map((k) => el("span", {}, el("i", { style: `background:${TYPE[k].color}` }), TYPE[k].name)),
   el("span", {}, el("i", { class: "nom" }), "Томилгооны огноо"));
-CANDS.forEach((c, i) => $("cands").append(card(c, i)));
-compare();
+loadPublic();

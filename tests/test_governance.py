@@ -104,6 +104,27 @@ class ServerTest(unittest.TestCase):
 
     sessions = {}
 
+    def test_vacancy_public_is_masked_and_staff_code_unlocks_with_lockout(self):
+        A = server.Handler.app
+        A.vac_fail.clear()
+        code, d = self.raw("/api/vacancy")
+        self.assertEqual(code, 200)
+        self.assertTrue(d["masked"])
+        text = json.dumps(d, ensure_ascii=False)
+        full = json.load(open(os.path.join(ROOT, "data", "vacancy_demo.json"), encoding="utf-8"))["masks"]
+        for secret in full:                       # бүтэн нэр, регистр, компанийн нэр нийтэд гарахгүй
+            self.assertNotIn(secret, text)
+        self.assertNotIn("masks", d)
+        code, d = self.raw("/api/vacancy/unlock", {"code": "9088"})
+        self.assertEqual((code, d["masked"]), (200, False))
+        self.assertEqual(d["candidates"][0]["reg"], "УП85031245")
+        for _ in range(5):
+            code, _d = self.raw("/api/vacancy/unlock", {"code": "0000"})
+        self.assertEqual(code, 401)
+        code, _d = self.raw("/api/vacancy/unlock", {"code": "9088"})   # түгжигдсэн үед зөв код ч хүчингүй
+        self.assertEqual(code, 429)
+        A.vac_fail.clear()
+
     def raw(self, path, body=None, headers=None):
         req = urllib.request.Request(self.base + path, method="POST" if body is not None else "GET",
                                      data=json.dumps(body).encode() if body is not None else None,

@@ -114,12 +114,54 @@ def signal_eval(cfg):
     return (tp, fp, fn, tn), per, errors
 
 
+def background_rate(cfg, n=300, seed=5):
+    """Хэв маяг суулгаагүй санамсаргүй хүмүүсийг (data/big_small-ийн шуугиан) уул уурхайн албан тушаалд нэр дэвшсэн
+    гэж үзээд үнэлнэ. Тэдний хэд нь «Яаралтай» гарч байгаа нь буруу анхааруулгын ойролцоо түвшин."""
+    import csv as _csv, tempfile
+    import biglink, loader, engine
+    src = os.path.join(HERE, "data", "big_small")
+    if not os.path.exists(src):
+        import make_bigdata
+        make_bigdata.main(["--out", src])
+    srcs = biglink.open_sources(src)
+    rows = lambda name, cols: list(srcs[name].rows(cols))
+    names = {r[0]: r for r in rows("person_names", ["id", "nameType", "script", "givenName", "patronymicName", "familyName"])
+             if r[2] == "Cyrl"}
+    pkey = b"bg"
+    T = {k: [] for k in loader.SCHEMA}
+    for r in rows("persons", ["id", "statementDate", "identifier"]):
+        nm = names.get(r[0], ("", "", "", "", "", ""))
+        T["persons"].append({"recordId": r[0], "statementId": "", "statementDate": r[1], "recordStatus": "new",
+                             "pseudonymId": loader.pseudonym(r[0], pkey), "givenName": nm[3], "patronymicName": nm[4],
+                             "familyName": nm[5], "nationality": "MN", "identifierMasked": r[2]})
+    for r in rows("entities", biglink.FILES["entities"]):
+        T["entities"].append({"recordId": r[0], "statementId": "", "statementDate": r[1], "recordStatus": "new", "name": r[2],
+                              "entityTypeDetails": r[3], "registerNumber": r[4], "foundingDate": r[5],
+                              "dissolutionDate": r[6], "registeredAddress": r[7], "status": ""})
+    for r in rows("activities", biglink.FILES["activities"]):
+        T["activities"].append({"recordId": r[0], "code": loader.norm_isic(r[1]), "name": r[2], "licenseOrg": r[3],
+                                "licenseNumber": r[4], "startDate": r[5], "endDate": r[6], "status": r[7]})
+    T["relationships"] = biglink.relationships_rows(rows("relationships", biglink.REL_COLS), rows("interests", biglink.INT_COLS))
+    raw, _ = loader.load_raw(os.path.join(HERE, "data", "raw"))
+    T["positions"] = raw["positions"]
+    d = tempfile.mkdtemp()
+    loader.write_normalized(T, {"counts": {}, "warnings": [], "errors": []}, d)
+    D = engine.Data(d, cfg)
+    pos = T["positions"][0]
+    pool = sorted(p for p in D.persons if p.startswith("mn-person-N"))
+    sample = random.Random(seed).sample(pool, min(n, len(pool)))
+    idx = [engine.assess(pid, pos, D, cfg)["riskIndex"] for pid in sample]
+    urgent = sum(1 for x in idx if x >= 55)
+    return {"n": len(idx), "urgentShare": urgent / len(idx), "mediumShare": sum(1 for x in idx if 25 <= x < 55) / len(idx),
+            "meanIndex": round(sum(idx) / len(idx), 1), "maxIndex": max(idx)}
+
+
 def main():
     cfg = load_config()
     res = matching_eval(cfg)
     rows = []
-    for name, accept in (("Тулгалт — автомат холболт (≥ auto_link)", ("linked",)),
-                         ("Тулгалт — хянах дараалалд орсон (≥ review)", ("linked", "review"))):
+    for name, accept in (("Мэдээллийн тохирол — автомат (≥ 0.95)", ("linked",)),
+                         ("Мэдээллийн тохирол — шинжээчийн хяналтад (≥ 0.50)", ("linked", "review"))):
         tp, fp, fn, tn = score_matching(res, accept)
         rows.append({"name": name, **rates(tp, fp, fn, tn), "n": len(res)})
     sweep = []
@@ -129,14 +171,18 @@ def main():
         tp, fp, fn, tn = score_matching(matching_eval(c2), ("linked",))
         sweep.append({"autoLink": thr, **rates(tp, fp, fn, tn)})
     (tp, fp, fn, tn), per, errors = signal_eval(cfg)
-    rows.append({"name": "Дохио — бүх төрөл (6 туршилтын нэр дэвшигч)", **rates(tp, fp, fn, tn), "n": tp + fp + fn + tn})
-    names = {"sector_overlap": "салбар", "pre_nomination_transfer": "шилжүүлэг", "round_trip": "round-trip",
-             "declaration_gap": "мэдүүлэг", "new_entity": "шинэ ААН", "opendata_hint": "OpenData шинж"}
+    rows.append({"name": "Анхаарах тэмдэг — бүх төрөл (6 туршилтын нэр дэвшигч)", **rates(tp, fp, fn, tn), "n": tp + fp + fn + tn})
+    names = {"sector_overlap": "салбартай давхцал", "pre_nomination_transfer": "эзэмшлийн шилжүүлэг", "round_trip": "эргүүлэн авалт",
+             "declaration_gap": "мэдүүлгийн зөрүү", "new_entity": "шинэ компани", "opendata_hint": "дам холбоо"}
     for k, v in per.items():
         rows.append({"name": f"  · {names[k]}", **rates(*v), "n": sum(v)})
-    out = {"note": "Синтетик туршилтын багц. Тулгалт: 2000 хүнтэй популяц, 200 эерэг + 200 ижил төстэй сөрөг. "
-                   "Бодит калибровкийг шинжээчийн тэмдэглэсэн бодит жишээгээр давтана.",
-           "rows": rows, "autoLinkSweep": sweep, "signalErrors": errors}
+    bg = background_rate(cfg)
+    rows.append({"name": f"Энгийн хүнд «Яаралтай» гэж буруу гарсан ({bg['n']} хүн)", "fpRate": bg["urgentShare"],
+                 "fnRate": None, "precision": None, "recall": None, "n": bg["n"]})
+    out = {"note": "Синтетик туршилт. Тохирол: 2000 хүнтэй популяц, 200 эерэг + 200 ижил төстэй сөрөг. Анхаарах тэмдэг: "
+                   "6 тэмдэглэсэн нэр дэвшигч. Буруу анхааруулга: хэв маяг суулгаагүй энгийн хүмүүс. Бодит калибровкийг "
+                   "шинжээчийн тэмдэглэсэн бодит хэргээр давтана.",
+           "rows": rows, "autoLinkSweep": sweep, "signalErrors": errors, "background": bg}
     os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
     with open(os.path.join(HERE, "out", "eval.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=2)
@@ -144,7 +190,7 @@ def main():
     print(f"{'Хэмжүүр':48} {'FP':>7} {'FN':>7} {'Precision':>10} {'Recall':>8}")
     for r in rows:
         print(f"{r['name']:48} {pct(r['fpRate']):>7} {pct(r['fnRate']):>7} {pct(r['precision']):>10} {pct(r['recall']):>8}")
-    print("\nauto_link босгын калибровк (тулгалт):")
+    print("\nАвтомат тохирлын босгын калибровк:")
     for s in sweep:
         print(f"  ≥{s['autoLink']:.2f}: FP {pct(s['fpRate'])}  FN {pct(s['fnRate'])}")
     for e in errors:

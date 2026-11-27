@@ -116,7 +116,7 @@ class EngineTest(unittest.TestCase):
         try:
             out = engine.run(self.data, os.path.join(ROOT, "data", "candidates.csv"), self.cfg)
             c1 = out["candidates"][0]
-            self.assertTrue(any("OpenData-д бүртгэгдээгүй" in m for m in c1["missingData"]))
+            self.assertTrue(any("Ураг төрлийн бүртгэл ашиглах боломжгүй" in m for m in c1["missingData"]))
         finally:
             os.rename(os.path.join(self.data, "kinship.bak"), os.path.join(self.data, "kinship.csv"))
 

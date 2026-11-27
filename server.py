@@ -257,7 +257,7 @@ class Handler(BaseHTTPRequestHandler):
             if cid not in seen and len(seen) >= sec["bulk_access_max_cases"]:
                 A.audit.append(u, "bulk_access.blocked", cid, purpose=purpose, result="denied",
                                detail={"viewedInWindow": len(seen)})
-                return self.err(429, "Богино хугацаанд хэт олон хэрэг нээсэн тул түр хаагдлаа. Ахлах шинжээчид мэдэгдсэн.")
+                return self.err(429, "Богино хугацаанд хэт олон хэрэг нээсэн тул хандалтыг түр хаалаа. Ахлах шинжээчид мэдэгдсэн.")
         A.audit.append(u, "case.view", cid, purpose=purpose)
         out = public_case(c, u)
         out["workflow"] = A.store.for_case(cid)
@@ -294,7 +294,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send({"session": sid, "idleMinutes": A.sessions.idle // 60})
             A.audit.append(None, "auth.locked" if st == "locked" else "auth.fail", detail={"ip": ip}, result="denied")
             return self.err(429 if st == "locked" else 401,
-                            "Олон удаа буруу оролдсон тул 5 минут түгжигдлээ" if st == "locked" else "Токен буруу")
+                            "Олон удаа буруу оролдсон тул 5 минут түгжигдлээ" if st == "locked" else "Нэвтрэх код буруу байна")
         u = self.user()
         if path == "/api/logout":
             A.audit.append(u, "auth.logout")
@@ -370,10 +370,10 @@ class Handler(BaseHTTPRequestHandler):
         except ValueError:
             raise ValueError("Хавсралт буруу кодлогдсон")
         if len(raw) > sec["attachment_max_bytes"]:
-            raise ValueError("Хавсралт 2MB-аас их байна")
+            raise ValueError("Хавсралтын хэмжээ 2 МБ-аас хэтэрсэн байна")
         kind = next((v for k, v in MAGIC.items() if raw.startswith(k)), None)
         if not kind or kind[0] not in sec["attachment_types"]:
-            raise ValueError("Зөвхөн PDF, PNG, JPEG файл хавсаргана")
+            raise ValueError("Зөвхөн PDF, PNG, JPEG хэлбэрийн файл хавсаргана уу")
         h = hashlib.sha256(raw).hexdigest()
         self.app.vault.put(h + kind[1], raw)
         name = re.sub(r"[^\w\-. ]", "_", a.get("name") or "file")[:120]

@@ -35,8 +35,8 @@ LEVEL_RANK = {"self": 6, "close": 5, "indirect": 4, "kin_hint": 3, "business": 2
 LEVEL_MN = {"self": "Нэр дэвшигч өөрөө", "close": "Ойрын хамаарал (бүртгэлээр)", "indirect": "Дам хамаарал (бүртгэлээр)",
             "kin_hint": "Хамаатан байж болзошгүй (баталгаажаагүй)", "business": "Бизнесийн холбоо (OpenData)",
             "none": "Хамаарал илрээгүй"}
-NOM = {"spouse": "эхнэр/нөхөр", "sibling": "ах/эгч/дүү", "child": "хүүхэд", "parent": "эцэг/эх"}
-GEN = {"spouse": "эхнэр/нөхрийн", "sibling": "ах/эгч/дүүгийн", "child": "хүүхдийн", "parent": "эцэг/эхийн"}
+NOM = {"spouse": "эхнэр, нөхөр", "sibling": "ах, эгч, дүү", "child": "хүүхэд", "parent": "эцэг, эх"}
+GEN = {"spouse": "эхнэр, нөхрийн", "sibling": "ах, эгч, дүүгийн", "child": "хүүхдийн", "parent": "эцэг, эхийн"}
 CLOSE = {"spouse", "sibling", "child", "parent"}
 
 # Илэрсэн зүйл бүрт шинжээчийн хийх дараагийн алхам (зөвлөмж). Яллах биш — нягтлах арга.
@@ -80,8 +80,88 @@ def low1(s):
 
 
 def months(days):
+    """Хугацааг уншихад амар хэлбэрт: 18 хоногийн / 4 сарын / 2 жил 6 сарын"""
     m = round(days / 30.4)
-    return f"{days} хоногийн" if m < 1 else f"{m} сарын"
+    if m < 1:
+        return f"{days} хоногийн"
+    if m < 12:
+        return f"{m} сарын"
+    y, r = divmod(m, 12)
+    return f"{y} жилийн" if r == 0 else f"{y} жил {r} сарын"
+
+# ---------------------------------------------------------------- монгол хэлний туслахууд
+BACK, FRONT = set("аоуяёюы"), set("эөүеи")
+MONTH_SUFFIX = {1: "дүгээр", 4: "дүгээр", 9: "дүгээр", 11: "дүгээр"}
+
+
+def _last_vowel(word):
+    for ch in reversed(word.lower()):
+        if ch in BACK or ch in FRONT:
+            return ch
+    return "а"
+
+
+def _is_abbr(word):
+    w = word.strip("«»\"")
+    return len(w) >= 2 and w.isupper()
+
+
+def gen(name):
+    """Харьяалахын тийн ялгал: «...ХХК» → «...ХХК-ийн», «Холбоо» → «Холбооны», «малтмал» → «малтмалын»."""
+    last = name.split()[-1] if name.split() else name
+    if _is_abbr(last):
+        return name + "-ийн"
+    v = _last_vowel(last)
+    back = v in BACK or v == "о" or v == "у"
+    if last[-1].lower() in "аэиоөуүяеёю":
+        if last[-2:].lower() in ("аа", "оо", "уу", "ээ", "өө", "үү", "ий", "ой", "уй", "ай"):
+            return name + ("ны" if back else "ний")
+        return name + ("гийн" if not back else "гийн")
+    if last[-1].lower() == "н":
+        return name + ("ы" if back else "ий")
+    return name + ("ын" if back else "ийн")
+
+
+def acc(name):
+    """Заахын тийн ялгал: «...ХХК» → «...ХХК-ийг», «Холбоо» → «Холбоог»."""
+    last = name.split()[-1] if name.split() else name
+    if _is_abbr(last):
+        return name + "-ийг"
+    if last[-1].lower() in "аэиоөуүяеёю":
+        return name + "г"
+    back = _last_vowel(last) in BACK
+    return name + ("ыг" if back else "ийг")
+
+
+def com(name):
+    """Хамтын тийн ялгал: «...ХХК» → «...ХХК-тай»."""
+    last = name.split()[-1] if name.split() else name
+    if _is_abbr(last):
+        return name + "-тай"
+    v = _last_vowel(last)
+    return name + ("той" if v == "о" else "төй" if v == "ө" else "тай" if v in BACK else "тэй")
+
+
+def mn_date(iso):
+    """'2026-06-20' → '2026 оны 6 дугаар сарын 20'"""
+    if not iso:
+        return ""
+    y, m, dd = iso[:10].split("-")
+    m = int(m)
+    return f"{y} оны {m} {MONTH_SUFFIX.get(m, 'дугаар')} сарын {int(dd)}"
+
+
+def share_word(x):
+    return f"{x:g} хувь" if x is not None else ""
+
+
+def share_acc(x):
+    return f"{x:g} хувийг" if x is not None else ""
+
+
+def share_gen(x):
+    return f"{x:g} хувийн" if x is not None else ""
+
 
 
 def addr_key(s):
@@ -220,13 +300,13 @@ def person_label(pid, relmap, D):
     lvl, path = relmap.get(pid, ("none", []))
     ps = D.persons.get(pid, {}).get("pseudonymId", pid)
     if lvl == "self":
-        return "Нэр дэвшигч өөрөө", lvl
+        return "Нэр дэвшигч", lvl
     if lvl == "business":
-        return f"Бизнесийн түнш ({ps})", lvl
+        return f"Бизнесийн хамтрагч ({ps})", lvl
     if lvl == "kin_hint":
-        return f"Ах/эгч/дүү байж болзошгүй хүн ({ps}, баталгаажаагүй)", lvl
+        return f"Ах, эгч, дүү байж болзошгүй хүн ({ps}, нотлогдоогүй)", lvl
     if lvl == "none":
-        return f"Хамааралгүй хувь хүн ({ps})", lvl
+        return f"Хамаарал тогтоогдоогүй хүн ({ps})", lvl
     return cap(" ".join([GEN[p] for p in path[:-1]] + [NOM[path[-1]]])), lvl
 
 
@@ -235,9 +315,9 @@ def person_label_gen(pid, relmap):
     if lvl in ("close", "indirect"):
         return " ".join(GEN[p] for p in path), lvl
     if lvl == "self":
-        return "нэр дэвшигчийн өөрийн", lvl
+        return "нэр дэвшигчийн", lvl
     if lvl == "kin_hint":
-        return "ах/эгч/дүү байж болзошгүй хүний", lvl
+        return "ах, эгч, дүү байж болзошгүй хүний", lvl
     return "", lvl
 
 
@@ -282,7 +362,7 @@ def sector_of(acts, pos, cfg):
 def timeline(eid, nom, relmap, D, cfg):
     ivs = [iv for iv in D.intervals if iv["subject"] == eid]
     ent = D.entities[eid]
-    events = [{"date": ent["foundingDate"], "kind": "founded", "text": "Байгууллага бүртгэгдсэн"}] \
+    events = [{"date": ent["foundingDate"], "kind": "founded", "text": "Улсын бүртгэлд бүртгэгдсэн"}] \
         if ent.get("foundingDate") else []
     dates = sorted({iv["start"] for iv in ivs} | {iv["end"] for iv in ivs if iv["end"]})
     transfers = []
@@ -300,26 +380,26 @@ def timeline(eid, nom, relmap, D, cfg):
                 tos = [{"label": lbl, "level": lvl, "share": o["share"]}
                        for o in opens for lbl, lvl in [party_label(o["party"], day, relmap, D)]]
                 events.append({"date": dt, "kind": "transfer", "flag": flag, "fromLevel": flvl,
-                               "text": f"{frm} эзэмшлээ ({fmt_share(c['share'])}) шилжүүлсэн", "to": tos})
+                               "text": f"{frm}: {share_gen(c['share'])} эзэмшлээ шилжүүлсэн" if c["share"] else f"{frm}: эзэмшлээ шилжүүлсэн", "to": tos})
                 transfers.append({"date": dt, "daysBefore": days_before, "fromLevel": flvl, "fromLabel": frm,
                                   "fromParty": c["party"], "share": c["share"], "to": tos})
             else:
                 events.append({"date": dt, "kind": "left", "flag": flag,
-                               "text": f"{frm} эзэмшлээс гарсан ({fmt_share(c['share'])})"})
+                               "text": f"{frm}: эзэмшлээс гарсан" + (f" ({share_word(c['share'])})" if c["share"] else "")})
         if not closes:
             for o in opens:
                 lbl, lvl = party_label(o["party"], day, relmap, D)
-                sh = f" — {fmt_share(o['share'])}" if o["share"] else ""
-                events.append({"date": dt, "kind": "owner", "text": f"{lbl} эзэмшигч болсон{sh}", "level": lvl,
+                txt = f"{lbl}: {share_acc(o['share'])} эзэмшиж эхэлсэн" if o["share"] else f"{lbl}: эзэмшигч болсон"
+                events.append({"date": dt, "kind": "owner", "text": txt, "level": lvl,
                                "flag": flag if lvl != "none" else None})
         for iv in ivs:
             if iv["role"] in OWNER_ROLES:
                 continue
             lbl, _ = party_label(iv["party"], day, relmap, D)
             if iv["start"] == dt:
-                events.append({"date": dt, "kind": "role", "text": f"{lbl} — {iv['role'].lower()} болсон"})
+                events.append({"date": dt, "kind": "role", "text": f"{lbl}: «{iv['role']}» үүрэгт томилогдсон"})
             if iv["end"] == dt:
-                events.append({"date": dt, "kind": "role", "text": f"{lbl} — {iv['role'].lower()}ийн үүргээс гарсан"})
+                events.append({"date": dt, "kind": "role", "text": f"{lbl}: «{iv['role']}» үүргээс чөлөөлөгдсөн"})
     for e in D.events.get(eid, []):
         events.append({"date": e["date"], "kind": "lifecycle", "text": e["detail"],
                        "flag": f"Нэр дэвшихээс {months((nom - d(e['date'])).days)} өмнө"
@@ -444,15 +524,15 @@ def assess(pid, pos, D, cfg):
             strength = 0.3
         s_e = sec * strength
         if s_e > 0:
-            who = ", ".join(f"{low1(o['label'].split(' — ')[0])} {fmt_share(o['share'])}".strip()
-                            for o in owners if o["level"] != "none") or "саяхныг хүртэл нэр дэвшигч"
-            txt = (f"{name} нь {sec_desc} эрхэлдэг. Энэ нь {pos['plainSector']} салбарыг хариуцах албан тушаалтай "
-                   f"{'шууд' if sec >= 1 else 'шууд бус'} давхцаж байна. Одоо эзэмшиж буй: {who}.")
+            who = "; ".join(f"{low1(o['label'].split(' — ')[0])}" + (f" — {share_word(o['share'])}" if o["share"] else "")
+                            for o in owners if o["level"] != "none") or "саяхныг хүртэл нэр дэвшигч өөрөө"
+            txt = (f"{gen(name)} үйл ажиллагаа ({sec_desc}) нь {gen(pos['plainSector'])} салбарыг хариуцах энэ албан "
+                   f"тушаалын чиг үүрэгтэй {'шууд' if sec >= 1 else 'шууд бусаар'} давхцаж байна. Одоогийн эзэмшигч: {who}.")
             if lic:
-                txt += " Тусгай зөвшөөрлийг нь энэ албан тушаалын хяналтын хүрээний байгууллага олгосон."
+                txt += " Компанийн тусгай зөвшөөрлийг энэ албан тушаалын хяналтад байдаг байгууллага олгосон."
             add("sector_overlap", s_e, txt, eid, hint=all(o["level"] == "kin_hint" for o in owners if o["level"] != "none"))
         elif pos and sec == 0:
-            info.append(f"{name}: үйл ажиллагаа ({sec_desc or 'бүртгэлгүй'}) нь энэ албан тушаалын салбартай давхцахгүй.")
+            info.append(f"{gen(name)} үйл ажиллагаа ({sec_desc or 'бүртгэлгүй'}) энэ албан тушаалын салбартай давхцахгүй.")
 
         # 2. томилгооны өмнөх шилжүүлэг
         for t in transfers:
@@ -462,61 +542,60 @@ def assess(pid, pos, D, cfg):
             v = recency(t["daysBefore"], cfg) * rec
             if v <= 0:
                 continue
-            tos = ", ".join(f"{fmt_share(x['share'])} → {x['label']}" for x in t["to"])
-            who = "нэр дэвшигч" if t["fromLevel"] == "self" else low1(t["fromLabel"]) + " нь"
+            tos = "; ".join(f"{low1(x['label'])}" + (f" — {share_word(x['share'])}" if x["share"] else "") for x in t["to"])
+            who = "Нэр дэвшигч" if t["fromLevel"] == "self" else cap(t["fromLabel"])
             add("pre_nomination_transfer", v,
-                f"{t['date']}-нд (нэр дэвшихээс {months(t['daysBefore'])} өмнө) {who} {name}-ийн "
-                f"{fmt_share(t['share'])}-ийг шилжүүлсэн: {tos}.", eid,
+                f"{who} {mn_date(t['date'])}-нд, өөрөөр хэлбэл нэр дэвшихээс {months(t['daysBefore'])} өмнө "
+                f"{gen(name)} {share_acc(t['share']) or 'эзэмшлийг'} шилжүүлсэн. Хүлээн авагч: {tos}.", eid,
                 hint=all(x["level"] == "kin_hint" for x in t["to"]))
 
         # 3. round-trip ба дамжуулагч
         for c in cycles:
             v = 1.0 if c["sameParty"] else (0.7 if c["hint"] else 0.9)
-            how = f"ижил этгээд буцааж авсан ({low1(c['to'])})" if c["sameParty"] else f"{low1(c['to'])} руу шилжсэн"
+            tail = " Эзэмшлийг анхны эзэмшигч эргүүлэн авсан." if c["sameParty"] else ""
             add("round_trip", v,
-                f"{name}: {c['out']}-нд эзэмшил гадагш шилжсэн ({low1(c['from'])} → {c['via']}); {c['days']} "
-                f"хоногийн дараа ({c['back']}) {how}.", eid, hint=c["hint"])
+                f"{name}: {low1(c['from'])} → {low1(c['via'])} ({mn_date(c['out'])}) → {low1(c['to'])} ({mn_date(c['back'])}). "
+                f"Түр эзэмшлийн хугацаа {c['days']} хоног.{tail}", eid, hint=c["hint"])
         for p in passes:
             add("round_trip", 0.5 if not cycles else sig["round_trip"]["strength"],
-                f"{name}: {p['party']} эзэмшлийг ердөө {p['days']} хоног ({p['start']} → {p['end']}) барьж байгаад "
-                f"цааш шилжүүлсэн — дамжуулагч (нэрлэсэн) эзэмшигч байж болзошгүй.", eid)
+                f"{name}: {low1(p['party'])} эзэмшлийг ердөө {p['days']} хоног ({mn_date(p['start'])} – "
+                f"{mn_date(p['end'])}) хадгалаад дараагийн эзэмшигчид шилжүүлсэн. Нэрлэсэн (түр) эзэмшигч байж болзошгүй.", eid)
 
         # 4. мэдүүлгийн зөрүү
         if D.has_declarations:
             held = bool(fam_owners) or bool(recent_out)
             if held and eid not in declared:
                 only_hint = fam_owners and all(o["level"] == "kin_hint" for o in fam_owners) and not recent_out
-                who = fam_owners[0]["label"] if fam_owners else "Нэр дэвшигч (сүүлийн 2 жилд)"
+                who = fam_owners[0]["label"] if fam_owners else "нэр дэвшигч (сүүлийн 2 жилд эзэмшиж байсан)"
                 add("declaration_gap", 0.6 if only_hint else 1.0,
-                    f"{name} ({low1(who)} эзэмшдэг/эзэмшиж байсан) АТГ-ын мэдүүлэгт тусгагдаагүй.", eid, hint=only_hint)
+                    f"{acc(name)} ашиг сонирхлын мэдүүлэгт тусгаагүй байна. Эзэмшигч: {low1(who)}.", eid, hint=only_hint)
             elif eid in declared and sec >= 1 and fam_owners and dc.get("conclusion") == "Зөрчилгүй":
                 add("declaration_gap", 0.5,
-                    f"{name}-ийг мэдүүлсэн боловч хамаарал бүхий этгээд нь салбарын давхцалтай энэ компанийг "
-                    f"одоо ч эзэмшиж байхад \"зөрчилгүй\" гэж дүгнэсэн.", eid)
+                    f"{acc(name)} мэдүүлэгт тусгасан боловч салбартай давхцалтай уг компанийг хамаарал бүхий этгээд "
+                    f"одоо ч эзэмшиж байхад мэдүүлгийн дүгнэлт «Зөрчилгүй» гэж гарсан.", eid)
             elif fam_owners:
-                info.append(f"{name}: {low1(fam_owners[0]['label'])} эзэмшдэг, мэдүүлэгт тусгагдсан.")
+                info.append(f"{acc(name)} {low1(fam_owners[0]['label'])} эзэмшдэг бөгөөд мэдүүлэгт тусгасан.")
 
         # 5. шинэ ААН
         if ent.get("foundingDate"):
             fd = (nom - d(ent["foundingDate"])).days
             if 0 <= fd <= A["new_entity_days"] and fam_owners:
-                add("new_entity", 0.6, f"{name} нэр дэвшихээс {months(fd)} өмнө байгуулагдсан; эзэмшигч: "
-                                       f"{low1(fam_owners[0]['label'])}.", eid)
+                add("new_entity", 0.6, f"{name} нэр дэвшихээс {months(fd)} өмнө байгуулагдсан бөгөөд "
+                                       f"{low1(fam_owners[0]['label'])} эзэмшдэг.", eid)
 
         # 6. OpenData-гийн шууд бус холбоос
         for o in owners:
             if o["level"] == "kin_hint":
-                add("opendata_hint", 0.5, f"{name}-ийн одоогийн эзэмшигч {o['label'].split(' (')[0].lower()}: OpenData-д "
-                                          f"нэр дэвшигчтэй ижил эцгийн нэр, ургийн овогтой. Ураг төрлийн бүртгэлээр "
-                                          f"баталгаажаагүй.", eid, hint=True)
+                add("opendata_hint", 0.5, f"{gen(name)} одоогийн эзэмшигч нэр дэвшигчтэй ижил эцгийн нэр, ургийн овогтой "
+                                          f"тул ах, эгч, дүү байж болзошгүй. Ураг төрлийн бүртгэлээр нотлогдоогүй.", eid, hint=True)
         for iv in ivs:
             p = iv["party"]
             if p in D.entities and p != eid and p not in linked:
                 k = addr_key(D.entities[p].get("registeredAddress"))
                 if k and k in home_addr:
-                    add("opendata_hint", 0.5, f"{D.entities[p]['name']} ({name}-ийн эзэмшигч байсан) нь нэр дэвшигчийн "
-                                              f"{D.entities[home_addr[k]]['name']}-тэй ижил хаягт бүртгэлтэй. "
-                                              f"Холбоо нь баталгаажаагүй.", eid, hint=True)
+                    add("opendata_hint", 0.5, f"{acc(name)} түр эзэмшиж байсан {D.entities[p]['name']} нь "
+                                              f"{com(D.entities[home_addr[k]]['name'])} ижил хаягт бүртгэлтэй. "
+                                              f"Холбоо нотлогдоогүй.", eid, hint=True)
 
         for e in events:
             for c in cycles:
@@ -538,9 +617,9 @@ def assess(pid, pos, D, cfg):
                           "declared": eid in declared, "cycles": cycles, "passThrough": passes})
 
     for e in D.events.get(pid, []):
-        info.append(f"{e['date']}: {e['detail']} (нэр дэвшигчид бүртгэлтэй).")
+        info.append(f"{mn_date(e['date'])}: {e['detail']} (нэр дэвшигчийн нэр дээр бүртгэлтэй).")
     for t in post_nom:
-        info.append(f"{t['date']}: нэр дэвшсэний дараа эзэмшил шилжсэн ({low1(t['fromLabel'])}). "
+        info.append(f"{mn_date(t['date'])}: нэр дэвшсэний дараа эзэмшил шилжсэн ({low1(t['fromLabel'])}). "
                     f"Үнэлгээний хугацаанаас гадуур тул тооцоогүй.")
 
     signals = []
@@ -567,19 +646,20 @@ def assess(pid, pos, D, cfg):
 
     missing = []
     if not D.has_kinship:
-        missing.append("Ураг төрлийн бүртгэл OpenData-д бүртгэгдээгүй — ойрын хамаарлыг зөвхөн баталгаажаагүй "
-                       "шинжээр (эцгийн нэр, ургийн овог, хаяг) тэмдэглэв.")
+        missing.append("Ураг төрлийн бүртгэл ашиглах боломжгүй байна. Ойрын хамаарлыг зөвхөн нотлогдоогүй шинжээр "
+                       "(эцгийн нэр, ургийн овог, хаяг) тэмдэглэв.")
     elif not any(l in ("close", "indirect") for l, _ in relmap.values()):
-        missing.append("Энэ хүний ураг төрлийн холбоос бүртгэлд олдсонгүй (байхгүй гэсэн үг биш).")
+        missing.append("Ураг төрлийн бүртгэлээс энэ хүний гэр бүлийн мэдээлэл олдсонгүй. Энэ нь гэр бүлийн гишүүн "
+                       "байхгүй гэсэн үг биш.")
     if not dc:
-        missing.append("АТГ-ын ашиг сонирхлын мэдүүлэг олдсонгүй — мэдүүлгийн зөрүүг тооцоогүй.")
+        missing.append("Ашиг сонирхлын мэдүүлэг олдсонгүй. Тиймээс мэдүүлэг ба бүртгэлийн зөрүүг тооцоогүй.")
     if not pos:
-        missing.append("Албан тушаалын салбарын профайл (positions) олдсонгүй — салбарын давхцлыг тооцоогүй.")
+        missing.append("Албан тушаалын хариуцах салбарын мэдээлэл олдсонгүй. Тиймээс салбартай давхцлыг тооцоогүй.")
     if not linked:
-        missing.append("OpenData-д энэ хүнтэй холбогдох хуулийн этгээд олдсонгүй.")
+        missing.append("Улсын бүртгэлээс энэ хүнтэй холбогдох компани, байгууллага олдсонгүй.")
 
     summary = [s["items"][0]["text"] for s in signals[:2]] or \
-              ["Холбогдсон байгууллагууд энэ албан тушаалын салбартай давхцахгүй, сүүлийн 2 жилд эзэмшил шилжээгүй. "
+              ["Холбогдох компаниуд энэ албан тушаалын салбартай давхцахгүй бөгөөд сүүлийн 2 жилд эзэмшил шилжээгүй. "
                "Онцгой зөрчил ажиглагдаагүй."]
     people = [{"label": person_label(p, relmap, D)[0], "level": LEVEL_MN[l], "levelKey": l,
                "pseudonymId": D.persons[p]["pseudonymId"]}
@@ -625,8 +705,8 @@ def run(data_dir, candidates_path, cfg):
             item.update({"headline": "Үнэлгээ хийгээгүй", "signalCount": 0, "checkRequiredCount": 0, "riskIndex": None,
                          "priority": "—", "signals": [], "notes": [], "companies": [], "people": [],
                          "missingData": [], "declaration": None,
-                         "summary": ["OpenData-д энэ хүнтэй найдвартай таарах бичлэг олдсонгүй (зөвхөн нэрээр таарах "
-                                     "нь хангалтгүй). Буруу хүнийг сэжиглэхгүйн тулд үнэлгээ хийгээгүй."]})
+                         "summary": ["Улсын бүртгэлээс энэ хүнтэй найдвартай тохирох бичлэг олдсонгүй. Зөвхөн нэрийн "
+                                     "тохирол хангалтгүй тул буруу хүнийг сэжиглэхгүйн үүднээс үнэлгээ хийгээгүй."]})
         out.append(item)
     cfg_hash = hashlib.sha256(json.dumps(cfg, sort_keys=True).encode()).hexdigest()[:12]
     # Бүх компани, хүн туршилтын (SYN) бол synthetic=True. Бодит өгөгдөлд нээлттэй горим автоматаар унтарна.
@@ -635,9 +715,9 @@ def run(data_dir, candidates_path, cfg):
             "synthetic": synthetic,
             "source": os.path.basename(candidates_path), "positions": D.positions, "candidates": out,
             "dataReport": {"counts": D.report.get("counts", {}), "warnings": D.report.get("warnings", [])},
-            "ethics": "Энэ нь хууль зүйн буруутгал биш. Нээлттэй өгөгдөл дээрх урьдчилсан мэдээлэл бөгөөд зөвхөн "
-                      "эрх бүхий байгууллагын хяналтын ажлыг эрэмбэлэхэд зориулагдсан. Эцсийн дүгнэлтийг нэр "
-                      "дэвшигчийн тайлбарыг сонссоны дараа эрх бүхий албан тушаалтан гаргана."}
+            "ethics": "Энэхүү мэдээлэл нь хэнийг ч буруутгах, зөрчил тогтоох үндэслэл болохгүй. Нээлттэй өгөгдөлд "
+                      "тулгуурласан урьдчилсан дүн шинжилгээ бөгөөд эрх бүхий байгууллагын хяналтын ажлыг эрэмбэлэхэд "
+                      "зориулагдсан. Эцсийн дүгнэлтийг нэр дэвшигчийн тайлбарыг сонссоны дараа эрх бүхий албан тушаалтан гаргана."}
 
 
 def main():

@@ -47,7 +47,7 @@ async function api(path, opts = {}) {
   if (p) headers["X-Purpose"] = encodeURIComponent(p);
   const r = await fetch(path, { ...opts, headers });
   const body = await r.json().catch(() => ({}));
-  if (r.status === 401 && path !== "/api/login") { sessionStorage.removeItem("ilt.session"); toast("Сешн дууссан — дахин нэвтэрнэ үү"); setTimeout(() => location.reload(), 1200); }
+  if (r.status === 401 && path !== "/api/login") { sessionStorage.removeItem("ilt.session"); toast("Нэвтрэх хугацаа дууссан. Дахин нэвтэрнэ үү."); setTimeout(() => location.reload(), 1200); }
   if (!r.ok) throw Object.assign(new Error(body.error || r.statusText), { status: r.status });
   return body;
 }
@@ -79,7 +79,7 @@ async function login(resume) {
       const r = await fetch("/api/login", { method: "POST", headers: { "Content-Type": "application/json" },
                                             body: JSON.stringify({ token: $("#token").value.trim() }) });
       const b = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error(b.error || "Токен буруу");
+      if (!r.ok) throw new Error(b.error || "Нэвтрэх код буруу байна");
       S.token = b.session; $("#token").value = "";
     }
     S.me = await api("/api/me");
@@ -128,7 +128,7 @@ function renderList() {
   for (const c of S.cases) (groups[c.positionId || "—"] ||= []).push(c);
   for (const [pid, cs] of Object.entries(groups)) {
     const pos = S.positions.find((p) => p.positionId === pid);
-    list.append(h("div", { class: "pos-h" }, pos ? `${pos.positionName}` : "Албан тушаалын профайлгүй"));
+    list.append(h("div", { class: "pos-h" }, pos ? `${pos.positionName}` : "Албан тушаал тодорхойгүй"));
     for (const c of cs) {
       const conf = c.matchConfirmation;
       list.append(h("button", { class: "case", "aria-current": S.current === c.id ? "true" : "false",
@@ -151,7 +151,7 @@ async function openCase(id) {
   if (staff && !$("#purpose").value) {
     $("#purposeWrap").classList.add("need");
     $("#detail").replaceChildren(h("div", { class: "card" }, h("h2", {}, "Хандах зорилгоо сонгоно уу"),
-      h("p", { class: "muted" }, "Хувь хүний мэдээлэлд хандах бүрт зорилгыг заавал бүртгэнэ (зорилгоор хязгаарлах зарчим). Дээд хэсгийн 'Хандах зорилго' талбараас сонгоно уу.")));
+      h("p", { class: "muted" }, "Хувь хүний мэдээлэлд хандах бүрт зорилгыг заавал бүртгэнэ. Дээд хэсгийн «Хандах зорилго» талбараас сонгоно уу.")));
     return;
   }
   try {
@@ -226,11 +226,11 @@ function tabSummary(c, el) {
   grid.append(matchCard(c));
   const side = h("section", { class: "card" }, h("h2", {}, "Мэдээллийн бүрэн байдал"));
   if (c.missingData && c.missingData.length) side.append(h("ul", { class: "small" }, c.missingData.map((x) => h("li", {}, x))));
-  else side.append(h("p", { class: "small muted" }, "Шаардлагатай бүх эх сурвалж байна."));
+  else side.append(h("p", { class: "small muted" }, "Шаардлагатай бүх мэдээлэл бүрэн байна."));
   side.append(h("dl", { class: "kv" },
-    h("dt", {}, "АТГ-ын мэдүүлэг"), h("dd", {}, c.declaration ? `${c.declaration.date} · ${c.declaration.conclusion}` : "Олдсонгүй"),
-    h("dt", {}, "Холбогдох ААН"), h("dd", {}, String((c.companies || []).length)),
-    h("dt", {}, "Тайлбар / хүсэлт"), h("dd", {}, `${c.workflow.explanations.length} / ${c.workflow.reviewRequests.length}`)));
+    h("dt", {}, "Ашиг сонирхлын мэдүүлэг"), h("dd", {}, c.declaration ? `${c.declaration.date} · ${c.declaration.conclusion}` : "Олдсонгүй"),
+    h("dt", {}, "Холбогдох компани"), h("dd", {}, String((c.companies || []).length)),
+    h("dt", {}, "Тайлбар, хүсэлт"), h("dd", {}, `${c.workflow.explanations.length} / ${c.workflow.reviewRequests.length}`)));
   grid.append(side);
   el.append(grid);
   if (c.people && c.people.length) {
@@ -284,14 +284,14 @@ function tabSignals(c, el) {
     const acts = h("div", { class: "row" });
     if (staff) {
       const sel = h("select", {}, S.cfg.decisions.map((x) => h("option", { value: x }, x)));
-      const note = h("input", { placeholder: "Үндэслэл / тэмдэглэл", style: "flex:1;min-width:200px" });
+      const note = h("input", { placeholder: "Үндэслэл, тэмдэглэл", style: "flex:1;min-width:200px" });
       acts.append(sel, note, h("button", { class: "secondary", onclick: async () => {
         if (!(await confirmDialog("Шийдвэр бүртгэх үү?", `«${s.title}»: ${sel.value}. Бүртгэсэн шийдвэр хандалтын бүртгэлд үлдэнэ.`, "Бүртгэх"))) return;
         try { await api(`/api/cases/${c.id}/decisions`, { method: "POST", body: JSON.stringify({ signalKey: s.key, decision: sel.value, note: note.value }) });
               toast("Шийдвэр бүртгэгдлээ"); openCase(c.id); } catch (e) { toast(e.message); } } }, "Шийдвэр бүртгэх"));
     }
     if (S.me.role === "candidate") {
-      acts.append(h("button", { class: "primary", onclick: () => { S.tab = "explain"; S.preSignal = s.key; renderCase(); } }, "Тайлбар / нотлох баримт өгөх"));
+      acts.append(h("button", { class: "primary", onclick: () => { S.tab = "explain"; S.preSignal = s.key; renderCase(); } }, "Тайлбар, нотлох баримт өгөх"));
     }
     if (S.me.permissions.includes("review.request"))
       acts.append(h("button", { class: "secondary", onclick: () => { S.tab = "explain"; S.preSignal = s.key; S.preReview = true; renderCase(); } }, "Хянуулах хүсэлт"));
@@ -301,7 +301,7 @@ function tabSignals(c, el) {
 }
 
 function tabTimeline(c, el) {
-  if (!c.companies.length) { el.append(h("div", { class: "card empty" }, "Холбогдох хуулийн этгээд олдсонгүй.")); return; }
+  if (!c.companies.length) { el.append(h("div", { class: "card empty" }, "Холбогдох компани олдсонгүй.")); return; }
   for (const co of c.companies) {
     const card = h("section", { class: "card" },
       h("div", { class: "row" }, h("h2", { style: "margin:0;flex:1" }, co.name),
@@ -333,7 +333,7 @@ function tabTimeline(c, el) {
 const LEVEL_COLOR = { self: "#1d5f7a", close: "#a8321c", indirect: "#c2410c", kin_hint: "#5b4fa8",
                       business: "#8a5a00", none: "#94a3b8" };
 const LEVEL_LABEL = { self: "Нэр дэвшигч", close: "Ойрын хүн", indirect: "Дам хамаарал", kin_hint: "Нотлогдоогүй хамаатан",
-                      business: "Бизнесийн түнш", none: "Хамааралгүй" };
+                      business: "Бизнесийн хамтрагч", none: "Хамааралгүй" };
 
 function svg(tag, attrs, text) {
   const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
@@ -446,7 +446,7 @@ function network(c) {
     h("span", {}, h("i", { style: "background:#5f6b76;border-radius:2px" }), "Бусад компани"),
     ...[...new Set([...nodes.values()].map((n) => n.kind).filter((k) => !k.startsWith("company")))].map((k) =>
       h("span", {}, h("i", { style: `background:${LEVEL_COLOR[k] || LEVEL_COLOR.none}` }), LEVEL_LABEL[k] || k)),
-    h("span", {}, "— одоо эзэмшиж буй · - - өмнө эзэмшиж байсан"));
+    h("span", {}, "Бүтэн шугам — одоо эзэмшиж буй; тасархай шугам — өмнө эзэмшиж байсан"));
   return h("figure", { class: "gantt network" }, root, legend);
 }
 
@@ -501,8 +501,8 @@ function tabExplain(c, el) {
           } catch (e) { toast(e.message); } } }, "Илгээх"))));
   }
   if (S.me.permissions.includes("review.request")) {
-    const sel = sigSel(), ta = h("textarea", { placeholder: "Юуг хянуулах вэ? (жишээ нь: буруу хүнтэй тулгасан, бүртгэлийн огноо алдаатай)", maxlength: "2000" });
-    const sec = h("section", { class: "card" }, h("h2", {}, "Хянуулах / нягтлуулах хүсэлт"),
+    const sel = sigSel(), ta = h("textarea", { placeholder: "Юуг хянуулах вэ? (жишээ нь: өөр хүнтэй андуурсан, бүртгэлийн огноо алдаатай)", maxlength: "2000" });
+    const sec = h("section", { class: "card" }, h("h2", {}, "Хянуулах хүсэлт гаргах"),
       h("div", { class: "row" }, "Аль зүйлд:", sel), ta,
       h("button", { class: "secondary", style: "margin-top:8px", onclick: async () => {
         try { await api(`/api/cases/${c.id}/review-requests`, { method: "POST", body: JSON.stringify({ signalKey: sel.value, reason: ta.value }) });
@@ -541,7 +541,7 @@ async function showSecurity() {
         h("p", { class: "small" }, chip(sec.attachmentsEncrypted ? "Хавсралт шифрлэгдсэн (AES-256-GCM)" : "Хавсралт шифрлэгдээгүй", sec.attachmentsEncrypted ? "ok" : "check")),
         h("dl", { class: "kv" }, h("dt", {}, "Тохиргооны хувилбар"), h("dd", {}, sec.configVersion),
           h("dt", {}, "Үнэлгээ хийсэн"), h("dd", {}, sec.generatedAt),
-          h("dt", {}, "Тайлбар / хүсэлт / шийдвэр"), h("dd", {}, `${sec.store.explanations} / ${sec.store.reviewRequests} / ${sec.store.decisions}`))),
+          h("dt", {}, "Тайлбар, хүсэлт, шийдвэр"), h("dd", {}, `${sec.store.explanations} / ${sec.store.reviewRequests} / ${sec.store.decisions}`))),
       h("section", { class: "card" }, h("h2", {}, "Хамгаалалтын арга хэмжээ"), h("ul", { class: "small" }, sec.controls.map((x) => h("li", {}, x))))),
     evalCard(sec.eval),
     h("section", { class: "card" }, h("h2", {}, `Сэрэмжлүүлэг (${sec.alerts.length})`),
@@ -559,7 +559,7 @@ function auditTable(rows) {
 }
 
 function evalCard(ev) {
-  if (!ev) return h("section", { class: "card" }, h("h2", {}, "Загварын нарийвчлал"), h("p", { class: "small muted" }, "eval.py ажиллуулаагүй байна."));
+  if (!ev) return h("section", { class: "card" }, h("h2", {}, "Загварын нарийвчлал"), h("p", { class: "small muted" }, "Нарийвчлалын хэмжилт хараахан хийгдээгүй байна."));
   const pct = (x) => (x === null || x === undefined) ? "—" : (100 * x).toFixed(1) + "%";
   return h("section", { class: "card" }, h("h2", {}, "Загварын нарийвчлал (туршилтын багц)"),
     h("p", { class: "small muted" }, ev.note),

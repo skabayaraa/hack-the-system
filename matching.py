@@ -62,9 +62,9 @@ def _name_lr(mask, value, label, why, lr):
     if not v.startswith(mask.prefix):
         return 0.0, True
     if len(v) == mask.length:
-        why.append(f"{label}: эхний үсэг '{mask.prefix}' ба урт {mask.length} таарсан")
+        why.append(f"{label} эхний хоёр үсэг («{mask.prefix}») ба үсгийн тоо ({mask.length}) тохирсон")
         return lr["name_prefix_len"], False
-    why.append(f"{label}: эхний үсэг таарсан, урт зөрсөн ({len(v)} ≠ {mask.length})")
+    why.append(f"{label} эхний үсэг тохирсон, үсгийн тоо зөрсөн ({len(v)} ≠ {mask.length})")
     return lr["name_prefix_len"] * lr["name_len_mismatch"], False
 
 
@@ -73,25 +73,25 @@ def score_person(row, person, cfg):
     Буцаах: (posterior, шалгуурууд, регистрийн нотолгоо байгаа эсэх)"""
     lr_cfg = cfg["matching"]["lr"]
     why, lr = [], 1.0
-    for col, field, label in (("surname", "patronymicName", "Овог"), ("name", "givenName", "Нэр")):
+    for col, field, label in (("surname", "patronymicName", "Овгийн"), ("name", "givenName", "Нэрийн")):
         x, excluded = _name_lr(Mask.parse(row[col]), person.get(field, ""), label, why, lr_cfg)
         if excluded:
-            return 0.0, [f"{label}: эхний үсэг зөрсөн — хасагдсан"], False
+            return 0.0, [f"{label} эхний үсэг зөрсөн тул хасав"], False
         lr *= x
     reg_evidence = False
     rq, rp = RegMask.parse(row.get("register", "")), RegMask.parse(person.get("identifierMasked", ""))
     if rq and rp:
         lt, tl, conflict = rq.compare(rp)
         if conflict:
-            return 0.0, ["Регистрийн мэдэгдэж буй хэсэг зөрсөн — хасагдсан"], False
+            return 0.0, ["Регистрийн дугаарын мэдэгдэж буй хэсэг зөрсөн тул хасав"], False
         if lt:
-            lr *= lr_cfg["reg_letters"]; why.append("Регистрийн 2 үсэг таарсан"); reg_evidence = True
+            lr *= lr_cfg["reg_letters"]; why.append("Регистрийн дугаарын үсэг тохирсон"); reg_evidence = True
         if tl:
-            lr *= lr_cfg["reg_tail4"]; why.append(f"Регистрийн сүүлийн {len(rq.tail)} орон таарсан")
+            lr *= lr_cfg["reg_tail4"]; why.append(f"Регистрийн дугаарын сүүлийн {len(rq.tail)} орон тохирсон")
         elif rq.tail and not rp.tail:
-            why.append("Регистрийн сүүлийн орон OpenData-д бүртгэгдээгүй")
+            why.append("Регистрийн дугаарын сүүлийн орон улсын бүртгэлд байхгүй")
     else:
-        why.append("Регистрийн мэдээлэл OpenData-д бүртгэгдээгүй — зөвхөн нэрээр")
+        why.append("Регистрийн дугаар улсын бүртгэлд байхгүй тул зөвхөн нэрээр харьцуулав")
     prior = cfg["matching"]["prior"]
     return lr * prior / (lr * prior + 1), why, reg_evidence
 

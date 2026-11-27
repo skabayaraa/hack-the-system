@@ -1,6 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap");
 :root{
-  --bg:#EAF4FC; --card:#fff; --line:#d6e4f0; --ink:#13263a; --ink2:#3d5266; --muted:#6a7d90; --grid:#e6eef6;
+  --bg:#CFE7FA; --card:#fff; --line:#c9dcec; --ink:#13263a; --ink2:#3d5266; --muted:#6a7d90; --grid:#e6eef6;
   /* хугацааны шугам (шалгасан палитр) */
   --state:#2a6fb5; --private:#1a9a8a; --overlap:#d9483b;
   /* эрсдэлийн түвшин */

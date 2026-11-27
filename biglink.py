@@ -386,16 +386,22 @@ def level_mn(status, post):
 
 
 # ------------------------------------------------------------------ гол урсгал
-def load_id_map(path):
+def load_id_map(path, xyp=None):
     """Албан ёсны тулгалт: ТАЗ (бүтэн регистртэй) ба УБЕГ хуулийн дагуу тохирсон аргаар гаргасан
-    `candidateRow,personRecordId` файл. Олон нийтийн далдалсан жагсаалтаас таах шаардлагагүй болно."""
+    `candidateRow,personRecordId` файл. Олон нийтийн далдалсан жагсаалтаас таах шаардлагагүй болно.
+    `xyp` (xyp.py verify-ийн гаралт) өгвөл ХУР-аар регистр нь баталгаажаагүй мөрийг хасна."""
     if not path:
         return {}
     with open(path, encoding="utf-8-sig", newline="") as f:
-        return {int(r["candidateRow"]) - 1: r["personRecordId"].strip() for r in csv.DictReader(f) if r.get("personRecordId")}
+        m = {int(r["candidateRow"]) - 1: r["personRecordId"].strip() for r in csv.DictReader(f) if r.get("personRecordId")}
+    if xyp:
+        with open(xyp, encoding="utf-8-sig", newline="") as f:
+            bad = {int(r["candidateRow"]) - 1 for r in csv.DictReader(f) if r.get("regnumValid") != "1"}
+        m = {i: v for i, v in m.items() if i not in bad}
+    return m
 
 
-def link(d, candidates_path, out_dir, cfg, db=None, extra=None, mapping=None, id_map=None):
+def link(d, candidates_path, out_dir, cfg, db=None, extra=None, mapping=None, id_map=None, xyp=None):
     t_all = time.time()
     stats, timing = {}, {}
     srcs = open_sources(d, mapping)
@@ -406,7 +412,7 @@ def link(d, candidates_path, out_dir, cfg, db=None, extra=None, mapping=None, id
     by_name, by_reg = cand_keys(cands)
     name_src = srcs.get("person_names")
     given_pre = [mask_key(c["name"])[0] for c in cands]
-    official = load_id_map(id_map)
+    official = load_id_map(id_map, xyp)
     official_pids = set(official.values())
 
     def given_ok(i, gv):   # нэрийн угтвар зөрвөл блокт оруулахгүй (санах ойг ~30 дахин багасгана)
@@ -721,6 +727,7 @@ def main():
     ap.add_argument("--mapping", default=os.path.join(HERE, "bigdata_mapping.json"))
     ap.add_argument("--mem", action="store_true", help="санах ойн оргил хэрэглээг хэмжих (удаашруулна)")
     ap.add_argument("--id-map", help="албан ёсны тулгалтын CSV (candidateRow,personRecordId)")
+    ap.add_argument("--xyp", help="xyp.py verify-ийн гаралт: ХУР-аар баталгаажаагүй регистрийг хасна")
     a = ap.parse_args()
     mapping = json.load(open(a.mapping, encoding="utf-8")) if a.mapping and os.path.exists(a.mapping) else None
     if a.cmd == "inspect":
@@ -732,7 +739,7 @@ def main():
     if a.mem:
         import tracemalloc
         tracemalloc.start()
-    nodes, run = link(a.src, a.candidates, a.out, load_config(), a.db, a.extra, mapping, a.id_map)
+    nodes, run = link(a.src, a.candidates, a.out, load_config(), a.db, a.extra, mapping, a.id_map, a.xyp)
     if a.mem:
         run["memory"]["peakMB"] = round(tracemalloc.get_traced_memory()[1] / 1e6, 1)
     for n in nodes:

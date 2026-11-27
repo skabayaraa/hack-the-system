@@ -42,6 +42,7 @@ python start.py
 | `python biglink.py link <хавтас> --db idx.sqlite --id-map <тохирол.csv>` | Бодит өгөгдөл + ТАЗ-ийн албан ёсны тохирол |
 | `python realcheck.py <хавтас> --db idx.sqlite` | Бодит өгөгдөл дээрх нэгтгэсэн шалгалт |
 | `python realsectors.py <хавтас> --db idx.sqlite` | Бодит өгөгдөл: салбар тус бүрийн эргүүлэн авалт, эзэмшлийн өөрчлөлт |
+| `python xyp.py verify <жагсаалт> --mock --purpose … --basis …` | ХУР-аар регистр баталгаажуулах, регистр өөрчилсөн эсэх (`docs/XYP.md`) |
 
 **Туршилтын дүрүүд (зөвхөн локал демо):** `demo-supervisor` (ахлах шинжээч), `demo-analyst-min`, `demo-analyst-edu`, `demo-auditor`, `demo-candidate-5`. Токен зөвхөн нэвтрэхэд; дараа нь 30 минутын сешн, 5 буруу оролдлогод түгжинэ.
 
@@ -98,6 +99,6 @@ Python стандарт сан (PSF) · `cryptography` (Apache-2.0/BSD, заав
 | `server.py`, `governance.py` | API, хандах эрх, хандалтын бүртгэл, сешн |
 | `web/` | Нийтийн хуудас, ажилтны хэсэг (сүлжээний граф, Gantt) |
 | `config.json` | Бүх жин, босго, үндэслэлтэй нь |
-| `tests/` | 58 тест (нэгж, интеграц, эхнээс дуустал) |
+| `tests/` | 64 тест (нэгж, интеграц, эхнээс дуустал) |
 | `docs/` | Баримт бичиг, слайдын эх |
 | `ui/IlTodEzemshil.jsx` | Нэг файлтай React/Tailwind хувилбар |

@@ -1,0 +1,19 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Бэлтгэх: өгөгдөл → дохио → хэмжилт",
+      "type": "shell",
+      "command": "python make_data.py; python loader.py data/raw; python engine.py; python eval.py; python governance.py init-demo",
+      "options": { "cwd": "${workspaceFolder}", "env": { "PYTHONIOENCODING": "utf-8" } },
+      "problemMatcher": []
+    },
+    {
+      "label": "Бүх тест",
+      "type": "shell", "group": { "kind": "test", "isDefault": true },
+      "command": "python -m unittest discover -s tests -t . -v",
+      "options": { "cwd": "${workspaceFolder}", "env": { "PYTHONIOENCODING": "utf-8" } },
+      "problemMatcher": []
+    }
+  ]
+}

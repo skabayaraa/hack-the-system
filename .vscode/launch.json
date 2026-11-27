@@ -1,0 +1,133 @@
+{
+  "version": "0.2.0",
+  "inputs": [
+    {
+      "id": "opendataDir",
+      "type": "promptString",
+      "description": "OpenData хавтас. Бодит өгөгдөл (../../opendata) дээр зөвхөн ТАЗ-ийн бодит жагсаалт + --id-map-тай ажиллуулна",
+      "default": "data/big_small"
+    }
+  ],
+  "configurations": [
+    {
+      "name": "▶ Эхлүүлэх (нэг товч)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/start.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "env": {
+        "PYTHONIOENCODING": "utf-8"
+      }
+    },
+    {
+      "name": "1. Сервер + UI (http://127.0.0.1:8780)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/server.py",
+      "args": [
+        "--port",
+        "8780"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "env": {
+        "PYTHONIOENCODING": "utf-8"
+      },
+      "preLaunchTask": "Бэлтгэх: өгөгдөл → дохио → хэмжилт"
+    },
+    {
+      "name": "1b. Сервер HTTPS (https://127.0.0.1:8781)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/server.py",
+      "args": [
+        "--port",
+        "8781",
+        "--tls"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "env": {
+        "PYTHONIOENCODING": "utf-8"
+      },
+      "preLaunchTask": "Бэлтгэх: өгөгдөл → дохио → хэмжилт"
+    },
+    {
+      "name": "2. Хөдөлгүүр (дохио гаргах)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/engine.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "env": {
+        "PYTHONIOENCODING": "utf-8"
+      }
+    },
+    {
+      "name": "3. Том OpenData: inspect",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/biglink.py",
+      "args": [
+        "inspect",
+        "${input:opendataDir}"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "env": {
+        "PYTHONIOENCODING": "utf-8"
+      }
+    },
+    {
+      "name": "4. Том OpenData: link → дохио",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/biglink.py",
+      "args": [
+        "link",
+        "${input:opendataDir}",
+        "--extra",
+        "data/raw",
+        "--out",
+        "data/linked",
+        "--mem"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "env": {
+        "PYTHONIOENCODING": "utf-8"
+      }
+    },
+    {
+      "name": "5. FP/FN хэмжилт",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/eval.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "env": {
+        "PYTHONIOENCODING": "utf-8"
+      }
+    },
+    {
+      "name": "6. Бүх тест",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "unittest",
+      "args": [
+        "discover",
+        "-s",
+        "tests",
+        "-t",
+        ".",
+        "-v"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "env": {
+        "PYTHONIOENCODING": "utf-8"
+      }
+    }
+  ]
+}

@@ -1,0 +1,446 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ил Тод Эзэмшил</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a guided single column — how to read, pick a person, verdict, who-owns-what map, timeline, reasons, compare, glossary. */
+:root {
+  --bg: #F6F7F5; --surface: #FFFFFF; --ink: #17201D; --muted: #535E5A; --line: #DDE2DF; --soft: #EDF0EE;
+  --accent: #1A6B60;
+  --high: #B3352A; --mid: #A9660C; --low: #2B7748; --none: #6F7A76;
+  --self: #17201D; --close: #B3352A; --indirect: #A9660C; --business: #3D5FA8;
+  --font: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #101513; --surface: #171F1C; --ink: #E6ECE9; --muted: #A2AEA9; --line: #2B3531; --soft: #1F2925;
+  --accent: #62C6B6; --high: #F27C6F; --mid: #EDAA52; --low: #6DC993; --none: #95A09C;
+  --self: #E6ECE9; --close: #F27C6F; --indirect: #EDAA52; --business: #8EA9F0; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #101513; --surface: #171F1C; --ink: #E6ECE9; --muted: #A2AEA9; --line: #2B3531; --soft: #1F2925;
+  --accent: #62C6B6; --high: #F27C6F; --mid: #EDAA52; --low: #6DC993; --none: #95A09C;
+  --self: #E6ECE9; --close: #F27C6F; --indirect: #EDAA52; --business: #8EA9F0; color-scheme: dark; }
+html { font-size: 16px; }
+html.big { font-size: 18.5px; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 1rem; line-height: 1.65; }
+.wrap { max-width: 900px; margin: 0 auto; padding-block: 1.6rem 3.5rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 2rem; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 1.7rem; font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 1.25rem; font-weight: 600; }
+h3 { font-size: 1.05rem; font-weight: 600; }
+p { margin: 0; max-width: 68ch; }
+.muted { color: var(--muted); }
+.small { font-size: .875rem; }
+.label { font-size: .75rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.num { font-variant-numeric: tabular-nums; }
+section { display: grid; gap: .8rem; }
+.sec-head { display: grid; gap: .2rem; }
+button { font: inherit; color: inherit; }
+button:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+header { display: grid; gap: .5rem; }
+.toprow { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; justify-content: space-between; }
+.tools { display: flex; gap: .4rem; align-items: center; }
+.tool { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: .25rem .7rem; cursor: pointer; font-size: .875rem; }
+.tool[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.tag { font-size: .75rem; padding: .1rem .6rem; border-radius: 999px; background: var(--soft); color: var(--muted); white-space: nowrap; }
+
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .6rem; list-style: none; margin: 0; padding: 0; counter-reset: s; }
+.steps li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: .8rem 1rem; display: grid; grid-template-columns: 2rem 1fr; gap: .2rem .6rem; align-items: start; counter-increment: s; }
+.steps li::before { content: counter(s); grid-row: span 2; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--accent); color: var(--surface); display: grid; place-items: center; font-weight: 700; font-size: .9rem; }
+.steps b { font-size: .95rem; }
+.steps span { font-size: .85rem; color: var(--muted); }
+
+.switch { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .6rem; }
+.sw { text-align: left; background: var(--surface); border: 2px solid var(--line); border-radius: 12px; padding: .8rem 1rem; cursor: pointer; display: grid; gap: .35rem; }
+.sw:hover { border-color: var(--muted); }
+.sw[aria-selected="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 6%, var(--surface)); }
+.sw .row { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; }
+.sw .m { font-family: var(--mono); font-size: .85rem; color: var(--muted); }
+.sw .p { font-size: 1.35rem; font-weight: 700; }
+.light { display: inline-flex; gap: 3px; }
+.light i { width: .6rem; height: .6rem; border-radius: 50%; background: var(--soft); border: 1px solid var(--line); }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.4rem; }
+.verdict { display: grid; gap: 1.1rem; }
+.v-top { display: flex; flex-wrap: wrap; gap: 1.2rem; justify-content: space-between; align-items: flex-start; }
+.v-top > div { min-width: 0; }
+.who { font-family: var(--mono); font-size: 1.35rem; font-weight: 500; }
+.code { font-family: var(--mono); color: var(--muted); font-size: .9rem; }
+.badge { display: inline-flex; align-items: center; gap: .4rem; font-size: .82rem; font-weight: 600; padding: .15rem .65rem; border-radius: 999px; border: 1.5px solid currentColor; white-space: nowrap; }
+.dot { width: .5rem; height: .5rem; border-radius: 50%; background: currentColor; display: inline-block; }
+.big-p { text-align: right; display: grid; gap: .2rem; justify-items: end; }
+.big-p .p { font-size: 3.2rem; font-weight: 700; line-height: 1; }
+.big-p .word { font-weight: 600; }
+.scale { display: grid; gap: .35rem; }
+.scale .bar { position: relative; height: .8rem; border-radius: 999px; display: grid; grid-template-columns: 35fr 30fr 35fr; overflow: visible; }
+.scale .bar span:nth-child(1) { background: color-mix(in srgb, var(--low) 55%, var(--surface)); border-radius: 999px 0 0 999px; }
+.scale .bar span:nth-child(2) { background: color-mix(in srgb, var(--mid) 55%, var(--surface)); }
+.scale .bar span:nth-child(3) { background: color-mix(in srgb, var(--high) 55%, var(--surface)); border-radius: 0 999px 999px 0; }
+.scale .pin { position: absolute; top: -.35rem; width: 4px; height: 1.5rem; border-radius: 2px; background: var(--ink); transform: translateX(-2px); }
+.scale .ticks { display: grid; grid-template-columns: 35fr 30fr 35fr; font-size: .78rem; color: var(--muted); }
+.scale .ticks span:nth-child(2) { text-align: center; } .scale .ticks span:nth-child(3) { text-align: right; }
+.why { background: var(--soft); border-radius: 10px; padding: 1rem 1.1rem; display: grid; gap: .45rem; }
+.why b { font-size: 1.02rem; }
+
+/* who owns what */
+.legend { display: flex; flex-wrap: wrap; gap: .5rem 1rem; font-size: .85rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: .4rem; }
+.legend i { width: .8rem; height: .8rem; border-radius: 3px; display: inline-block; }
+.map { display: grid; gap: .55rem; }
+.mrow { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: .6rem; align-items: center; }
+.node { border: 1.5px solid var(--line); border-left: 5px solid var(--c); border-radius: 8px; padding: .5rem .75rem; background: var(--surface); min-width: 0; display: grid; gap: .1rem; }
+.node .t { font-weight: 600; font-size: .95rem; overflow-wrap: anywhere; }
+.node .s { font-size: .8rem; color: var(--muted); }
+.arrow { font-size: .82rem; color: var(--muted); text-align: center; white-space: nowrap; line-height: 1.2; }
+.arrow b { display: block; font-size: 1rem; color: var(--ink); }
+@media (max-width: 600px) { .mrow { grid-template-columns: 1fr; } .arrow { text-align: left; padding-left: .8rem; } .arrow b { display: inline; margin-right: .4rem; } }
+
+/* timeline */
+.company { display: grid; gap: .8rem; }
+.company + .company { border-top: 1px solid var(--line); padding-top: 1.3rem; margin-top: .3rem; }
+.chead { display: flex; flex-wrap: wrap; gap: .4rem .8rem; align-items: baseline; justify-content: space-between; }
+.chead > div { min-width: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+.chip { font-size: .8rem; padding: .1rem .55rem; border-radius: 6px; background: var(--soft); white-space: nowrap; }
+.chip.warn { color: var(--high); background: color-mix(in srgb, var(--high) 10%, var(--surface)); }
+.chip.ok { color: var(--low); background: color-mix(in srgb, var(--low) 10%, var(--surface)); }
+.chip.amber { color: var(--mid); background: color-mix(in srgb, var(--mid) 12%, var(--surface)); }
+ol.tl { list-style: none; margin: 0; padding: 0; display: grid; }
+ol.tl > li { display: grid; grid-template-columns: 6.2rem 1.4rem 1fr; gap: 0 .5rem; }
+ol.tl .date { font-family: var(--mono); font-size: .82rem; color: var(--muted); padding-top: .55rem; text-align: right; }
+ol.tl .rail { position: relative; }
+ol.tl .rail::before { content: ""; position: absolute; left: .62rem; top: 0; bottom: 0; width: 2px; background: var(--line); }
+ol.tl > li:first-child .rail::before { top: 1rem; }
+ol.tl > li:last-child .rail::before { bottom: calc(100% - 1rem); }
+ol.tl .rail i { position: absolute; left: .3rem; top: .7rem; width: .8rem; height: .8rem; border-radius: 50%; background: var(--surface); border: 2px solid var(--muted); }
+ol.tl li.transfer .rail i { background: var(--high); border-color: var(--high); width: 1rem; height: 1rem; left: .2rem; top: .6rem; }
+ol.tl li.owner .rail i { border-color: var(--accent); }
+ol.tl li.nom .rail i { border-radius: 2px; background: var(--accent); border-color: var(--accent); transform: rotate(45deg); }
+ol.tl li.nom .body { color: var(--accent); font-weight: 600; }
+ol.tl .body { padding: .35rem 0 .8rem; min-width: 0; }
+ol.tl li.transfer .body { background: color-mix(in srgb, var(--high) 6%, transparent); border-radius: 8px; padding: .4rem .7rem .7rem; margin-bottom: .5rem; }
+ol.tl li.role .body { color: var(--muted); font-size: .85rem; }
+ol.tl li.founded .body { color: var(--muted); }
+.to { margin: .35rem 0 0; padding: 0; list-style: none; display: grid; gap: .2rem; }
+.to li { display: flex; gap: .5rem; align-items: baseline; }
+.to .sh { font-family: var(--mono); font-weight: 500; min-width: 2.8rem; }
+.flag { display: inline-block; font-size: .78rem; font-weight: 600; color: var(--high); margin-left: .4rem; }
+.now { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; font-size: .85rem; }
+
+/* reasons */
+.reasons { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .75rem; }
+.reason { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1rem; display: grid; gap: .6rem; align-content: start; border-top: 5px solid var(--c); }
+.reason .q { font-size: .88rem; color: var(--muted); }
+.reason .ans { font-weight: 700; font-size: 1.05rem; color: var(--c); }
+.reason ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .4rem; font-size: .92rem; }
+.rhead { display: flex; justify-content: space-between; gap: .5rem; align-items: center; }
+
+/* compare */
+.cmp-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 620px; }
+th, td { padding: .7rem .9rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-size: .92rem; }
+tr:last-child td { border-bottom: none; }
+th { font-weight: 600; background: var(--soft); }
+th.cur { box-shadow: inset 0 -3px 0 var(--accent); }
+td.q { color: var(--muted); width: 32%; }
+.ans-cell { display: inline-flex; gap: .4rem; align-items: center; font-weight: 600; }
+
+.gloss { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .6rem; margin: 0; }
+.gloss div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: .7rem .9rem; }
+.gloss dt { font-weight: 600; }
+.gloss dd { margin: .15rem 0 0; font-size: .88rem; color: var(--muted); }
+
+.ethics { border: 2px solid var(--mid); border-radius: 12px; padding: 1rem 1.1rem; background: color-mix(in srgb, var(--mid) 7%, var(--surface)); display: grid; gap: .3rem; }
+.ethics b { color: var(--mid); font-size: 1.02rem; }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: .9rem 1.1rem; }
+details summary { cursor: pointer; font-weight: 600; }
+details .inner { display: grid; gap: .9rem; margin-top: .9rem; font-size: .92rem; }
+details pre { margin: 0; font-family: var(--mono); font-size: .8rem; background: var(--soft); padding: .75rem .9rem; border-radius: 8px; overflow-x: auto; line-height: 1.7; }
+details ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .25rem; }
+footer { font-size: .82rem; color: var(--muted); }
+@media (max-width: 560px) {
+  .big-p { text-align: left; justify-items: start; } .big-p .p { font-size: 2.6rem; } .card { padding: 1rem; }
+  ol.tl > li { grid-template-columns: 5rem 1.3rem 1fr; } ol.tl .date { font-size: .75rem; }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="toprow">
+      <span class="label">HACK THE SYSTEM · Туршилтын өгөгдөл</span>
+      <div class="tools" role="group" aria-label="Үсгийн хэмжээ">
+        <button class="tool" type="button" id="fs-normal" aria-pressed="true">А</button>
+        <button class="tool" type="button" id="fs-big" aria-pressed="false">А+ Том үсэг</button>
+      </div>
+    </div>
+    <h1>Ил Тод Эзэмшил</h1>
+    <p>Төрийн албан тушаалд нэр дэвшигч ажиллах гэж буй салбартаа өөрийн, гэр бүлийн эсвэл ойр хүмүүсийнхээ компанитай холбоотой эсэхийг нээлттэй бүртгэлээс шалгаж, энгийн үгээр харуулна.</p>
+    <p class="muted small" id="pos"></p>
+  </header>
+
+  <ol class="steps" aria-label="Энэ хуудсыг хэрхэн унших вэ">
+    <li><b>Нэр дэвшигчээ сонго</b><span>Доорх 3 картаас нэгийг дарна. Нэр нь хувийн нууцын үүднээс далдлагдсан.</span></li>
+    <li><b>Дүгнэлтийг унш</b><span>Ногоон, шар, улаан шкал болон 1–2 өгүүлбэрийн тайлбар.</span></li>
+    <li><b>Баримтыг өөрөө шалга</b><span>Хэн юуг эзэмшдэг, хэзээ хэнд шилжсэнийг он цагаар нь харна.</span></li>
+  </ol>
+
+  <section aria-labelledby="pick-h">
+    <h2 id="pick-h" class="sr">Нэр дэвшигчид</h2>
+    <div class="switch" role="tablist" aria-label="Нэр дэвшигч сонгох" id="switch"></div>
+  </section>
+
+  <section class="card verdict" id="verdict" role="tabpanel" aria-live="polite"></section>
+
+  <section aria-labelledby="map-h">
+    <div class="sec-head"><h2 id="map-h">Хэн юуг эзэмшдэг вэ?</h2>
+      <p class="muted small">Нэр дэвшигч болон түүнтэй холбоотой хүмүүс одоо ямар компани эзэмшиж байгааг харуулна. Зүүн талын өнгө нь нэр дэвшигчтэй хэр ойр болохыг заана.</p></div>
+    <div class="legend">
+      <span><i style="background:var(--self)"></i>Нэр дэвшигч өөрөө</span>
+      <span><i style="background:var(--close)"></i>Ойрын гэр бүл</span>
+      <span><i style="background:var(--indirect)"></i>Алс хамаатан (дам)</span>
+      <span><i style="background:var(--business)"></i>Бизнесийн түнш</span>
+    </div>
+    <div class="card map" id="map"></div>
+  </section>
+
+  <section aria-labelledby="tl-h">
+    <div class="sec-head"><h2 id="tl-h">Эзэмшил хэрхэн өөрчлөгдсөн бэ?</h2>
+      <p class="muted small">Компани бүрээр, хуучнаас шинэ рүү. Улаан цэг ба тодруулсан мөр нь эзэмшил өөр хүнд шилжсэн мөч. Ногоон ромбо нь нэр дэвшсэн өдөр.</p></div>
+    <div class="card" id="timeline"></div>
+  </section>
+
+  <section aria-labelledby="r-h">
+    <div class="sec-head"><h2 id="r-h">Яагаад ийм дүгнэлт гарсан бэ?</h2>
+      <p class="muted small">Систем 3 асуултад хариулж, түүнийгээ нэгтгэн хувь гаргадаг.</p></div>
+    <div class="reasons" id="reasons"></div>
+  </section>
+
+  <section aria-labelledby="c-h">
+    <div class="sec-head"><h2 id="c-h">3 нэр дэвшигчийг зэрэгцүүлж харах</h2></div>
+    <div class="cmp-scroll"><table id="cmp"></table></div>
+  </section>
+
+  <div class="ethics" role="note"><b>Анхаарах зүйл</b><span id="ethics"></span>
+    <span class="muted small">Энэ хувь нь хэн нэгнийг буруутай гэсэн үг биш. Өндөр дохио гарвал эрх бүхий байгууллага баримтаар шалгаж, тухайн хүнээс тайлбар авна. Гэр бүлийн гишүүн бизнес эрхлэх нь өөрөө зөрчил биш, харин мэдүүлэх ёстой.</span></div>
+
+  <section aria-labelledby="g-h">
+    <div class="sec-head"><h2 id="g-h">Үгийн тайлбар</h2></div>
+    <dl class="gloss">
+      <div><dt>Эзэмшигч</dt><dd>Компанийн хувьцааг эзэмшдэг, ашгаас нь хувь хүртэх эрхтэй хүн эсвэл байгууллага.</dd></div>
+      <div><dt>Шилжүүлэг</dt><dd>Нэг хүн компанийн хувиа өөр хүнд өгсөн, худалдсан үйлдэл. Нэр дэвшихийн өмнөхөн хийгдвэл анхаарал татна.</dd></div>
+      <div><dt>Ойрын гэр бүл</dt><dd>Эхнэр/нөхөр, хүүхэд, эцэг/эх, ах/эгч/дүү.</dd></div>
+      <div><dt>Алс хамаатан (дам)</dt><dd>Гэр бүлийн гишүүнээр дамжсан холбоо. Жишээ нь эхнэрийн дүүгийн хүүхэд.</dd></div>
+      <div><dt>Салбарын давхцал</dt><dd>Компанийн хийдэг ажил нь нэр дэвшигчийн хянах, шийдвэр гаргах салбартай ижил байх.</dd></div>
+      <div><dt>АТГ-ын мэдүүлэг</dt><dd>Албан тушаалтан ашиг сонирхлоо Авлигатай тэмцэх газарт урьдчилан мэдэгддэг баримт.</dd></div>
+      <div><dt>Таарц</dt><dd>Далдалсан нэр, регистрийг нээлттэй бүртгэлтэй тулгасны итгэлийн түвшин. "Өндөр" бол бараг итгэлтэй, "Дунд" бол нэмж шалгах хэрэгтэй.</dd></div>
+      <div><dt>PSN код</dt><dd>Хувь хүний нэрийн оронд хэрэглэдэг нууцалсан код. Хувийн мэдээллийг ил гаргахгүй.</dd></div>
+    </dl>
+  </section>
+
+  <details id="how">
+    <summary>Мэргэжилтэнд: тооцоолол ба өгөгдлийн холболт</summary>
+    <div class="inner" id="howinner"></div>
+  </details>
+
+  <footer>Бүх хүн, байгууллага ("SYN"), жишээ нэр дэвшигчдийн далдалсан нэр, регистр ("жш") зохиомол.</footer>
+</div>
+
+<script>
+const DATA = {"position": {"organization": "Аж үйлдвэр, эрдэс баялгийн яам", "department": "Уул уурхайн бодлогын хэрэгжилтийг зохицуулах хэлтэс", "positionName": "Уул уурхайн бодлогын хэрэгжилтийг зохицуулах хэлтсийн дарга", "plainSector": "уул уурхай, ашигт малтмал", "directCodes": "B05;B06;B07;B08;B09", "nearCodes": "H49;C23;C24;F42;K64;M71", "overseenLicenseOrgs": "SYN Ашигт малтмалын тусгай зөвшөөрөл олгогч газар", "nominationDate": "2026-10-15"}, "source": "candidates.csv", "candidates": [{"id": "cand-1", "label": "Нэр дэвшигч 1", "masked": {"surname": "Ал***", "name": "ДО**", "register": "жш****1111"}, "applicationStatus": "Жишээ", "match": {"status": "linked", "statusText": "Холбогдсон (хүн баталгаажуулна)", "level": "Өндөр боломжит таарц", "confidence": 0.999981, "pseudonymId": "PSN-1A7C", "criteria": ["Овог: угтвар 'ал' + урт 5 таарсан", "Нэр: угтвар 'до' + урт 4 таарсан", "Регистрийн 2 үсэг таарсан", "Регистрийн сүүлийн 4 орон таарсан"], "others": 1}, "riskPct": 95, "band": "Өндөр", "summary": ["2026-06-20-нд (нэр дэвшихээс 4 сарын өмнө) нэр дэвшигч SYN Алтан Хүдэр Майнинг ХХК-ийн 70%-ийг шилжүүлсэн: 40% → Эхнэр/нөхөр, 30% → SYN Шинэ Эрин Холдинг ХХК — эхнэр/нөхрийн ах/эгч/дүүгийн хүүхдийн компани.", "SYN Алтан Хүдэр Майнинг ХХК нь өнгөт металлын хүдэр олборлолт эрхэлдэг — энэ нь уул уурхай, ашигт малтмал салбарыг хариуцах албан тушаалтай шууд давхцаж байна."], "reasons": [{"key": "sector", "title": "Салбарын давхцал", "level": "Өндөр", "question": "Холбогдсон компани нь энэ албан тушаалын хариуцах салбарт ажилладаг уу?", "items": ["SYN Алтан Хүдэр Майнинг ХХК нь өнгөт металлын хүдэр олборлолт эрхэлдэг — энэ нь уул уурхай, ашигт малтмал салбарыг хариуцах албан тушаалтай шууд давхцаж байна. Одоо эзэмшиж буй: бизнесийн түнш (PSN-1E91) 30%, эхнэр/нөхөр 40%, SYN Шинэ Эрин Холдинг ХХК 30%. Тусгай зөвшөөрлийг нь энэ албан тушаалын хяналтын хүрээний байгууллага олгосон.", "SYN Хайрга Элс Карьер ХХК нь хайрга, элс олборлолт эрхэлдэг — энэ нь уул уурхай, ашигт малтмал салбарыг хариуцах албан тушаалтай шууд давхцаж байна. Одоо эзэмшиж буй: эхнэр/нөхрийн ах/эгч/дүү 100%. Тусгай зөвшөөрлийг нь энэ албан тушаалын хяналтын хүрээний байгууллага олгосон.", "SYN Шинэ Эрин Холдинг ХХК нь холдинг компанийн үйл ажиллагаа эрхэлдэг — энэ нь уул уурхай, ашигт малтмал салбарыг хариуцах албан тушаалтай шууд бус давхцаж байна. Одоо эзэмшиж буй: эхнэр/нөхрийн ах/эгч/дүүгийн хүүхэд 100%."]}, {"key": "transfer", "title": "Шилжүүлгийн түүх", "level": "Өндөр", "question": "Нэр дэвшихээс өмнөх 2 жилд эзэмшлээ хэн нэгэнд шилжүүлсэн үү?", "items": ["2026-06-20-нд (нэр дэвшихээс 4 сарын өмнө) нэр дэвшигч SYN Алтан Хүдэр Майнинг ХХК-ийн 70%-ийг шилжүүлсэн: 40% → Эхнэр/нөхөр, 30% → SYN Шинэ Эрин Холдинг ХХК — эхнэр/нөхрийн ах/эгч/дүүгийн хүүхдийн компани."]}, {"key": "transparency", "title": "Ил тод байдлын дохио", "level": "Өндөр", "question": "Мэдүүлэг болон бүртгэлийн мэдээлэл хоорондоо таарч байна уу?", "items": ["SYN Хайрга Элс Карьер ХХК (эхнэр/нөхрийн ах/эгч/дүү эзэмшдэг) АТГ-ын мэдүүлэгт тусгагдаагүй.", "SYN Шинэ Эрин Холдинг ХХК (эхнэр/нөхрийн ах/эгч/дүүгийн хүүхэд эзэмшдэг) АТГ-ын мэдүүлэгт тусгагдаагүй.", "SYN Алтан Хүдэр Майнинг ХХК-ийг мэдүүлсэн боловч хамаарал бүхий этгээд нь одоо ч эзэмшиж байхад \"зөрчилгүй\" гэж дүгнэсэн.", "SYN Хайрга Элс Карьер ХХК нэр дэвшихээс 10 сарын өмнө шинээр байгуулагдсан.", "SYN Шинэ Эрин Холдинг ХХК нэр дэвшихээс 5 сарын өмнө шинээр байгуулагдсан."]}], "companies": [{"id": "mn-le-SYN1101", "name": "SYN Алтан Хүдэр Майнинг ХХК", "type": "ХХК", "activity": "B07.29 Өнгөт металлын хүдэр олборлолт", "sector": "Шууд давхцалтай", "founded": "2014-04-01", "events": [{"date": "2014-04-01", "kind": "founded", "text": "Байгууллага бүртгэгдсэн"}, {"date": "2014-04-01", "kind": "owner", "text": "Нэр дэвшигч өөрөө эзэмшигч болсон — 70%", "level": "self", "flag": null}, {"date": "2014-04-01", "kind": "owner", "text": "Бизнесийн түнш (PSN-1E91) эзэмшигч болсон — 30%", "level": "business", "flag": null}, {"date": "2014-04-01", "kind": "role", "text": "Нэр дэвшигч өөрөө — эрх барих этгээд болсон"}, {"date": "2026-06-20", "kind": "transfer", "text": "Нэр дэвшигч өөрөө эзэмшлээ (70%) шилжүүлсэн", "to": [{"label": "Эхнэр/нөхөр", "level": "close", "share": 40.0}, {"label": "SYN Шинэ Эрин Холдинг ХХК — эхнэр/нөхрийн ах/эгч/дүүгийн хүүхдийн компани", "level": "indirect", "share": 30.0}], "flag": "Нэр дэвшихээс 4 сарын өмнө", "fromLevel": "self"}, {"date": "2026-06-20", "kind": "role", "text": "Нэр дэвшигч өөрөө — эрх барих этгээдийн үүргээс гарсан"}, {"date": "2026-06-20", "kind": "role", "text": "Бизнесийн түнш (PSN-1E91) — эрх барих этгээд болсон"}], "ownersNow": [{"label": "Бизнесийн түнш (PSN-1E91)", "level": "business", "share": 30.0, "since": "2014-04-01"}, {"label": "Эхнэр/нөхөр", "level": "close", "share": 40.0, "since": "2026-06-20"}, {"label": "SYN Шинэ Эрин Холдинг ХХК — эхнэр/нөхрийн ах/эгч/дүүгийн хүүхдийн компани", "level": "indirect", "share": 30.0, "since": "2026-06-20"}], "declared": true, "score": 1.0}, {"id": "mn-le-SYN1102", "name": "SYN Хайрга Элс Карьер ХХК", "type": "ХХК", "activity": "B08.12 Хайрга, элс олборлолт", "sector": "Шууд давхцалтай", "founded": "2025-12-01", "events": [{"date": "2025-12-01", "kind": "founded", "text": "Байгууллага бүртгэгдсэн"}, {"date": "2025-12-01", "kind": "owner", "text": "Эхнэр/нөхрийн ах/эгч/дүү эзэмшигч болсон — 100%", "level": "indirect", "flag": "Нэр дэвшихээс 10 сарын өмнө"}], "ownersNow": [{"label": "Эхнэр/нөхрийн ах/эгч/дүү", "level": "indirect", "share": 100.0, "since": "2025-12-01"}], "declared": false, "score": 1.0}, {"id": "mn-le-SYN1103", "name": "SYN Шинэ Эрин Холдинг ХХК", "type": "ХХК", "activity": "K64.20 Холдинг компанийн үйл ажиллагаа", "sector": "Ойролцоо салбар", "founded": "2026-05-28", "events": [{"date": "2026-05-28", "kind": "founded", "text": "Байгууллага бүртгэгдсэн"}, {"date": "2026-05-28", "kind": "owner", "text": "Эхнэр/нөхрийн ах/эгч/дүүгийн хүүхэд эзэмшигч болсон — 100%", "level": "indirect", "flag": "Нэр дэвшихээс 5 сарын өмнө"}], "ownersNow": [{"label": "Эхнэр/нөхрийн ах/эгч/дүүгийн хүүхэд", "level": "indirect", "share": 100.0, "since": "2026-05-28"}], "declared": false, "score": 1.0}], "people": [{"label": "Эхнэр/нөхөр", "level": "Ойрын хамаарал", "pseudonymId": "PSN-1B30"}, {"label": "Эхнэр/нөхрийн ах/эгч/дүү", "level": "Дам хамаарал", "pseudonymId": "PSN-1C55"}, {"label": "Эхнэр/нөхрийн ах/эгч/дүүгийн хүүхэд", "level": "Дам хамаарал", "pseudonymId": "PSN-1D02"}, {"label": "Бизнесийн түнш (PSN-1E91)", "level": "Бизнесийн холбоо", "pseudonymId": "PSN-1E91"}], "declaration": {"date": "2026-09-01", "conclusion": "Зөрчилгүй"}, "internal": {"S": 1.0, "T": 1.0, "D": 1.0, "weights": {"sector": 0.4, "transfer": 0.35, "transparency": 0.25}}}, {"id": "cand-2", "label": "Нэр дэвшигч 2", "masked": {"surname": "Мө*****", "name": "СА*******", "register": "жш****2222"}, "applicationStatus": "Жишээ", "match": {"status": "linked", "statusText": "Холбогдсон (хүн баталгаажуулна)", "level": "Өндөр боломжит таарц", "confidence": 0.999981, "pseudonymId": "PSN-2A44", "criteria": ["Овог: угтвар 'мө' + урт 7 таарсан", "Нэр: угтвар 'са' + урт 9 таарсан", "Регистрийн 2 үсэг таарсан", "Регистрийн сүүлийн 4 орон таарсан"], "others": 0}, "riskPct": 47, "band": "Дунд", "summary": ["2025-08-21-нд (нэр дэвшихээс 14 сарын өмнө) нэр дэвшигч SYN Геоприма Хайгуул ХХК-ийн 15%-ийг шилжүүлсэн: 15% → Бизнесийн түнш (PSN-2B18).", "SYN Геоприма Хайгуул ХХК нь геологи хайгуулын үйлчилгээ эрхэлдэг — энэ нь уул уурхай, ашигт малтмал салбарыг хариуцах албан тушаалтай шууд давхцаж байна."], "reasons": [{"key": "sector", "title": "Салбарын давхцал", "level": "Дунд", "question": "Холбогдсон компани нь энэ албан тушаалын хариуцах салбарт ажилладаг уу?", "items": ["SYN Геоприма Хайгуул ХХК нь геологи хайгуулын үйлчилгээ эрхэлдэг — энэ нь уул уурхай, ашигт малтмал салбарыг хариуцах албан тушаалтай шууд давхцаж байна. Одоо эзэмшиж буй: бизнесийн түнш (PSN-2B18) 15%, бизнесийн түнш (PSN-2C70) 85%. Тусгай зөвшөөрлийг нь энэ албан тушаалын хяналтын хүрээний байгууллага олгосон."]}, {"key": "transfer", "title": "Шилжүүлгийн түүх", "level": "Дунд", "question": "Нэр дэвшихээс өмнөх 2 жилд эзэмшлээ хэн нэгэнд шилжүүлсэн үү?", "items": ["2025-08-21-нд (нэр дэвшихээс 14 сарын өмнө) нэр дэвшигч SYN Геоприма Хайгуул ХХК-ийн 15%-ийг шилжүүлсэн: 15% → Бизнесийн түнш (PSN-2B18)."]}, {"key": "transparency", "title": "Ил тод байдлын дохио", "level": "Дунд", "question": "Мэдүүлэг болон бүртгэлийн мэдээлэл хоорондоо таарч байна уу?", "items": ["SYN Геоприма Хайгуул ХХК-ийг мэдүүлсэн боловч хамаарал бүхий этгээд нь одоо ч эзэмшиж байхад \"зөрчилгүй\" гэж дүгнэсэн."]}], "companies": [{"id": "mn-le-SYN2101", "name": "SYN Геоприма Хайгуул ХХК", "type": "ХХК", "activity": "B09.90 Геологи хайгуулын үйлчилгээ", "sector": "Шууд давхцалтай", "founded": "2016-03-15", "events": [{"date": "2016-03-15", "kind": "founded", "text": "Байгууллага бүртгэгдсэн"}, {"date": "2016-03-15", "kind": "owner", "text": "Нэр дэвшигч өөрөө эзэмшигч болсон — 15%", "level": "self", "flag": null}, {"date": "2016-03-15", "kind": "owner", "text": "Бизнесийн түнш (PSN-2C70) эзэмшигч болсон — 85%", "level": "business", "flag": null}, {"date": "2016-03-15", "kind": "role", "text": "Бизнесийн түнш (PSN-2B18) — эрх барих этгээд болсон"}, {"date": "2025-08-21", "kind": "transfer", "text": "Нэр дэвшигч өөрөө эзэмшлээ (15%) шилжүүлсэн", "to": [{"label": "Бизнесийн түнш (PSN-2B18)", "level": "business", "share": 15.0}], "flag": "Нэр дэвшихээс 14 сарын өмнө", "fromLevel": "self"}], "ownersNow": [{"label": "Бизнесийн түнш (PSN-2B18)", "level": "business", "share": 15.0, "since": "2025-08-21"}, {"label": "Бизнесийн түнш (PSN-2C70)", "level": "business", "share": 85.0, "since": "2016-03-15"}], "declared": true, "score": 0.5}], "people": [{"label": "Бизнесийн түнш (PSN-2C70)", "level": "Бизнесийн холбоо", "pseudonymId": "PSN-2C70"}, {"label": "Бизнесийн түнш (PSN-2B18)", "level": "Бизнесийн холбоо", "pseudonymId": "PSN-2B18"}], "declaration": {"date": "2026-09-01", "conclusion": "Зөрчилгүй"}, "internal": {"S": 0.5, "T": 0.42, "D": 0.5, "weights": {"sector": 0.4, "transfer": 0.35, "transparency": 0.25}}}, {"id": "cand-3", "label": "Нэр дэвшигч 3", "masked": {"surname": "Да*******", "name": "НЯ******", "register": "жш****3333"}, "applicationStatus": "Жишээ", "match": {"status": "review", "statusText": "Шинжээч хянах", "level": "Дунд боломжит таарц", "confidence": 0.947368, "pseudonymId": "PSN-3A66", "criteria": ["Овог: угтвар 'да' + урт 9 таарсан", "Нэр: угтвар 'ня' + урт 8 таарсан", "Регистрийн 2 үсэг таарсан"], "others": 0}, "riskPct": 5, "band": "Бага", "summary": ["Холбогдсон байгууллагууд нь энэ албан тушаалын салбартай давхцахгүй бөгөөд сүүлийн 2 жилд эзэмшил шилжээгүй. Онцгой дохио илрээгүй."], "reasons": [{"key": "sector", "title": "Салбарын давхцал", "level": "Илрээгүй", "question": "Холбогдсон компани нь энэ албан тушаалын хариуцах салбарт ажилладаг уу?", "items": ["Холбогдсон байгууллагууд энэ албан тушаалын салбартай давхцахгүй."]}, {"key": "transfer", "title": "Шилжүүлгийн түүх", "level": "Илрээгүй", "question": "Нэр дэвшихээс өмнөх 2 жилд эзэмшлээ хэн нэгэнд шилжүүлсэн үү?", "items": ["Сүүлийн 2 жилд нэр дэвшигч болон ойрын хүмүүсээс эзэмшил шилжээгүй."]}, {"key": "transparency", "title": "Ил тод байдлын дохио", "level": "Бага", "question": "Мэдүүлэг болон бүртгэлийн мэдээлэл хоорондоо таарч байна уу?", "items": ["SYN Уран Бүтээлчдийн Холбоо: нэр дэвшигч өөрөө эзэмшдэг, мэдүүлэгт тусгагдсан.", "SYN Гэгээ Сургалтын Төв ХХК: эхнэр/нөхөр эзэмшдэг, мэдүүлэгт тусгагдсан."]}], "companies": [{"id": "mn-le-SYN3101", "name": "SYN Уран Бүтээлчдийн Холбоо", "type": "НҮТББ", "activity": "R90.01 Урлагийн тоглолт, уран бүтээл", "sector": "Давхцалгүй", "founded": "2018-09-01", "events": [{"date": "2018-09-01", "kind": "founded", "text": "Байгууллага бүртгэгдсэн"}, {"date": "2018-09-01", "kind": "owner", "text": "Нэр дэвшигч өөрөө эзэмшигч болсон", "level": "self", "flag": null}], "ownersNow": [{"label": "Нэр дэвшигч өөрөө", "level": "self", "share": null, "since": "2018-09-01"}], "declared": true, "score": 0.2}, {"id": "mn-le-SYN3102", "name": "SYN Гэгээ Сургалтын Төв ХХК", "type": "ХХК", "activity": "P85.59 Сургалтын үйлчилгээ", "sector": "Давхцалгүй", "founded": "2020-02-10", "events": [{"date": "2020-02-10", "kind": "founded", "text": "Байгууллага бүртгэгдсэн"}, {"date": "2020-02-10", "kind": "owner", "text": "Эхнэр/нөхөр эзэмшигч болсон — 100%", "level": "close", "flag": null}], "ownersNow": [{"label": "Эхнэр/нөхөр", "level": "close", "share": 100.0, "since": "2020-02-10"}], "declared": true, "score": 0.2}], "people": [{"label": "Эхнэр/нөхөр", "level": "Ойрын хамаарал", "pseudonymId": "PSN-3B21"}], "declaration": {"date": "2026-09-01", "conclusion": "Зөрчилгүй"}, "internal": {"S": 0.0, "T": 0.0, "D": 0.2, "weights": {"sector": 0.4, "transfer": 0.35, "transparency": 0.25}}}], "ethics": "Энэхүү үнэлгээ нь хууль зүйн буруутгал биш бөгөөд нээлттэй өгөгдөл дээрх урьдчилсан ил тод байдлын дохио юм."};
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const lvlVar = l => ({ "Өндөр": "--high", "Дунд": "--mid", "Бага": "--low" }[l] || "--none");
+const relVar = l => ({ self: "--self", close: "--close", indirect: "--indirect", business: "--business" }[l] || "--none");
+const fmt = s => s ? s.replace(/-/g, ".") : "";
+const VERDICT = { "Өндөр": "Нарийвчлан шалгах шаардлагатай", "Дунд": "Анхаарал хандуулах нь зүйтэй", "Бага": "Онцгой дохио илрээгүй" };
+const LIGHT = { "Бага": 0, "Дунд": 1, "Өндөр": 2 };
+let cur = 0;
+
+const P = DATA.position;
+document.getElementById("pos").textContent = `Албан тушаал: ${P.positionName} · ${P.organization}`;
+document.getElementById("ethics").textContent = DATA.ethics;
+
+// font size (per-viewer convenience)
+function setBig(on) {
+  document.documentElement.classList.toggle("big", on);
+  document.getElementById("fs-big").setAttribute("aria-pressed", on);
+  document.getElementById("fs-normal").setAttribute("aria-pressed", !on);
+  try { localStorage.setItem("ilt-big", on ? "1" : "0"); } catch (e) {}
+}
+document.getElementById("fs-big").addEventListener("click", () => setBig(true));
+document.getElementById("fs-normal").addEventListener("click", () => setBig(false));
+try { if (localStorage.getItem("ilt-big") === "1") setBig(true); } catch (e) {}
+
+function light(band) {
+  const n = LIGHT[band];
+  const cols = ["--low", "--mid", "--high"];
+  return `<span class="light" aria-hidden="true">${cols.map((c, i) => `<i style="${i === n ? `background:var(${c});border-color:var(${c})` : ""}"></i>`).join("")}</span>`;
+}
+
+function renderSwitch() {
+  const el = document.getElementById("switch");
+  el.innerHTML = DATA.candidates.map((c, i) => `
+    <button class="sw" role="tab" id="tab-${i}" aria-selected="${i === cur}" data-i="${i}" type="button">
+      <span class="row"><b>${esc(c.label)}</b><span class="p num" style="color:var(${lvlVar(c.band)})">${c.riskPct === null ? "—" : c.riskPct + "%"}</span></span>
+      <span class="row"><span class="m">${esc(c.masked.surname)} ${esc(c.masked.name)}</span>${light(c.band)}</span>
+      <span class="small" style="color:var(${lvlVar(c.band)});font-weight:600">${esc(VERDICT[c.band] || c.band)}</span>
+    </button>`).join("");
+  el.querySelectorAll(".sw").forEach(b => b.addEventListener("click", () => { cur = +b.dataset.i; renderAll(); }));
+}
+document.getElementById("switch").addEventListener("keydown", e => {
+  if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+  cur = (cur + (e.key === "ArrowRight" ? 1 : DATA.candidates.length - 1)) % DATA.candidates.length;
+  renderAll(); document.getElementById("tab-" + cur).focus();
+});
+
+function renderVerdict(c) {
+  const m = c.match;
+  const mColor = m.level.startsWith("Өндөр") ? "--low" : m.level.startsWith("Дунд") ? "--mid" : "--none";
+  const mNote = m.level.startsWith("Өндөр") ? "Нэр, регистрийн харагдах хэсгүүд бүгд нэг хүнтэй таарсан."
+    : m.level.startsWith("Дунд") ? "Зарим хэсэг л тулгагдсан. Энэ хүн мөн эсэхийг нэмж шалгах хэрэгтэй." : "Найдвартай таарах хүн олдсонгүй.";
+  const el = document.getElementById("verdict");
+  el.setAttribute("aria-labelledby", "tab-" + cur);
+  el.innerHTML = `
+    <div class="v-top">
+      <div style="display:grid;gap:.45rem">
+        <span class="label">${esc(c.label)} · далдалсан нэр</span>
+        <div class="who">${esc(c.masked.surname)} ${esc(c.masked.name)}</div>
+        <div class="code">Регистр ${esc(c.masked.register)}${m.pseudonymId ? " · код " + esc(m.pseudonymId) : ""}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:center"><span class="badge" style="color:var(${mColor})"><span class="dot"></span>${esc(m.level)}</span><span class="muted small">${esc(mNote)}</span></div>
+      </div>
+      <div class="big-p">
+        <span class="label">Эрсдэлийн түвшин</span>
+        <div class="p num" style="color:var(${lvlVar(c.band)})">${c.riskPct === null ? "—" : c.riskPct + "%"}</div>
+        <span class="word" style="color:var(${lvlVar(c.band)})">${esc(c.band)} · ${esc(VERDICT[c.band] || "")}</span>
+      </div>
+    </div>
+    ${c.riskPct === null ? "" : `<div class="scale" aria-label="Эрсдэлийн шкал: ${c.riskPct}%">
+      <div class="bar"><span></span><span></span><span></span><i class="pin" style="left:${c.riskPct}%"></i></div>
+      <div class="ticks"><span>Бага (0–34)</span><span>Дунд (35–64)</span><span>Өндөр (65–100)</span></div></div>`}
+    <div class="why"><b>Энэ хүнд яагаад ийм эрсдэл харагдаж байна вэ?</b>${c.summary.map(s => `<p>${esc(s)}</p>`).join("")}</div>`;
+}
+
+function renderMap(c) {
+  const el = document.getElementById("map");
+  const rows = [];
+  c.companies.forEach(co => co.ownersNow.forEach(o => {
+    if (o.level === "none") return;
+    rows.push({ o, co });
+  }));
+  const rank = { self: 0, close: 1, indirect: 2, business: 3 };
+  rows.sort((a, b) => rank[a.o.level] - rank[b.o.level]);
+  const formerly = c.companies.filter(co => co.events.some(e => e.kind === "transfer" && e.fromLevel === "self"));
+  if (!rows.length) { el.innerHTML = `<p class="muted">Холбоотой хүмүүсийн эзэмшилд байгаа компани олдсонгүй.</p>`; return; }
+  const LV = { self: "Нэр дэвшигч", close: "Ойрын гэр бүл", indirect: "Алс хамаатан", business: "Бизнесийн түнш" };
+  el.innerHTML = rows.map(({ o, co }) => {
+    const parts = o.label.split(" — ");
+    const sec = co.sector === "Шууд давхцалтай" ? `<span class="chip warn">Салбар давхцана</span>` : co.sector === "Ойролцоо салбар" ? `<span class="chip amber">Ойролцоо салбар</span>` : `<span class="chip">Салбар давхцахгүй</span>`;
+    return `<div class="mrow">
+      <div class="node" style="--c:var(${relVar(o.level)})"><span class="t">${esc(parts[0])}</span><span class="s">${esc(parts[1] ? cap(parts[1]) : LV[o.level])}</span></div>
+      <div class="arrow"><b>→</b>эзэмшдэг${o.share != null ? " " + o.share.toFixed(0) + "%" : ""}</div>
+      <div class="node" style="--c:var(--line)"><span class="t">${esc(co.name)}</span><span class="s" style="display:flex;flex-wrap:wrap;gap:.3rem;align-items:center">${sec}${co.declared ? `<span class="chip ok">Мэдүүлэгт бий</span>` : `<span class="chip warn">Мэдүүлэгт байхгүй</span>`}</span></div>
+    </div>`;
+  }).join("") + (formerly.length ? `<p class="muted small" style="margin-top:.3rem">Нэр дэвшигч өөрөө өмнө нь эзэмшиж байгаад шилжүүлсэн: ${formerly.map(f => esc(f.name)).join(", ")}. Доорх цагийн шугамаас харна уу.</p>` : "");
+}
+const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+
+function renderTimeline(c) {
+  const el = document.getElementById("timeline");
+  if (!c.companies.length) { el.innerHTML = `<p class="muted">Холбогдсон байгууллага олдсонгүй.</p>`; return; }
+  const nom = c.nominationDate || P.nominationDate;
+  el.innerHTML = c.companies.map(co => {
+    const evs = co.events.slice();
+    evs.push({ date: nom, kind: "nom", text: "Нэр дэвшсэн өдөр" });
+    evs.sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : (a.kind === "nom") - (b.kind === "nom"));
+    return `<div class="company">
+      <div class="chead">
+        <div><h3>${esc(co.name)}</h3><div class="muted small">${esc(co.activity)}</div></div>
+        <div class="chips">
+          <span class="chip ${co.sector === "Шууд давхцалтай" ? "warn" : co.sector === "Ойролцоо салбар" ? "amber" : ""}">${esc(co.sector)}</span>
+          <span class="chip ${co.declared ? "ok" : "warn"}">${co.declared ? "Мэдүүлэгт бий" : "Мэдүүлэгт байхгүй"}</span>
+        </div>
+      </div>
+      <ol class="tl">${evs.map(e => `
+        <li class="${e.kind}">
+          <span class="date">${fmt(e.date)}</span><span class="rail"><i></i></span>
+          <div class="body">${esc(e.text)}${e.flag ? `<span class="flag">${esc(e.flag)}</span>` : ""}
+            ${e.to ? `<ul class="to">${e.to.map(t => `<li><span class="sh">${t.share != null ? t.share.toFixed(0) + "%" : ""}</span><span>→ ${esc(t.label)}</span></li>`).join("")}</ul>` : ""}
+          </div>
+        </li>`).join("")}
+      </ol>
+      <div class="now"><span class="muted">Одоо эзэмшиж буй:</span>${co.ownersNow.map(o => `<span class="chip">${esc(o.label.split(" — ")[0])}${o.share != null ? " · " + o.share.toFixed(0) + "%" : ""}</span>`).join("")}</div>
+    </div>`;
+  }).join("");
+}
+
+const ANSWER = {
+  sector: l => l === "Илрээгүй" ? "Үгүй" : l === "Бага" ? "Бага зэрэг" : "Тийм",
+  transfer: l => l === "Илрээгүй" ? "Үгүй" : "Тийм",
+  transparency: l => l === "Өндөр" ? "Зөрүү бий" : l === "Дунд" ? "Тайлбар хэрэгтэй" : "Зөрүүгүй",
+};
+const ANSWER_LVL = { sector: l => l, transfer: l => l, transparency: l => l === "Бага" ? "Илрээгүй" : l };
+
+function renderReasons(c) {
+  const el = document.getElementById("reasons");
+  if (!c.reasons.length) { el.innerHTML = `<div class="reason" style="--c:var(--none)"><p class="muted">Таарц батлагдаагүй тул шалтгаан тооцоогүй.</p></div>`; return; }
+  el.innerHTML = c.reasons.map(r => {
+    const l = ANSWER_LVL[r.key](r.level);
+    return `<div class="reason" style="--c:var(${lvlVar(l)})">
+      <div class="rhead"><h3>${esc(r.title)}</h3><span class="badge" style="color:var(${lvlVar(l)})">${esc(r.level)}</span></div>
+      <p class="q">${esc(r.question)}</p>
+      <div class="ans">${esc(ANSWER[r.key](r.level))}</div>
+      <ul>${r.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
+    </div>`;
+  }).join("");
+}
+
+function renderCompare() {
+  const cs = DATA.candidates;
+  const row = (q, f) => `<tr><td class="q">${q}</td>${cs.map((c, i) => `<td>${f(c, i)}</td>`).join("")}</tr>`;
+  const reason = (c, k) => (c.reasons || []).find(r => r.key === k);
+  const cell = (c, k) => {
+    const r = reason(c, k); if (!r) return `<span class="muted">—</span>`;
+    const l = ANSWER_LVL[k](r.level);
+    return `<span class="ans-cell" style="color:var(${lvlVar(l)})"><span class="dot"></span>${esc(ANSWER[k](r.level))}</span>`;
+  };
+  document.getElementById("cmp").innerHTML = `
+    <thead><tr><th>Асуулт</th>${cs.map((c, i) => `<th class="${i === cur ? "cur" : ""}">${esc(c.label)}<div class="muted small" style="font-family:var(--mono);font-weight:400">${esc(c.masked.surname)} ${esc(c.masked.name)}</div></th>`).join("")}</tr></thead>
+    <tbody>
+      ${row("Эрсдэлийн түвшин", c => c.riskPct === null ? "—" : `<b class="num" style="color:var(${lvlVar(c.band)})">${c.riskPct}% · ${esc(c.band)}</b>`)}
+      ${row("Компани нь энэ албан тушаалын салбарт ажилладаг уу?", c => cell(c, "sector"))}
+      ${row("Нэр дэвшихээс өмнөх 2 жилд эзэмшлээ шилжүүлсэн үү?", c => cell(c, "transfer"))}
+      ${row("Мэдүүлэг ба бүртгэл таарч байна уу?", c => cell(c, "transparency"))}
+      ${row("Холбогдсон байгууллагын тоо", c => `<span class="num">${c.companies.length}</span>`)}
+      ${row("Нээлттэй бүртгэлтэй таарсан байдал", c => esc(c.match.level))}
+    </tbody>`;
+}
+
+function renderHow(c) {
+  const m = c.match;
+  document.getElementById("howinner").innerHTML = `
+    <div><h3>1. Далдалсан нэрийг нээлттэй өгөгдөлтэй холбох</h3>
+      <p>se.csc.gov.mn-ийн жагсаалтын харагдах хэсгүүдийг (овог, нэрийн эхний үсэг ба урт, регистрийн эхний үсэг ба сүүлийн 4 орон) OpenData-тай тулгаж магадлал гаргана. Аль нэг харагдах тэмдэгт зөрвөл хасна. Зөвхөн нэрээр таарах нь хангалтгүй.</p>
+      <ul style="margin-top:.5rem">${m.criteria.map(x => `<li>${esc(x)}</li>`).join("") || "<li>Тохирох бичлэг алга</li>"}</ul>
+      <p class="muted" style="margin-top:.4rem">Итгэл: ${(m.confidence * 100).toFixed(2)}% · ${esc(m.level)}${m.others ? ` · өөр ${m.others} бичлэг хэсэгчлэн таарч, хасагдсан` : ""}</p></div>
+    <div><h3>2. Хүснэгтийн холболт</h3>
+<pre>relationships.subject (mn-le-…)             = entities.recordId = activities.recordId
+relationships.interestedParty (mn-person-…) = persons.recordId
+roleName: Үүсгэн байгуулагч · Эцсийн өмчлөгч · Эрх барих этгээд
+recordStatus new → closed / status Идэвхтэй → Идэвхгүй + statementDate ⇒ эхэлсэн, дууссан огноо</pre></div>
+    <div><h3>3. Эрсдэлийн хувь</h3>
+      <p>Салбарын давхцал 40%, шилжүүлгийн түүх 35%, ил тод байдлын дохио 25% жинтэй. Хамгийн их нь 95%.</p>
+      ${c.internal ? `<p class="muted" style="font-family:var(--mono);font-size:.8rem;margin-top:.3rem">салбар ${c.internal.S} · шилжүүлэг ${c.internal.T} · ил тод байдал ${c.internal.D}</p>` : ""}</div>`;
+}
+
+function renderAll() {
+  const c = DATA.candidates[cur];
+  renderSwitch(); renderVerdict(c); renderMap(c); renderTimeline(c); renderReasons(c); renderCompare(); renderHow(c);
+}
+renderAll();
+</script>
+<style>.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }</style>

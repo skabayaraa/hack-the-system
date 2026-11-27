@@ -1,0 +1,32 @@
+recordId,statementId,statementDate,recordStatus,subject,interestedParty,roleName,status,sharePercent
+rel-1101-01,st-r-001,2014-04-01,new,mn-le-SYN1101,mn-person-SYN0101,Үүсгэн байгуулагч,Идэвхтэй,70
+rel-1101-01,st-r-002,2026-06-20,closed,mn-le-SYN1101,mn-person-SYN0101,Үүсгэн байгуулагч,Идэвхгүй,70
+rel-1101-02,st-r-003,2014-04-01,new,mn-le-SYN1101,mn-person-SYN0105,Үүсгэн байгуулагч,Идэвхтэй,30
+rel-1101-03,st-r-004,2026-06-20,new,mn-le-SYN1101,mn-person-SYN0102,Эцсийн өмчлөгч,Идэвхтэй,40
+rel-1101-04,st-r-005,2026-06-20,new,mn-le-SYN1101,mn-le-SYN1103,Эцсийн өмчлөгч,Идэвхтэй,30
+rel-1101-05,st-r-006,2014-04-01,new,mn-le-SYN1101,mn-person-SYN0101,Эрх барих этгээд,Идэвхтэй,
+rel-1101-05,st-r-007,2026-06-20,closed,mn-le-SYN1101,mn-person-SYN0101,Эрх барих этгээд,Идэвхгүй,
+rel-1101-06,st-r-008,2026-06-20,new,mn-le-SYN1101,mn-person-SYN0105,Эрх барих этгээд,Идэвхтэй,
+rel-1103-01,st-r-009,2026-05-28,new,mn-le-SYN1103,mn-person-SYN0104,Үүсгэн байгуулагч,Идэвхтэй,100
+rel-1102-01,st-r-010,2025-12-01,new,mn-le-SYN1102,mn-person-SYN0103,Үүсгэн байгуулагч,Идэвхтэй,100
+rel-2101-01,st-r-011,2016-03-15,new,mn-le-SYN2101,mn-person-SYN0201,Үүсгэн байгуулагч,Идэвхтэй,15
+rel-2101-01,st-r-012,2025-08-21,closed,mn-le-SYN2101,mn-person-SYN0201,Үүсгэн байгуулагч,Идэвхгүй,15
+rel-2101-02,st-r-013,2025-08-21,new,mn-le-SYN2101,mn-person-SYN0202,Эцсийн өмчлөгч,Идэвхтэй,15
+rel-2101-03,st-r-014,2016-03-15,new,mn-le-SYN2101,mn-person-SYN0203,Үүсгэн байгуулагч,Идэвхтэй,85
+rel-2101-04,st-r-015,2016-03-15,new,mn-le-SYN2101,mn-person-SYN0202,Эрх барих этгээд,Идэвхтэй,
+rel-3101-01,st-r-016,2018-09-01,new,mn-le-SYN3101,mn-person-SYN0301,Үүсгэн байгуулагч,Идэвхтэй,
+rel-3102-01,st-r-017,2020-02-10,new,mn-le-SYN3102,mn-person-SYN0302,Үүсгэн байгуулагч,Идэвхтэй,100
+rel-4101-01,st-r-018,2017-05-01,new,mn-le-SYN4101,mn-person-SYN0401,Үүсгэн байгуулагч,Идэвхтэй,100
+rel-4101-01,st-r-019,2025-12-01,closed,mn-le-SYN4101,mn-person-SYN0401,Үүсгэн байгуулагч,Идэвхгүй,100
+rel-4101-02,st-r-020,2025-12-01,new,mn-le-SYN4101,mn-person-SYN0402,Эцсийн өмчлөгч,Идэвхтэй,100
+rel-4101-02,st-r-021,2026-04-20,closed,mn-le-SYN4101,mn-person-SYN0402,Эцсийн өмчлөгч,Идэвхгүй,100
+rel-4101-03,st-r-022,2026-04-20,new,mn-le-SYN4101,mn-person-SYN0403,Эцсийн өмчлөгч,Идэвхтэй,100
+rel-5101-01,st-r-023,2019-01-15,new,mn-le-SYN5101,mn-person-SYN0501,Үүсгэн байгуулагч,Идэвхтэй,100
+rel-5101-01,st-r-024,2024-05-01,closed,mn-le-SYN5101,mn-person-SYN0501,Үүсгэн байгуулагч,Идэвхгүй,100
+rel-5101-02,st-r-025,2024-05-01,new,mn-le-SYN5101,mn-le-SYN5102,Эцсийн өмчлөгч,Идэвхтэй,100
+rel-5101-02,st-r-026,2025-02-01,closed,mn-le-SYN5101,mn-le-SYN5102,Эцсийн өмчлөгч,Идэвхгүй,100
+rel-5101-01,st-r-027,2025-02-01,updated,mn-le-SYN5101,mn-person-SYN0501,Үүсгэн байгуулагч,Идэвхтэй,100
+rel-5101-01,st-r-028,2026-08-01,closed,mn-le-SYN5101,mn-person-SYN0501,Үүсгэн байгуулагч,Идэвхгүй,100
+rel-5101-03,st-r-029,2026-08-01,new,mn-le-SYN5101,mn-person-SYN0502,Эцсийн өмчлөгч,Идэвхтэй,100
+rel-5102-01,st-r-030,2024-04-10,new,mn-le-SYN5102,mn-person-SYN0503,Үүсгэн байгуулагч,Идэвхтэй,100
+rel-5103-01,st-r-031,2021-03-01,new,mn-le-SYN5103,mn-person-SYN0501,Үүсгэн байгуулагч,Идэвхтэй,60

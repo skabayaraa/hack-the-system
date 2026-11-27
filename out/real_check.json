@@ -1,0 +1,49 @@
+{
+  "files": {
+    "persons.csv": {
+      "rows": 717828,
+      "MB": 222.8
+    },
+    "entities.csv": {
+      "rows": 353738,
+      "MB": 157.2
+    },
+    "activities.csv": {
+      "rows": 1298691,
+      "MB": 160.1
+    },
+    "addresses.csv": {
+      "rows": 343693,
+      "MB": 87.4
+    }
+  },
+  "timing": {
+    "persons.csv": 3.9,
+    "entities.csv": 2.6,
+    "activities.csv": 3.0,
+    "addresses.csv": 1.4,
+    "nameMasks": 14.0,
+    "patterns": 241.3,
+    "total": 266.1
+  },
+  "nameMasks": {
+    "persons": 677619,
+    "distinctMasks": 192240,
+    "uniqueByMask": 111187,
+    "uniqueShare": 0.1641,
+    "sameMaskMedianForAPerson": 9,
+    "sameMaskP90ForAPerson": 90,
+    "blockMedian": 1.0,
+    "blockP90": 6
+  },
+  "patterns": {
+    "ownerRelationships": 2539922,
+    "ownerClosed": 671130,
+    "entitiesWithRoundTripWithin2y": 0,
+    "ownerRecordsHeldUnder180d": 0,
+    "ownerExitsByYear": {
+      "2026": 671130
+    },
+    "relationshipsWithInterestDates": 3112681
+  }
+}

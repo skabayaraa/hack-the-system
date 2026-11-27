@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ил Тод Эзэмшил — ажилтны хэсэг</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="topline">
+  <div class="inner">
+    <a class="crumb" href="/public">Нийтийн мэдээлэл</a>
+    <span class="crumb on">Ажилтны хэсэг</span>
+    <span class="grow"></span>
+    <span class="logged" id="logged" hidden>● Хандалт бүртгэгдэж байна</span>
+  </div>
+</div>
+
+<header class="top">
+  <div class="inner nav">
+    <a class="brand" href="/public">
+      <span class="mark" aria-hidden="true">◎</span>
+      <span><b>ИЛ ТОД ЭЗЭМШИЛ</b><small>Томилгооны өмнөх шалгалт</small></span>
+    </a>
+    <span class="grow"></span>
+    <div class="who" id="who" hidden>
+      <label class="purpose" id="purposeWrap" hidden><span>Хандах зорилго</span>
+        <select id="purpose"><option value="">— сонгох —</option></select>
+      </label>
+      <span class="chip role" id="roleChip"></span>
+      <button class="btn-light" id="logout">Гарах</button>
+    </div>
+  </div>
+</header>
+
+<main id="login" class="login" hidden>
+  <div class="orb" aria-hidden="true"></div>
+  <div class="login-body">
+    <h1><span class="g1">Ажилтны</span> <span class="g2">хэсэгт нэвтрэх</span></h1>
+    <p class="lead">Зөвхөн эрх бүхий шинжээч болон тухайн нэр дэвшигчид нээлттэй.</p>
+    <section class="login-card">
+      <form id="loginForm" class="login-row">
+        <label class="field"><span class="ico" aria-hidden="true">🔑</span>
+          <input id="token" type="password" autocomplete="off" required placeholder="Нэвтрэх токен" aria-label="Нэвтрэх токен"></label>
+        <button class="go" type="submit">Нэвтрэх</button>
+      </form>
+      <p class="err" id="loginErr" role="alert"></p>
+      <div class="demo">
+        <span class="muted">Туршилтын дүр:</span>
+        <button data-t="demo-analyst-min">Шинжээч (уул уурхай)</button>
+        <button data-t="demo-analyst-edu">Шинжээч (боловсрол)</button>
+        <button data-t="demo-supervisor">Ахлах шинжээч</button>
+        <button data-t="demo-auditor">Аудитор</button>
+        <button data-t="demo-candidate-5">Нэр дэвшигч 5</button>
+      </div>
+    </section>
+    <p class="login-foot"><a href="/public">← Нийтийн мэдээлэл рүү буцах</a></p>
+  </div>
+</main>
+
+<div id="app" class="layout" hidden>
+  <nav class="side" aria-label="Хэргүүд">
+    <div class="tabs-top" id="navTop"></div>
+    <div id="caseList"></div>
+  </nav>
+  <main class="detail" id="detail" aria-live="polite"></main>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

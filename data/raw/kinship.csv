@@ -1,0 +1,6 @@
+personA,personB,relation,source
+mn-person-SYN0101,mn-person-SYN0102,spouse,туршилтын иргэний бүртгэл
+mn-person-SYN0102,mn-person-SYN0103,sibling,туршилтын иргэний бүртгэл
+mn-person-SYN0103,mn-person-SYN0104,parent_of,туршилтын иргэний бүртгэл
+mn-person-SYN0301,mn-person-SYN0302,spouse,туршилтын иргэний бүртгэл
+mn-person-SYN0501,mn-person-SYN0502,spouse,туршилтын иргэний бүртгэл

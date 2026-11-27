@@ -1,0 +1,14 @@
+{
+  "_about": "Бодит файлын нэр, баганын нэр стандарт alias-д таарахгүй бол энд зааж, bigdata_mapping.json нэрээр хадгална. `python biglink.py inspect <хавтас>` аль багана дутуу байгааг заана.",
+  "files": {
+    "persons": "persons.csv",
+    "person_names": "person_names.csv",
+    "relationships": "relationships.csv",
+    "interests": "interests.csv"
+  },
+  "columns": {
+    "persons": {"identifier": "maskedRegisterNumber", "birthDate": "dateOfBirth"},
+    "person_names": {"script": "language"},
+    "interests": {"relId": "relationshipRecordId", "share": "shareExact"}
+  }
+}

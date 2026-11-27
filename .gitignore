@@ -1,0 +1,11 @@
+# Нууц түлхүүр, хандалтын бүртгэл, хавсралт — хэзээ ч commit хийхгүй
+var/
+*.key
+*.pem
+*.sqlite
+.env
+# Бодит өгөгдөл ба түр файл
+opendata/
+data/linked/
+__pycache__/
+*.pyc

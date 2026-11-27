@@ -1,0 +1,7 @@
+{
+  "python.testing.unittestEnabled": true,
+  "python.testing.pytestEnabled": false,
+  "python.testing.unittestArgs": ["-s", "tests", "-t", ".", "-p", "test_*.py"],
+  "files.encoding": "utf8",
+  "terminal.integrated.env.windows": { "PYTHONIOENCODING": "utf-8" }
+}

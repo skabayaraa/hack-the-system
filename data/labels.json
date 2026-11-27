@@ -1,0 +1,38 @@
+{
+  "match": {
+    "cand-1": "mn-person-SYN0101",
+    "cand-2": "mn-person-SYN0201",
+    "cand-3": "mn-person-SYN0301",
+    "cand-4": "mn-person-SYN0401",
+    "cand-5": "mn-person-SYN0501",
+    "cand-6": null
+  },
+  "signals": {
+    "cand-1": [
+      "sector_overlap",
+      "pre_nomination_transfer",
+      "declaration_gap",
+      "new_entity"
+    ],
+    "cand-2": [
+      "sector_overlap",
+      "pre_nomination_transfer"
+    ],
+    "cand-3": [],
+    "cand-4": [
+      "sector_overlap",
+      "pre_nomination_transfer",
+      "round_trip",
+      "declaration_gap",
+      "opendata_hint"
+    ],
+    "cand-5": [
+      "sector_overlap",
+      "pre_nomination_transfer",
+      "round_trip",
+      "declaration_gap",
+      "opendata_hint"
+    ],
+    "cand-6": []
+  }
+}

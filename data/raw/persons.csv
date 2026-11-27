@@ -1,0 +1,20 @@
+recordId,statementId,statementDate,recordStatus,fullName,givenName,patronymicName,familyName,nationality,identifierMasked
+mn-person-SYN0101,st-p-0101,2026-09-01,new,SYN Алтан Дорж,Дорж,Алтан,SYN-Боржигон,MN,жш****1111
+mn-person-SYN0102,st-p-0102,2026-09-01,new,SYN Гантөмөр Солонго,Солонго,Гантөмөр,SYN-Боржигон,MN,
+mn-person-SYN0103,st-p-0103,2026-09-01,new,SYN Гантөмөр Бат,Бат,Гантөмөр,SYN-Хиад,MN,
+mn-person-SYN0104,st-p-0104,2026-09-01,new,SYN Бат Эрдэм,Эрдэм,Бат,SYN-Хиад,MN,
+mn-person-SYN0105,st-p-0105,2026-09-01,new,SYN Төмөр Ганболд,Ганболд,Төмөр,SYN-Тайчууд,MN,
+mn-person-SYN0201,st-p-0201,2026-09-01,new,SYN Мөнхбат Сарантуяа,Сарантуяа,Мөнхбат,SYN-Олхонуд,MN,жш****2222
+mn-person-SYN0202,st-p-0202,2026-09-01,new,SYN Очир Баярсайхан,Баярсайхан,Очир,SYN-Хонгирад,MN,
+mn-person-SYN0203,st-p-0203,2026-09-01,new,SYN Ганзориг Түвшин,Түвшин,Ганзориг,SYN-Горлос,MN,
+mn-person-SYN0301,st-p-0301,2026-09-01,new,SYN Дашдондог Нямсүрэн,Нямсүрэн,Дашдондог,SYN-Уриангхай,MN,жш******
+mn-person-SYN0302,st-p-0302,2026-09-01,new,SYN Лхагва Энхжаргал,Энхжаргал,Лхагва,SYN-Уриангхай,MN,
+mn-person-SYN0401,st-p-0401,2026-09-01,new,SYN Цэнд Ганбаатар,Ганбаатар,Цэнд,SYN-Мангуд,MN,жш****4444
+mn-person-SYN0402,st-p-0402,2026-09-01,new,SYN Очирбат Тэмүүлэн,Тэмүүлэн,Очирбат,SYN-Сартуул,MN,
+mn-person-SYN0403,st-p-0403,2026-09-01,new,SYN Цэнд Ганзул,Ганзул,Цэнд,SYN-Мангуд,MN,
+mn-person-SYN0501,st-p-0501,2026-09-01,new,SYN Нямдорж Оюунчимэг,Оюунчимэг,Нямдорж,SYN-Хорчин,MN,жш****5555
+mn-person-SYN0502,st-p-0502,2026-09-01,new,SYN Батбаяр Ганзориг,Ганзориг,Батбаяр,SYN-Хорчин,MN,
+mn-person-SYN0503,st-p-0503,2026-09-01,new,SYN Пүрэв Энхтүвшин,Энхтүвшин,Пүрэв,SYN-Баарин,MN,
+mn-person-SYN0601,st-p-0601,2026-09-01,new,SYN Батсүх Төгөлдөр,Төгөлдөр,Батсүх,SYN-Олхонуд,MN,
+mn-person-SYN0901,st-p-0901,2026-09-01,new,SYN Алтай Дорж,Дорж,Алтай,SYN-Хасаг,MN,жш****9999
+mn-person-SYN0902,st-p-0902,2026-09-01,new,SYN Алтан Дорж,Дорж,Алтан,SYN-Жалайр,MN,

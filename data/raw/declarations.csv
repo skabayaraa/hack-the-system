@@ -1,0 +1,6 @@
+personRecordId,statementDate,declaredEntities,declaredTransfers,conclusion
+mn-person-SYN0101,2026-09-01,,,Зөрчилгүй
+mn-person-SYN0201,2026-09-01,,mn-le-SYN2101,Зөрчилгүй
+mn-person-SYN0301,2026-09-01,mn-le-SYN3101;mn-le-SYN3102,,Зөрчилгүй
+mn-person-SYN0401,2026-09-01,,,Зөрчилгүй
+mn-person-SYN0501,2026-09-01,mn-le-SYN5101;mn-le-SYN5103,,Зөрчилгүй

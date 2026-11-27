@@ -1,0 +1,136 @@
+{
+  "source": "C:\\Users\\user\\source\\ilt-todeezemshil\\ilt_todeezemshil\\ilt\\data\\raw",
+  "files": [
+    {
+      "file": "activities.csv",
+      "table": "activities",
+      "encoding": "utf-8",
+      "rows": 10,
+      "mapped": {
+        "recordId": "recordId",
+        "status": "status",
+        "code": "code",
+        "name": "name",
+        "licenseOrg": "licenseOrg",
+        "licenseNumber": "licenseNumber",
+        "startDate": "startDate",
+        "endDate": "endDate"
+      },
+      "unmapped": []
+    },
+    {
+      "file": "declarations.csv",
+      "table": "declarations",
+      "encoding": "utf-8",
+      "rows": 5,
+      "mapped": {
+        "personRecordId": "personRecordId",
+        "statementDate": "statementDate",
+        "declaredEntities": "declaredEntities",
+        "declaredTransfers": "declaredTransfers",
+        "conclusion": "conclusion"
+      },
+      "unmapped": []
+    },
+    {
+      "file": "entities.csv",
+      "table": "entities",
+      "encoding": "utf-8",
+      "rows": 10,
+      "mapped": {
+        "recordId": "recordId",
+        "statementId": "statementId",
+        "statementDate": "statementDate",
+        "recordStatus": "recordStatus",
+        "name": "name",
+        "entityTypeDetails": "entityTypeDetails",
+        "registerNumber": "registerNumber",
+        "foundingDate": "foundingDate",
+        "dissolutionDate": "dissolutionDate",
+        "registeredAddress": "registeredAddress",
+        "status": "status"
+      },
+      "unmapped": []
+    },
+    {
+      "file": "kinship.csv",
+      "table": "kinship",
+      "encoding": "utf-8",
+      "rows": 5,
+      "mapped": {
+        "personA": "personA",
+        "personB": "personB",
+        "relation": "relation",
+        "source": "source"
+      },
+      "unmapped": []
+    },
+    {
+      "file": "persons.csv",
+      "table": "persons",
+      "encoding": "utf-8",
+      "rows": 19,
+      "mapped": {
+        "recordId": "recordId",
+        "statementId": "statementId",
+        "statementDate": "statementDate",
+        "recordStatus": "recordStatus",
+        "givenName": "givenName",
+        "patronymicName": "patronymicName",
+        "familyName": "familyName",
+        "nationality": "nationality",
+        "identifierMasked": "identifierMasked",
+        "fullName": "fullName"
+      },
+      "unmapped": []
+    },
+    {
+      "file": "positions.csv",
+      "table": "positions",
+      "encoding": "utf-8",
+      "rows": 2,
+      "mapped": {
+        "positionId": "positionId",
+        "organization": "organization",
+        "department": "department",
+        "positionName": "positionName",
+        "plainSector": "plainSector",
+        "directCodes": "directCodes",
+        "nearCodes": "nearCodes",
+        "overseenLicenseOrgs": "overseenLicenseOrgs",
+        "nominationDate": "nominationDate"
+      },
+      "unmapped": []
+    },
+    {
+      "file": "relationships.csv",
+      "table": "relationships",
+      "encoding": "utf-8",
+      "rows": 31,
+      "mapped": {
+        "recordId": "recordId",
+        "statementId": "statementId",
+        "statementDate": "statementDate",
+        "recordStatus": "recordStatus",
+        "subject": "subject",
+        "interestedParty": "interestedParty",
+        "roleName": "roleName",
+        "status": "status",
+        "sharePercent": "sharePercent"
+      },
+      "unmapped": []
+    }
+  ],
+  "warnings": [],
+  "errors": [],
+  "counts": {
+    "persons": 19,
+    "entities": 10,
+    "activities": 10,
+    "relationships": 31,
+    "kinship": 5,
+    "declarations": 5,
+    "positions": 2,
+    "entity_events": 0
+  }
+}

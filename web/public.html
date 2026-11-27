@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ил Тод Эзэмшил — нийтийн мэдээлэл</title>
+<link rel="stylesheet" href="/public.css">
+</head>
+<body>
+<div class="topline" id="page">
+  <div class="inner">
+    <span class="crumb">Ил Тод Эзэмшил</span>
+    <span class="crumb on">Томилгооны өмнөх шалгалт</span>
+    <span class="grow"></span>
+    <a href="#how">Заавар</a>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="orb" aria-hidden="true"></div>
+  <nav class="inner nav">
+    <a class="brand" href="/public">
+      <span class="mark" aria-hidden="true">◎</span>
+      <span><b>ИЛ ТОД ЭЗЭМШИЛ</b><small>Ашиг сонирхлын нээлттэй мэдээлэл</small></span>
+    </a>
+    <span class="grow"></span>
+    <a class="navlink" href="#how"><span aria-hidden="true">ⓘ</span> Заавар</a>
+    <a class="btn-light" href="/">Ажилтан нэвтрэх</a>
+  </nav>
+
+  <div class="inner hero-body">
+    <h1><span class="g1">Томилгооны өмнөх</span> <span class="g2">шалгалтын нээлттэй мэдээлэл</span></h1>
+    <p class="lead" id="lead">Ачаалж байна…</p>
+
+    <form class="search" id="search" role="search">
+      <label class="field"><span class="ico" aria-hidden="true">🏛</span>
+        <select id="fOrg" aria-label="Байгууллага"><option value="">Байгууллага</option></select></label>
+      <label class="field"><span class="ico" aria-hidden="true">📄</span>
+        <select id="fPos" aria-label="Албан тушаал"><option value="">Албан тушаал</option></select></label>
+      <label class="field"><span class="ico" aria-hidden="true">⚑</span>
+        <select id="fSig" aria-label="Анхаарах тэмдэг"><option value="">Бүгд</option><option value="1">Анхаарах тэмдэгтэй</option><option value="0">Тэмдэггүй</option></select></label>
+      <label class="field text"><span class="ico" aria-hidden="true">⌕</span>
+        <input id="fText" type="search" placeholder="Дурын үгээр хайх" aria-label="Хайх"></label>
+      <button class="go" type="submit">Хайх</button>
+    </form>
+  </div>
+</header>
+
+<aside class="rail" aria-label="Туслах">
+  <a href="/"><span aria-hidden="true">⇦</span>Нэвтрэх</a>
+  <a href="#how"><span aria-hidden="true">ⓘ</span>Заавар</a>
+  <a href="#page"><span aria-hidden="true">↑</span>Дээш</a>
+</aside>
+
+<main class="inner content" id="top">
+  <p class="notice" role="status"><span aria-hidden="true">ⓘ</span> <span id="note">Хувь хүний мэдээлэл агуулаагүй. Энд гарсан зүйл буруутгал биш.</span></p>
+  <div id="list" class="cards" aria-live="polite"></div>
+  <p class="empty" id="empty" hidden>Хайлтад тохирох албан тушаал алга.</p>
+
+  <section class="insights" id="insights" hidden>
+    <h2>Бодит өгөгдөл дээрх шалгалт</h2>
+    <p class="src" id="insSrc"></p>
+    <div class="ins-grid" id="insGrid"></div>
+    <p class="concl" id="insConcl"></p>
+  </section>
+
+  <section class="limits" id="limits">
+    <h2>Өгөгдөл ба хязгаарлалт</h2>
+    <div class="lim-grid">
+      <div><h3>Эх сурвалж</h3><p>Улсын бүртгэлийн нээлттэй өгөгдөл (2.9 GB), ТАЗ-ийн сонгон шалгаруулалтын жагсаалтын бүтэц. Мэдүүлэг, ураг төрлийн бүртгэл нээлттэй биш тул демод зохиомол.</p></div>
+      <div><h3>Хязгаарлалт</h3><p>Нээлттэй өгөгдөлд регистр, эзэмшлийн хувь байхгүй. Иймд хүнийг зөвхөн ТАЗ-ийн албан ёсны тохирлоор холбоно.</p></div>
+      <div><h3>Алдааны эрсдэл</h3><p>Автомат тохирлын буруу тохирол 0% (синтетик туршилт). Эргэлзээтэйг шинжээч хянаж, нэр дэвшигч тайлбар өгнө.</p></div>
+      <div><h3>Ашигласан хэрэгсэл</h3><p>Python стандарт сан, cryptography, IBM Plex фонт. Код, баримт бичихэд AI туслах (Claude) ашигласан; шийдвэрийг баг гаргасан.</p></div>
+    </div>
+    <p class="concl">Энд гарсан зүйл авлига, хууль бус үйлдэл гарсныг нотлохгүй. Шинжээчийн нэмэлт нягтлах хэргийг эрэмбэлэх урьдчилсан мэдээлэл юм.</p>
+  </section>
+
+  <section class="how" id="how">
+    <h2>Хэрхэн ажилладаг вэ?</h2>
+    <ol>
+      <li><b>Тохируулах</b><span>Нэр дэвшигчийг улсын бүртгэлтэй тохируулна.</span></li>
+      <li><b>Илрүүлэх</b><span>Салбарын давхцал, эзэмшлийн шилжүүлэг зэргийг илрүүлнэ.</span></li>
+      <li><b>Тайлбар</b><span>Нэр дэвшигч тайлбар, нотлох баримт өгнө.</span></li>
+      <li><b>Шийдвэр</b><span>Эрх бүхий албан тушаалтан шийднэ.</span></li>
+    </ol>
+  </section>
+  <p class="foot">«&lt;3» — 1 эсвэл 2 хүн тул нууцалсан.</p>
+</main>
+<script src="/public.js"></script>
+</body>
+</html>

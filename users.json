@@ -1,0 +1,46 @@
+[
+  {
+    "tokenHash": "acae685e05aa5786ddc7dd655046c6d04c4502414498fab41d6265f1d688b372",
+    "user": "analyst.min",
+    "role": "analyst",
+    "displayName": "Шинжээч (уул уурхай)",
+    "positions": [
+      "POS-MIN-01"
+    ]
+  },
+  {
+    "tokenHash": "9fa59f0f84935f1902f346efc2ea4aaaae25f37f476070e2362b8b14e46a0453",
+    "user": "analyst.edu",
+    "role": "analyst",
+    "displayName": "Шинжээч (боловсрол)",
+    "positions": [
+      "POS-EDU-01"
+    ]
+  },
+  {
+    "tokenHash": "2d03eb454767ba244cf4c2c61fa06733ab69e4406ede3a873d6cef1b981192e0",
+    "user": "supervisor",
+    "role": "supervisor",
+    "displayName": "Ахлах шинжээч"
+  },
+  {
+    "tokenHash": "0515e564e3cdc6608115c45f19c07d2d8cc85a6dd5c99d900626720ae1e7f875",
+    "user": "auditor",
+    "role": "auditor",
+    "displayName": "Дотоод аудитор"
+  },
+  {
+    "tokenHash": "d9cc5e4f53b365d37565cfcc245053e2518cc0e451d8d418fa77a841edfe9168",
+    "user": "candidate.1",
+    "role": "candidate",
+    "displayName": "Нэр дэвшигч 1",
+    "candidateId": "cand-1"
+  },
+  {
+    "tokenHash": "0e99239a86dbdb5cf116dd8079dd2a496156147d7cc9babcacb62eee3efed34d",
+    "user": "candidate.5",
+    "role": "candidate",
+    "displayName": "Нэр дэвшигч 5",
+    "candidateId": "cand-5"
+  }
+]

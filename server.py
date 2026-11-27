@@ -388,6 +388,8 @@ class Handler(BaseHTTPRequestHandler):
             path = "/app.html"
         elif path == "/public":
             path = "/public.html"
+        elif path == "/vacancy":
+            path = "/vacancy.html"
         full = os.path.normpath(os.path.join(WEB, path.lstrip("/")))
         if not full.startswith(WEB) or not os.path.isfile(full):
             return self.err(404, "Олдсонгүй")

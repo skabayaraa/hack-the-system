@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ил тод томилгоо — сонгон шалгаруулалтын эрсдэлийн үнэлгээ</title>
+<link rel="stylesheet" href="/vacancy.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <div class="title">
+      <h1>ИЛ ТОД ТОМИЛГОО</h1>
+      <p>Албан тушаалын томилгооны өмнөх нийтэд ил тод, нээлттэй эрсдэлийн үнэлгээ</p>
+    </div>
+    <a class="login" href="/" aria-label="Ажилтны нэвтрэх">
+      <span class="lock" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </span>
+      <span class="login-t"><b>Ажилтны нэвтрэх</b><small>Нэвтэрвэл далдлалгүй дэлгэрэнгүй мэдээлэл харагдана</small></span>
+    </a>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="demo-note">Зохиомол жишээ. Хүн, компанийн нэр, регистр бодит биш. Эрсдэлийн хувь нь зөрчил гарсныг нотлохгүй, нэмэлт нягтлах дарааллыг харуулна.</p>
+
+  <section class="card vacancy" aria-labelledby="vacT">
+    <p class="eyebrow">Сул орон тоо нөхөх</p>
+    <h2 id="vacT">Сонгон шалгаруулалтын зар</h2>
+    <p class="post">Зам тээврийн яам — Санхүү, хөрөнгө оруулалтын газрын дарга</p>
+    <ul class="duties" id="duties"></ul>
+  </section>
+
+  <div class="legend" id="legend" aria-label="Хугацааны шугамын тайлбар"></div>
+  <section id="cands" class="cands" aria-label="Нэр дэвшигчид"></section>
+
+  <section class="card compare" aria-labelledby="cmpT">
+    <h2 id="cmpT">Нэр дэвшигчдийн эрсдэлийн харьцуулалт</h2>
+    <p class="muted">Эрсдэлийн индекс (0–100%). 55%-иас дээш — яаралтай нягтлах, 25–54% — дунд, 25%-иас доош — энгийн.</p>
+    <div id="cmp" class="cmp"></div>
+    <details class="tbl">
+      <summary>Хүснэгтээр харах</summary>
+      <table id="cmpTable"></table>
+    </details>
+  </section>
+
+  <footer class="foot">Эх сурвалж: Улсын бүртгэлийн нээлттэй өгөгдөл (эзэмшлийн түүх), Төрийн албаны зөвлөлийн зар, худалдан авах ажиллагааны гэрээ. Шийдвэрийг хүн гаргана; нэр дэвшигч тайлбар өгөх эрхтэй.</footer>
+</main>
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<script src="/vacancy.js"></script>
+</body>
+</html>

@@ -184,3 +184,4 @@ b.num{color:var(--ink);font-weight:700}
 /* шалтгааны график: бүрэлдэхүүн бүрийн хувь (дээд тал 20%) */
 .r-bar{display:block;height:8px;background:var(--grid);border-radius:4px;margin:4px 0 6px;overflow:hidden}
 .r-bar b{display:block;height:100%;border-radius:0 4px 4px 0}
+.duties-k{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--ink2)}

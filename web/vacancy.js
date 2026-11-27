@@ -8,8 +8,8 @@ const TYPE = {
   private: { name: "Хувийн компанийн эзэмшил, албан тушаал", color: "var(--private)" },
   overlap: { name: "Давхардсан хугацаа (төрийн алба + хувийн ашиг сонирхол)", color: "var(--overlap)" },
 };
-const level = (p) => p >= 55 ? { k: "hi", t: "Яаралтай нягтлах", c: "var(--hi)" }
-  : p >= 25 ? { k: "mid", t: "Дунд эрсдэл", c: "var(--mid)" } : { k: "lo", t: "Энгийн", c: "var(--lo)" };
+const level = (p) => p >= 55 ? { k: "hi", t: "Өндөр эрсдэл", c: "var(--hi)" }
+  : p >= 25 ? { k: "mid", t: "Дунд эрсдэл", c: "var(--mid)" } : { k: "lo", t: "Бага эрсдэл", c: "var(--lo)" };
 
 // ------------------------------------------------------------------ туслах
 const $ = (id) => document.getElementById(id);
@@ -34,7 +34,7 @@ const NUM = [
   String.raw`\d{4}–\d{4}(?: онд)?`,              // 2015–2021 онд
   String.raw`\d+(?:\.\d+)? (?:тэрбум ₮|сая ₮)`,  // 3.4 тэрбум ₮
   String.raw`\d+ (?:жил|сарын|сар|удаа|компани)`, // 12 жил, 4 сарын, 3 сар
-  String.raw`\d+%(?:-ийн|-ийг)?`,                // 20%-ийн
+  String.raw`\d+(?:\.\d+)?%(?:-ийн|-ийг)?`,                // 20%-ийн
   String.raw`\d{4} он(?:д|ы)?`,                  // 2020 онд
 ].join("|");
 const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -52,6 +52,7 @@ function rich(text, svg) {
     return kind ? el("b", { class: kind, text: p }) : document.createTextNode(p);
   });
 }
+const fmtPts = (v) => Number.isInteger(v) ? String(v) : v.toFixed(1);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 const tip = $("tip");
@@ -127,7 +128,7 @@ function card(c, i, compact) {
     el("div", { class: "tldr" }, el("span", { class: "tldr-k", text: "Гол дүгнэлт" }), el("p", {}, rich(c.summary))),
     el("h4", { class: "sec", text: "Эрсдэлийн шалтгаан" }),
     el("ul", { class: "reasons" }, c.reasons.map((r) => el("li", {},
-      el("span", { class: "r-h" }, el("b", { text: r.label }), el("span", { class: `pts ${L.k}`, text: `+${r.pts}` })),
+      el("span", { class: "r-h" }, el("b", { text: r.label }), el("span", { class: `pts ${L.k}`, text: `+${fmtPts(r.pts)}%`, title: "Эрсдэлийн индекст нэмэгдсэн хувь" })),
       el("span", { class: "r-t" }, rich(r.text))))),
     el("h4", { class: "sec", text: "Одоогийн төлөв" }),
     el("ul", { class: "status" }, c.status.map((t) => el("li", {}, rich(t)))),

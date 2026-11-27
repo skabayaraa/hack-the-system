@@ -170,7 +170,7 @@ function render() {
   $("vacT").textContent = D.vacancy.title;
   $("post").textContent = D.vacancy.post;
   $("duties").replaceChildren(...D.vacancy.duties.map((d) => el("li", { text: d })));
-  $("cands").replaceChildren(...D.candidates.map((c, i) => card(c, i, staff)));
+  $("cands").replaceChildren(...D.candidates.map((c, i) => card(c, i, true)));
   compare();
 }
 

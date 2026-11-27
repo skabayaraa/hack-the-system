@@ -119,15 +119,15 @@ dialog .muted{font-size:14px;margin:0 0 14px}
 .dlg-act .primary{background:var(--state);color:#fff;border-color:var(--state)}
 .dlg-act .ghost{background:#fff;color:var(--ink)}
 
-/* ажилтны горим: 3 нэр дэвшигч баруун тийш дараалан */
-body.staff .wrap{max-width:1500px}
-body.staff .cands{display:grid;grid-template-columns:repeat(3,minmax(340px,1fr));gap:16px;align-items:start;overflow-x:auto;padding-bottom:4px}
-body.staff .cand{margin-bottom:0}
-body.staff .cand-h{flex-direction:column}
-body.staff .badge{text-align:left;width:100%}
-body.staff .who .id{font-size:14px;white-space:normal}
-body.staff .why{font-size:15px}
-@media (max-width:1100px){body.staff .cands{grid-template-columns:repeat(3,340px)}}
+/* 3 горилогч баруун тийш дараалан (хоёр горимд) */
+.wrap{max-width:1500px}
+.cands{display:grid;grid-template-columns:repeat(3,minmax(340px,1fr));gap:16px;align-items:start;overflow-x:auto;padding-bottom:4px}
+.cand{margin-bottom:0}
+.cand-h{flex-direction:column}
+.badge{text-align:left;width:100%}
+.who .id{font-size:14px;white-space:normal}
+.why{font-size:15px}
+@media (max-width:1100px){.cands{grid-template-columns:repeat(3,340px)}}
 .tl .lbl.sm{font-size:11px}
 
 /* гүн цэнхэр суурь дээрх картын гаднах текст */

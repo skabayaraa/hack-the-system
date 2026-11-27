@@ -140,3 +140,21 @@ body.staff .why{font-size:15px}
 .login{border-color:#ffffff33}
 dialog{font-family:Arial,Helvetica,sans-serif}
 .co{font-weight:700;color:#0d2236}
+
+/* хураангуй ба шалтгаан */
+.tldr{margin:14px 0 4px;background:#eaf2fd;border-left:4px solid var(--state);border-radius:8px;padding:10px 14px}
+.tldr-k{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--state)}
+.tldr p{margin:2px 0 0;font-size:16px;font-weight:600;line-height:1.5;color:var(--ink)}
+.cand h4.sec{margin:14px 0 6px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.reasons,.status{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.reasons li{border:1px solid var(--grid);border-radius:8px;padding:8px 12px;background:#fafcfe}
+.r-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:2px}
+.r-h b{font-size:14.5px}
+.pts{flex:none;font-weight:700;font-size:13px;border-radius:999px;padding:1px 10px;color:var(--ink)}
+.pts.hi{background:var(--hi-bg);border:1px solid var(--hi)}
+.pts.mid{background:var(--mid-bg);border:1px solid var(--mid)}
+.pts.lo{background:var(--lo-bg);border:1px solid var(--lo)}
+.r-t{display:block;font-size:14.5px;color:var(--ink2)}
+.status li{position:relative;padding-left:22px;font-size:14.5px;color:var(--ink2)}
+.status li::before{content:"";position:absolute;left:4px;top:8px;width:8px;height:8px;border-radius:50%;background:var(--muted)}
+b.num{color:var(--ink);font-weight:700}

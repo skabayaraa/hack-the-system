@@ -26,14 +26,30 @@ const ym = (s) => { const [y, m] = s.split("-").map(Number); return y + (m - 1) 
 const months = (a, b) => Math.round((ym(b) - ym(a)) * 12);
 const fmtYm = (s) => { const [y, m] = s.split("-"); return `${y}.${m}`; };
 const dur = (a, b) => { const n = months(a, b), y = Math.floor(n / 12), m = n % 12; return [y ? `${y} жил` : "", m ? `${m} сар` : ""].filter(Boolean).join(" ") || "1 сараас бага"; };
-// Компанийн нэрийг («Замын Хөгжил ХХК», «Зам-***** ХХК») тодоор: текстийг хэсэгчлэн <b>/tspan болгоно (innerHTML ашиглахгүй)
-const W_ = "[А-ЯӨҮЁ][А-Яа-яӨөҮүЁё*\-]*";
-const CO_RE = new RegExp(`(${W_}(?: ${W_})? ХХК)`, "g");
+// Компанийн нэр («Замын Хөгжил ХХК», «Зам-***** ХХК»), тоо, он сарыг тодоор: текстийг хэсэгчлэн <b>/tspan болгоно
+// (innerHTML ашиглахгүй). Хүний нүд урт өгүүлбэр биш тоо, он жил, түлхүүр үг дээр тогтдог.
+// Компанийн нэрсийг сервер өгнө (D.companies — олон нийтэд нууцалсан хэлбэрээр), тиймээс таах шаардлагагүй.
+const NUM = [
+  String.raw`\d{4}\.\d{2}(?:–\d{4}\.\d{2})?`,     // 2021.03–2021.06, 2025.09
+  String.raw`\d{4}–\d{4}(?: онд)?`,              // 2015–2021 онд
+  String.raw`\d+(?:\.\d+)? (?:тэрбум ₮|сая ₮)`,  // 3.4 тэрбум ₮
+  String.raw`\d+ (?:жил|сарын|сар|удаа|компани)`, // 12 жил, 4 сарын, 3 сар
+  String.raw`\d+%(?:-ийн|-ийг)?`,                // 20%-ийн
+  String.raw`\d{4} он(?:д|ы)?`,                  // 2020 онд
+].join("|");
+const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+let TOK, IS_CO, IS_NUM;
+function buildTokens(companies) {
+  const co = companies.map(reEsc).sort((a, b) => b.length - a.length).join("|") || "(?!)";
+  TOK = new RegExp(`(${co}|${NUM})`, "g");
+  IS_CO = new RegExp(`^(?:${co})$`);
+  IS_NUM = new RegExp(`^(?:${NUM})$`);
+}
 function rich(text, svg) {
-  return String(text).split(CO_RE).filter((p) => p !== "").map((p, i, arr) => {
-    const co = CO_RE.test(p); CO_RE.lastIndex = 0;
-    if (svg) return el("svg:tspan", co ? { "font-weight": 700, fill: "#13263a", text: p } : { text: p });
-    return co ? el("b", { class: "co", text: p }) : document.createTextNode(p);
+  return String(text).split(TOK).filter((p) => p).map((p) => {
+    const kind = IS_CO.test(p) ? "co" : IS_NUM.test(p) ? "num" : "";
+    if (svg) return el("svg:tspan", kind === "co" ? { "font-weight": 700, fill: "#13263a", text: p } : { text: p });
+    return kind ? el("b", { class: kind, text: p }) : document.createTextNode(p);
   });
 }
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -102,16 +118,19 @@ function card(c, i, compact) {
     el("div", { class: "cand-h" },
       el("div", { class: "who" },
         el("div", { class: "id", text: `РД: ${c.reg}  |  Нэр: ${c.name}` }),
-        el("h3", { id: `c${i}`, text: `Нэр дэвшигч ${i + 1}` }),
+        el("h3", { id: `c${i}`, text: `Горилогч ${i + 1}` }),
         el("div", { class: "now" }, "Одоогийн ажил: ", rich(c.now))),
       el("div", { class: `badge ${L.k}` },
         el("span", { class: "pct", text: `${c.pct}%` }),
         el("span", { class: "lvl" }, el("span", { class: "dot", style: `background:${L.c}`, "aria-hidden": "true" }), L.t),
         el("div", { class: "meter", "aria-hidden": "true" }, el("b", { style: `width:${c.pct}%;background:${L.c}` })))),
-    el("p", { class: "why" }, rich(c.why)),
-    el("ul", { class: "facts" }, c.facts.map((f) => el("li", {}, rich(f)))),
-    el("div", { class: "parts", "aria-label": "Эрсдэлийн индексийн задаргаа" },
-      c.parts.map(([n, v]) => el("span", {}, `${n} `, el("b", { text: `+${v}` })))),
+    el("div", { class: "tldr" }, el("span", { class: "tldr-k", text: "Гол дүгнэлт" }), el("p", {}, rich(c.summary))),
+    el("h4", { class: "sec", text: "Эрсдэлийн шалтгаан" }),
+    el("ul", { class: "reasons" }, c.reasons.map((r) => el("li", {},
+      el("span", { class: "r-h" }, el("b", { text: r.label }), el("span", { class: `pts ${L.k}`, text: `+${r.pts}` })),
+      el("span", { class: "r-t" }, rich(r.text))))),
+    el("h4", { class: "sec", text: "Одоогийн төлөв" }),
+    el("ul", { class: "status" }, c.status.map((t) => el("li", {}, rich(t)))),
     timeline(c, compact));
 }
 
@@ -121,10 +140,10 @@ function compare() {
   box.replaceChildren();
   C.forEach((c, i) => {
     const L = level(c.pct);
-    const html = `<b>Нэр дэвшигч ${i + 1} · ${esc(c.name)}</b>${c.pct}% — ${L.t}`;
+    const html = `<b>Горилогч ${i + 1} · ${esc(c.name)}</b>${c.pct}% — ${L.t}`;
     box.append(el("div", { class: "cmp-row" },
-      el("div", { class: "nm" }, `Нэр дэвшигч ${i + 1}`, el("small", { text: c.name })),
-      el("div", { class: "track", tabindex: 0, "aria-label": `Нэр дэвшигч ${i + 1}: ${c.pct}%, ${L.t}`,
+      el("div", { class: "nm" }, `Горилогч ${i + 1}`, el("small", { text: c.name })),
+      el("div", { class: "track", tabindex: 0, "aria-label": `Горилогч ${i + 1}: ${c.pct}%, ${L.t}`,
         onmousemove: (e) => showTip(e, html), onmouseleave: hideTip, onfocus: (e) => showTip(e, html), onblur: hideTip },
         el("div", { class: "bar", style: `width:${c.pct}%;background:${L.c}` }),
         el("span", { class: "th", style: "left:25%", "aria-hidden": "true" }),
@@ -134,13 +153,14 @@ function compare() {
   box.append(el("div", { class: "axis", "aria-hidden": "true" }, el("i"),
     el("div", {}, [0, 25, 55, 100].map((v) => el("span", { style: `left:${v}%`, text: `${v}%` }))), el("i")));
   $("cmpTable").replaceChildren(
-    el("tr", {}, ["Нэр дэвшигч", "РД", "Эрсдэл", "Түвшин"].map((t) => el("th", { text: t }))),
+    el("tr", {}, ["Горилогч", "РД", "Эрсдэл", "Түвшин"].map((t) => el("th", { text: t }))),
     ...C.map((c, i) => el("tr", {}, [`${i + 1}. ${c.name}`, c.reg, `${c.pct}%`, level(c.pct).t].map((t) => el("td", { text: t })))));
 }
 
 // ------------------------------------------------------------------ зурах
 function render() {
   const staff = !D.masked;
+  buildTokens(D.companies || []);
   document.body.classList.toggle("staff", staff);
   $("staffBar").hidden = !staff;
   $("privBar").hidden = staff;

@@ -256,7 +256,7 @@ function pathCard(c) {
       h("div", { class: "chain" }, p.chain.map((n, i) => [i ? h("span", { class: "arr", "aria-hidden": "true" }, "→") : null,
         h("span", { class: "node" + (i === 0 ? " self" : i === p.chain.length - 1 ? " agency" : i === p.chain.length - 2 ? " co" : "") }, n)])),
       h("div", { class: "deal" }, h("b", {}, fmtMnt(p.amount)), ` · ${p.date}${p.title ? " · " + p.title : ""}`))),
-    h("p", { class: "risk-note" }, "⚠ Энэ нь гэрээг хууль бусаар байгуулсан гэсэн үг биш. Нэр дэвшигч томилогдвол энэ байгууллагын шийдвэрт оролцох тул ашиг сонирхлын зөрчил үүсэх эрсдэлийг урьдчилан харуулж байна."));
+    h("p", { class: "risk-note" }, "Энэ нь гэрээг хууль бусаар байгуулсан гэсэн үг биш. Нэр дэвшигч томилогдвол энэ байгууллагын шийдвэрт оролцох тул ашиг сонирхлын зөрчил үүсэх эрсдэлийг урьдчилан харуулж байна."));
 }
 
 function riskCard(c) {
@@ -274,7 +274,7 @@ function riskCard(c) {
       h("tr", {}, h("th", {}, "Бүрэлдэхүүн"), h("th", {}, "Жин"), h("th", {}, "Хүч"), h("th", {}, "Оноо")),
       c.riskBreakdown.map((r) => h("tr", { class: r.points ? "" : "zero" },
         h("td", {}, r.title), h("td", {}, `${r.weight}%`), h("td", {}, r.strength.toFixed(2)), h("td", {}, h("b", {}, String(r.points)))))),
-    h("p", { class: "risk-note" }, "⚠ ", c.riskIndexNote));
+    h("p", { class: "risk-note" }, c.riskIndexNote));
 }
 
 function lastDecision(c, key) {
@@ -331,7 +331,7 @@ function tabTimeline(c, el) {
         `${cy.out} → ${cy.back} (${cy.days} хоног) · ${cy.from} → ${cy.via} → ${cy.to}`, cy.hint ? " · нотлогдоогүй" : ""));
     }
     for (const p of co.passThrough || []) {
-      card.append(h("div", { class: "cyclebox" }, h("strong", {}, "⏱ Түр зуурын эзэмшигч: "),
+      card.append(h("div", { class: "cyclebox" }, h("strong", {}, "Түр зуурын эзэмшигч: "),
         `${p.party} — ${p.days} хоног (${p.start} → ${p.end})`));
     }
     card.append(h("ul", { class: "tl" }, co.events.map((e) =>
@@ -558,9 +558,9 @@ async function showSecurity() {
     h("h1", {}, "Аюулгүй байдал"),
     h("div", { class: "grid2" },
       h("section", { class: "card" }, h("h2", {}, "Хандалтын хяналтын бүртгэл"),
-        h("div", { class: "headline " + (chain.ok ? "calm" : "check") }, chain.ok ? `✓ Бүртгэл бүрэн (${chain.entries} бичлэг)` : `✖ Бүртгэл өөрчлөгдсөн: ${chain.brokenAt}-р бичлэг`),
+        h("div", { class: "headline " + (chain.ok ? "calm" : "check") }, chain.ok ? `Бүртгэл бүрэн (${chain.entries} бичлэг)` : `Бүртгэл өөрчлөгдсөн: ${chain.brokenAt}-р бичлэг`),
         h("p", { class: "small muted" }, "Бичлэг бүр өмнөхтэйгээ холбоотой тул нэг мөр засах, устгахад шууд илэрнэ."),
-        h("p", { class: "small" }, sec.anchors.ok ? `✓ Баталгаажуулалт бүрэн (${sec.anchors.checked} шалгасан)` : `✖ Баталгаажуулалт зөрсөн: ${sec.anchors.mismatch.join(", ")}`),
+        h("p", { class: "small" }, sec.anchors.ok ? `Баталгаажуулалт бүрэн (${sec.anchors.checked} шалгасан)` : `Баталгаажуулалт зөрсөн: ${sec.anchors.mismatch.join(", ")}`),
         sec.anchors.last ? h("p", { class: "small muted" }, `Сүүлийн баталгаажуулалт: #${sec.anchors.last.seq} · ${sec.anchors.last.hash.slice(0, 16)}… · ${sec.anchors.last.ts}`) : null,
         h("p", { class: "small" }, chip(sec.attachmentsEncrypted ? "Хавсралт шифрлэгдсэн (AES-256-GCM)" : "Хавсралт шифрлэгдээгүй", sec.attachmentsEncrypted ? "ok" : "check")),
         h("dl", { class: "kv" }, h("dt", {}, "Тохиргооны хувилбар"), h("dd", {}, sec.configVersion),

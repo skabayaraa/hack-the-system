@@ -170,3 +170,17 @@ b.num{color:var(--ink);font-weight:700}
 .rank.lo{background:var(--lo-bg);border:1px solid var(--lo)}
 .privacy-bar{font-weight:600;font-size:13.5px}
 .cand .none{margin:0;font-size:14.5px;color:var(--ink2)}
+
+/* хүний дүрс */
+.ava{flex:none;display:block}
+.ava .ava-bg{fill:#eef3f9;stroke-width:3}
+.ava .ava-fg{fill:#5b6f86}
+.ava.hi .ava-bg{fill:var(--hi-bg);stroke:var(--hi)}
+.ava.mid .ava-bg{fill:var(--mid-bg);stroke:var(--mid)}
+.ava.lo .ava-bg{fill:var(--lo-bg);stroke:var(--lo)}
+.who-row{display:flex;gap:14px;align-items:center}
+.who .id{font-size:13px;color:var(--muted)}
+.cmp-row .nm{display:flex;gap:10px;align-items:center}
+/* шалтгааны график: бүрэлдэхүүн бүрийн хувь (дээд тал 20%) */
+.r-bar{display:block;height:8px;background:var(--grid);border-radius:4px;margin:4px 0 6px;overflow:hidden}
+.r-bar b{display:block;height:100%;border-radius:0 4px 4px 0}

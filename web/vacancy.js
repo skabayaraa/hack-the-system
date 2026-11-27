@@ -113,24 +113,35 @@ function timeline(c, compact) {
 }
 
 // ------------------------------------------------------------------ карт
+// Хүний дүрс (нэр, зураг биш): эрсдэлийн өнгөөр хүрээлсэн энгийн дүрс
+function avatar(L, size) {
+  return el("svg:svg", { class: `ava ${L.k}`, viewBox: "0 0 56 56", width: size, height: size, "aria-hidden": "true" },
+    el("svg:circle", { cx: 28, cy: 28, r: 26, class: "ava-bg" }),
+    el("svg:circle", { cx: 28, cy: 21, r: 9, class: "ava-fg" }),
+    el("svg:path", { d: "M11 46c2.5-9.5 9.5-14 17-14s14.5 4.5 17 14", class: "ava-fg" }));
+}
+const MAX_PTS = 20;   // нэг бүрэлдэхүүний дээд жин (%)
 const rankOf = (c) => 1 + D.candidates.filter((x) => x.pct > c.pct).length;
 function card(c, i, compact) {
   const L = level(c.pct);
   return el("article", { class: "card cand", "aria-labelledby": `c${i}` },
     el("div", { class: "cand-h" },
-      el("div", { class: "who" },
-        el("div", { class: "id", text: `РД: ${c.reg}  |  Нэр: ${c.name}` }),
-        el("h3", { id: `c${i}` }, `Горилогч ${i + 1} `, el("span", { class: `rank ${L.k}`, text: `эрсдэлээр ${rankOf(c)}-р` })),
-        el("div", { class: "now" }, rich(c.now))),
+      el("div", { class: "who-row" }, avatar(L, 60),
+        el("div", { class: "who" },
+          el("h3", { id: `c${i}` }, `Горилогч ${i + 1} `, el("span", { class: `rank ${L.k}`, text: `эрсдэлээр ${rankOf(c)}-р` })),
+          el("div", { class: "id", text: `${c.name} · ${c.reg}` }),
+          el("div", { class: "now" }, rich(c.now)))),
       el("div", { class: `badge ${L.k}` },
         el("span", { class: "pct", text: `${c.pct}%` }),
         el("span", { class: "lvl" }, el("span", { class: "dot", style: `background:${L.c}`, "aria-hidden": "true" }), L.t),
         el("div", { class: "meter", "aria-hidden": "true" }, el("b", { style: `width:${c.pct}%;background:${L.c}` })))),
     el("div", { class: "tldr" }, el("span", { class: "tldr-k", text: "Гол дүгнэлт" }), el("p", {}, rich(c.summary))),
-    el("h4", { class: "sec", text: "Шалтгаан" }),
+    el("h4", { class: "sec", text: "Шалтгаан (бүрэлдэхүүн бүр 0–20%)" }),
     c.reasons.length ? null : el("p", { class: "none", text: "Эрсдэл нэмэгдүүлэх зүйл илрээгүй." }),
     el("ul", { class: "reasons" }, c.reasons.map((r) => el("li", {},
       el("span", { class: "r-h" }, el("b", { text: r.label }), el("span", { class: `pts ${L.k}`, text: `+${fmtPts(r.pts)}%`, title: "Эрсдэлийн индекст нэмэгдсэн хувь" })),
+      el("span", { class: "r-bar", role: "img", "aria-label": `${r.label}: ${fmtPts(r.pts)}% / ${MAX_PTS}%` },
+        el("b", { style: `width:${Math.min(100, (r.pts / MAX_PTS) * 100)}%;background:${L.c}` })),
       el("span", { class: "r-t" }, rich(r.text))))),
     el("h4", { class: "sec", text: "Анхаарах" }),
     el("ul", { class: "status" }, c.status.map((t) => el("li", {}, rich(t)))),
@@ -145,7 +156,7 @@ function compare() {
     const L = level(c.pct);
     const html = `<b>Горилогч ${i + 1} · ${esc(c.name)}</b>${c.pct}% — ${L.t}`;
     box.append(el("div", { class: "cmp-row" },
-      el("div", { class: "nm" }, `Горилогч ${i + 1}`, el("small", { text: c.name })),
+      el("div", { class: "nm" }, avatar(L, 34), el("span", {}, `Горилогч ${i + 1}`, el("small", { text: c.name }))),
       el("div", { class: "track", tabindex: 0, "aria-label": `Горилогч ${i + 1}: ${c.pct}%, ${L.t}`,
         onmousemove: (e) => showTip(e, html), onmouseleave: hideTip, onfocus: (e) => showTip(e, html), onblur: hideTip },
         el("div", { class: "bar", style: `width:${c.pct}%;background:${L.c}` }),

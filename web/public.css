@@ -128,3 +128,17 @@ h3{font-size:14px;margin:0 0 8px;color:#3b4256}
 .limits .concl{margin:16px 0 0;padding:12px 14px;border-left:4px solid #8a5a00;background:#fdf8ee;border-radius:6px;font-size:15px}
 @media (max-width:1000px){.lim-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.lim-grid{grid-template-columns:1fr}}
+
+.sectors{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.sectors h2{font-size:20px;margin:0 0 4px}
+.sectors .src{font-size:14px;color:var(--muted);margin:0 0 16px}
+.sec-chart{display:grid;gap:8px}
+.sec-row{display:grid;grid-template-columns:minmax(150px,260px) 1fr 64px 120px;gap:12px;align-items:center;font-size:14px}
+.sec-track{background:#eef2f5;border-radius:6px;height:16px;overflow:hidden}
+.sec-bar{display:block;height:100%;background:#7fa9b8;border-radius:6px}
+.sec-row.hot .sec-bar{background:#a8321c}
+.sec-row.hot .sec-name,.sec-row.hot .sec-val{font-weight:700;color:#a8321c}
+.sec-val{font-family:"JetBrains Mono",monospace;text-align:right}
+.sec-n{color:var(--muted);font-size:12px;font-family:"JetBrains Mono",monospace}
+.sectors .concl{margin:16px 0 0;padding:12px 14px;border-left:4px solid #a8321c;background:#fbf1ee;border-radius:6px;font-size:15px}
+@media (max-width:700px){.sec-row{grid-template-columns:1fr 56px}.sec-track,.sec-n{display:none}}

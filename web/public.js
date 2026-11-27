@@ -68,3 +68,24 @@ fetch("/api/insights").then((r) => r.json()).then((d) => {
   $("insConcl").textContent = d.conclusion;
   $("insights").hidden = false;
 }).catch(() => {});
+
+fetch("/api/sectors").then((r) => r.json()).then((d) => {
+  const rows = (d.rows || []).filter((r) => r.roundTripPer1000 !== null);
+  if (!rows.length) return;
+  const max = Math.max(...rows.map((r) => r.roundTripPer1000));
+  const avg = rows.reduce((a, r) => a + (r.roundTrip || 0), 0) / rows.reduce((a, r) => a + r.companies, 0) * 1000;
+  $("secSrc").textContent = `${d.source} · ${d.asOf}. 1000 компанид ногдох тоо. Компани, хүний нэр гаргаагүй.`;
+  $("secChart").replaceChildren(...rows.slice(0, 10).map((r) => {
+    const row = el("div", "sec-row" + (r.section === "B" ? " hot" : ""));
+    const bar = el("span", "sec-bar"); bar.style.width = `${(100 * r.roundTripPer1000 / max).toFixed(1)}%`;
+    const track = el("span", "sec-track"); track.append(bar);
+    row.append(el("span", "sec-name", r.name), track, el("span", "sec-val", `${r.roundTripPer1000}‰`),
+               el("span", "sec-n", `${r.roundTrip.toLocaleString("en-US")} / ${r.companies.toLocaleString("en-US")}`));
+    return row;
+  }));
+  const top = rows[0];
+  $("secConcl").textContent = `${top.name} салбарт 1000 компани тутмын ${Math.round(top.roundTripPer1000)} нь эзэмшлээ 2 жилийн дотор эргүүлэн авсан — ` +
+    `бүх салбарын дунджаас (${avg.toFixed(0)}‰) ${(top.roundTripPer1000 / avg).toFixed(1)} дахин их. Энэ салбарыг хариуцах албан тушаалд томилгооны өмнөх шалгалт хамгийн чухал. ` +
+    `Хэв маяг нь өөрөө зөрчил биш.`;
+  $("sectors").hidden = false;
+}).catch(() => {});

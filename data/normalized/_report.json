@@ -19,6 +19,21 @@
       "unmapped": []
     },
     {
+      "file": "contracts.csv",
+      "table": "contracts",
+      "encoding": "utf-8",
+      "rows": 3,
+      "mapped": {
+        "contractId": "contractId",
+        "agency": "agency",
+        "entityId": "entityId",
+        "date": "date",
+        "amountMNT": "amountMNT",
+        "title": "title"
+      },
+      "unmapped": []
+    },
+    {
       "file": "declarations.csv",
       "table": "declarations",
       "encoding": "utf-8",
@@ -130,6 +145,7 @@
     "relationships": 31,
     "kinship": 5,
     "declarations": 5,
+    "contracts": 3,
     "positions": 2,
     "entity_events": 0
   }

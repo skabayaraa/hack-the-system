@@ -9,6 +9,7 @@
   },
   "signals": {
     "cand-1": [
+      "conflict_path",
       "sector_overlap",
       "pre_nomination_transfer",
       "declaration_gap",
@@ -27,6 +28,7 @@
       "opendata_hint"
     ],
     "cand-5": [
+      "conflict_path",
       "sector_overlap",
       "pre_nomination_transfer",
       "round_trip",

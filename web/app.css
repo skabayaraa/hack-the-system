@@ -168,3 +168,14 @@ ol.steps{margin:6px 0 0;padding-left:22px;line-height:1.7}
 .risk-tbl td:nth-child(n+2),.risk-tbl th:nth-child(n+2){text-align:right;width:70px}
 .risk-tbl tr.zero td{color:#9aa4ae}
 .risk-note{margin:12px 0 0;padding:10px 12px;background:#fdf8ee;border-left:3px solid #8a5a00;border-radius:6px;font-size:14px}
+
+.card.conflict{border-left:4px solid var(--check)}
+.path{background:#fbf6f4;border:1px solid #f0d9d2;border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.chain .node{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:500}
+.chain .node.self{background:#1d5f7a;color:#fff;border-color:#1d5f7a}
+.chain .node.co{border:2px solid var(--check);color:var(--check);font-weight:700}
+.chain .node.agency{background:var(--check);color:#fff;border-color:var(--check);font-weight:700}
+.chain .arr{color:var(--check);font-weight:700}
+.deal{margin-top:8px;font-size:15px}
+.deal b{color:var(--check);font-family:"JetBrains Mono",monospace}

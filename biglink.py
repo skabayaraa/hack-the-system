@@ -521,6 +521,16 @@ def link(d, candidates_path, out_dir, cfg, db=None, extra=None, mapping=None, id
     t = time.time()
     rels = IndexedRels(db, stats) if db else StreamRels(srcs, stats)
     seeds = set(linked_pids)
+    xt = loader.load_raw(extra)[0] if extra else None
+    if xt and xt["kinship"]:
+        # Албан ёсны ураг төрлийн бүртгэл байвал гэр бүлийн гишүүдийн (3 шат хүртэл) компанийг ч хайна
+        g = defaultdict(set)
+        for kr in xt["kinship"]:
+            g[kr["personA"]].add(kr["personB"]); g[kr["personB"]].add(kr["personA"])
+        frontier = set(seeds)
+        for _ in range(3):
+            frontier = {n for p in frontier for n in g[p]} - seeds
+            seeds |= frontier
     down, up, linked_ent, seen_up = set(seeds), set(), set(), set()
     rel_rows = {}
     i_sub, i_par = REL_COLS.index("subject"), REL_COLS.index("party")
@@ -628,9 +638,8 @@ def link(d, candidates_path, out_dir, cfg, db=None, extra=None, mapping=None, id
                                         [r[0], loader.norm_isic(r[1]), r[2], r[3], r[4], loader.norm_date(r[5]), loader.norm_date(r[6]), r[7]])))
     T["relationships"] = relationships_rows(rel_rows.values(), ints)
     T["entity_events"] = events
-    if extra:
-        xt, _ = loader.load_raw(extra)
-        for n in ("positions", "kinship", "declarations"):
+    if xt:
+        for n in ("positions", "kinship", "declarations", "contracts"):
             T[n] = xt[n]
     report = {"source": os.path.abspath(d), "counts": {n: len(v) for n, v in T.items()}, "warnings": [], "errors": []}
     if not T["kinship"]:

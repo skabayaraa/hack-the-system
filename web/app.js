@@ -217,6 +217,7 @@ function tabSummary(c, el) {
     c.nextSteps ? h("ol", { class: "steps" }, c.nextSteps.map((s) => h("li", {}, s))) : null,
     h("p", { class: "small muted", style: "margin-top:10px" }, "Анхаарах тэмдэг нь зөрчил гэсэн үг биш. Нэр дэвшигчийн тайлбарыг сонссоны дараа эрх бүхий албан тушаалтан шийднэ."));
   el.append(big);
+  if (c.conflictPaths && c.conflictPaths.length) el.append(pathCard(c));
   if (c.riskIndex !== undefined && c.riskIndex !== null && c.riskBreakdown) el.append(riskCard(c));
   if (c.companies && c.companies.length)
     el.append(h("section", { class: "card" }, h("h2", {}, "Эзэмшлийн сүлжээ"),
@@ -243,6 +244,20 @@ function tabSummary(c, el) {
     h("ul", { class: "small" }, c.notes.map((x) => h("li", {}, x)))));
 }
 
+
+
+function fmtMnt(x) { return x >= 1e9 ? `${(x / 1e9).toFixed(1).replace(/\.0$/, "")} тэрбум ₮` : `${Math.round(x / 1e6)} сая ₮`; }
+
+function pathCard(c) {
+  return h("section", { class: "card conflict" },
+    h("h2", { style: "margin:0 0 4px" }, "Ашиг сонирхлын зөрчлийн зам"),
+    h("p", { class: "small muted", style: "margin:0 0 12px" }, "Төрийн байгууллагын хөрөнгө нэр дэвшигчтэй холбоотой компани руу урссан зам."),
+    c.conflictPaths.map((p) => h("div", { class: "path" },
+      h("div", { class: "chain" }, p.chain.map((n, i) => [i ? h("span", { class: "arr", "aria-hidden": "true" }, "→") : null,
+        h("span", { class: "node" + (i === 0 ? " self" : i === p.chain.length - 1 ? " agency" : i === p.chain.length - 2 ? " co" : "") }, n)])),
+      h("div", { class: "deal" }, h("b", {}, fmtMnt(p.amount)), ` · ${p.date}${p.title ? " · " + p.title : ""}`))),
+    h("p", { class: "risk-note" }, "⚠ Энэ нь гэрээг хууль бусаар байгуулсан гэсэн үг биш. Нэр дэвшигч томилогдвол энэ байгууллагын шийдвэрт оролцох тул ашиг сонирхлын зөрчил үүсэх эрсдэлийг урьдчилан харуулж байна."));
+}
 
 function riskCard(c) {
   const tone = c.riskIndex >= 55 ? "check" : c.riskIndex >= 25 ? "warn" : "ok";
@@ -412,8 +427,13 @@ function network(c) {
     const selfLane = (co.lanes || []).find((l) => l.level === "self");
     if (selfLane) edges.push(["self", "co:" + co.id, selfLane.segments.some((g) => !g.end)]);
     const dir = Math.atan2(cyo - cy, cxo - cx) || 0;           // төвөөс гадагш чиглэл
+    (co.contracts || []).forEach((k) => {
+      const key = "ag:" + k.agency;
+      add(key, k.agency, "agency", cxo + 170 * Math.cos(dir + 0.75), cyo + 120 * Math.sin(dir + 0.75));
+      edges.push(["co:" + co.id, key, true, "money", fmtMnt(k.amount)]);
+    });
     owners.forEach((l, j) => {
-      const b = dir + (j - (owners.length - 1) / 2) * 1.0;
+      const b = dir - ((co.contracts || []).length ? 0.6 : 0) + (j - (owners.length - 1) / 2) * 1.0;
       const ownerCo = cos.find((o) => o.id !== co.id && l.label.split(" — ")[0] === o.name);   // эзэмшигч нь өөр компани
       const key = ownerCo ? "co:" + ownerCo.id : "p:" + l.label;
       if (!ownerCo) add(key, l.label.replace(/^SYN /, ""), l.level, cxo + 120 * Math.cos(b), cyo + 95 * Math.sin(b));
@@ -423,15 +443,18 @@ function network(c) {
   });
   const clampX = (x) => Math.max(90, Math.min(W - 90, x)), clampY = (y) => Math.max(36, Math.min(H - 34, y));
   for (const nd of nodes.values()) { nd.x = clampX(nd.x); nd.y = clampY(nd.y); }
-  for (const [a, b, active] of edges) {
+  for (const [a, b, active, kind, lbl] of edges) {
     const A = nodes.get(a), B = nodes.get(b);
-    root.append(svg("line", { x1: A.x, y1: A.y, x2: B.x, y2: B.y, stroke: active ? "#5f6b76" : "#c3cbd3",
-                              "stroke-width": active ? 2 : 1.5, "stroke-dasharray": active ? "" : "5 4" }));
+    const money = kind === "money";
+    root.append(svg("line", { x1: A.x, y1: A.y, x2: B.x, y2: B.y, stroke: money ? "#a8321c" : active ? "#5f6b76" : "#c3cbd3",
+                              "stroke-width": money ? 3.5 : active ? 2 : 1.5, "stroke-dasharray": money || active ? "" : "5 4" }));
+    if (money) root.append(svg("text", { x: (A.x + B.x) / 2 + 6, y: (A.y + B.y) / 2 - 6, "font-size": 12, fill: "#a8321c", "font-weight": 700 }, "₮ " + lbl));
   }
   const color = (k) => k === "company-hot" ? "#a8321c" : k === "company" ? "#5f6b76" : (LEVEL_COLOR[k] || LEVEL_COLOR.none);
   for (const nd of nodes.values()) {
     const isCo = nd.kind.startsWith("company");
-    if (isCo) root.append(svg("rect", { x: nd.x - 9, y: nd.y - 9, width: 18, height: 18, rx: 3, fill: "#fff", stroke: color(nd.kind), "stroke-width": 3 }));
+    if (nd.kind === "agency") root.append(svg("polygon", { points: `${nd.x},${nd.y - 13} ${nd.x + 13},${nd.y} ${nd.x},${nd.y + 13} ${nd.x - 13},${nd.y}`, fill: "#a8321c" }));
+    else if (isCo) root.append(svg("rect", { x: nd.x - 9, y: nd.y - 9, width: 18, height: 18, rx: 3, fill: "#fff", stroke: color(nd.kind), "stroke-width": 3 }));
     else root.append(svg("circle", { cx: nd.x, cy: nd.y, r: nd.kind === "self" ? 14 : 10, fill: color(nd.kind),
                                      ...(nd.kind === "kin_hint" ? { "stroke-dasharray": "3 2", stroke: "#fff", "stroke-width": 2 } : {}) }));
     const lbl = nd.label.length > 24 ? nd.label.slice(0, 23) + "…" : nd.label;
@@ -444,7 +467,8 @@ function network(c) {
   const legend = h("div", { class: "legend" },
     h("span", {}, h("i", { style: "background:#a8321c;border-radius:2px" }), "Салбартай давхцсан компани"),
     h("span", {}, h("i", { style: "background:#5f6b76;border-radius:2px" }), "Бусад компани"),
-    ...[...new Set([...nodes.values()].map((n) => n.kind).filter((k) => !k.startsWith("company")))].map((k) =>
+    h("span", {}, h("i", { style: "background:#a8321c;transform:rotate(45deg);width:10px" }), "Төрийн байгууллага (гэрээ, ₮)"),
+    ...[...new Set([...nodes.values()].map((n) => n.kind).filter((k) => !k.startsWith("company") && k !== "agency"))].map((k) =>
       h("span", {}, h("i", { style: `background:${LEVEL_COLOR[k] || LEVEL_COLOR.none}` }), LEVEL_LABEL[k] || k)),
     h("span", {}, "Бүтэн шугам — одоо эзэмшиж буй; тасархай шугам — өмнө эзэмшиж байсан"));
   return h("figure", { class: "gantt network" }, root, legend);

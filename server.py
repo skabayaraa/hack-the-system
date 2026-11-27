@@ -179,6 +179,9 @@ class Handler(BaseHTTPRequestHandler):
                               "ethics": A.results["ethics"]})
         if path == "/api/public":
             return self.send(public_summary(A))
+        if path == "/api/sectors":        # бодит өгөгдөл: салбар тус бүрийн нэгтгэсэн хэв маяг
+            sp = os.path.join(os.path.dirname(A.results_path), "sector_insights.json")
+            return self.send(json.load(open(sp, encoding="utf-8")) if os.path.exists(sp) else {"rows": []})
         if path == "/api/insights":       # бодит өгөгдөл дээрх НЭГТГЭСЭН дүн (хувь хүний мэдээлэлгүй)
             ip = os.path.join(os.path.dirname(A.results_path), "insights.json")
             return self.send(json.load(open(ip, encoding="utf-8")) if os.path.exists(ip) else {"tiles": []})

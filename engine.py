@@ -41,6 +41,8 @@ CLOSE = {"spouse", "sibling", "child", "parent"}
 
 # Илэрсэн зүйл бүрт шинжээчийн хийх дараагийн алхам (зөвлөмж). Яллах биш — нягтлах арга.
 RECOMMEND = {
+    "conflict_path": "Гэрээг байгуулах шийдвэрт нэр дэвшигч болон түүний хамаарал бүхий хүн оролцсон эсэхийг шалгах; томилогдвол "
+                     "уг компанитай холбоотой шийдвэрээс татгалзах үүргийг (ашиг сонирхлын зөрчлөөс урьдчилан сэргийлэх) тогтоох.",
     "sector_overlap": "Нэр дэвшигчээс компанийн оролцоо, удирдлагын үүргээ хэрхэн зохицуулах (татгалзах, итгэмжлэлд шилжүүлэх) төлөвлөгөө авах.",
     "pre_nomination_transfer": "Шилжүүлгийн гэрээ, төлбөр бодитоор хийгдсэн эсэх, шилжүүлэн авагчтай ямар холбоотойг тодруулах.",
     "round_trip": "Түр эзэмшигчтэй хийсэн гэрээ, эзэмшлээ эргүүлэн авсан шалтгааныг нэр дэвшигчээр тайлбарлуулах.",
@@ -50,6 +52,8 @@ RECOMMEND = {
 }
 
 SIGNAL_META = {
+    "conflict_path": ("Ашиг сонирхлын зөрчлийн зам",
+                      "Нэр дэвшигч эсвэл хамаарал бүхий хүний компани энэ албан тушаалын байгууллагаас гэрээ, санхүүжилт авсан уу?"),
     "sector_overlap": ("Албан тушаалын салбартай давхцал",
                        "Холбогдох компани энэ албан тушаалын хариуцах салбарт үйл ажиллагаа явуулдаг уу?"),
     "pre_nomination_transfer": ("Томилгооны өмнөх эзэмшлийн өөрчлөлт",
@@ -151,6 +155,13 @@ def mn_date(iso):
     return f"{y} оны {m} {MONTH_SUFFIX.get(m, 'дугаар')} сарын {int(dd)}"
 
 
+def fmt_mnt(x):
+    """1200000000 → '1.2 тэрбум ₮', 450000000 → '450 сая ₮'"""
+    if x >= 1e9:
+        return f"{x / 1e9:.1f}".rstrip("0").rstrip(".") + " тэрбум ₮"
+    return f"{x / 1e6:.0f} сая ₮"
+
+
 def share_word(x):
     return f"{x:g} хувь" if x is not None else ""
 
@@ -188,6 +199,9 @@ class Data:
         self.kin = t["kinship"]
         self.positions = t["positions"]
         self.decl = {r["personRecordId"]: r for r in t["declarations"]}
+        self.contracts = defaultdict(list)       # төрийн байгууллагын гэрээ: entityId → [гэрээ]
+        for r in t.get("contracts", []):
+            self.contracts[r["entityId"]].append(r)
         self.events = defaultdict(list)          # хаагдсан, бүртгэлээс хасагдсан, өөрчлөн байгуулагдсан, хориг
         for e in t.get("entity_events", []):
             self.events[e["recordId"]].append(e)
@@ -506,7 +520,7 @@ def assess(pid, pos, D, cfg):
         sig[k]["items"].append({"score": round(v, 2), "text": text, "company": eid, "hint": hint})
         sig[k]["strength"] = max(sig[k]["strength"], v)
 
-    companies, post_nom = [], []
+    companies, post_nom, paths = [], [], []
     for eid in sorted(linked):
         ent = D.entities[eid]
         name = ent["name"]
@@ -583,6 +597,37 @@ def assess(pid, pos, D, cfg):
                 add("new_entity", 0.6, f"{name} нэр дэвшихээс {months(fd)} өмнө байгуулагдсан бөгөөд "
                                        f"{low1(fam_owners[0]['label'])} эзэмшдэг.", eid)
 
+        # 7. Ашиг сонирхлын зөрчлийн зам: нэр дэвшигч → (гэр бүл) → компани → албан тушаалын байгууллагын гэрээ
+        if pos:
+            agencies = {pos["organization"]} | {x for x in pos["overseenLicenseOrgs"].split(";") if x}
+            c_from = date(nom.year - A.get("contract_lookback_years", 3), nom.month, min(nom.day, 28))
+            holders = [o for o in owners if o["level"] in FAMILY] + \
+                      [{"label": "Нэр дэвшигч", "level": "self", "party": pid, "share": t["share"]} for t in recent_out
+                       if t["fromLevel"] == "self" and not any(o["level"] == "self" for o in owners)]
+            for k in D.contracts.get(eid, []):
+                if k["agency"] not in agencies or not k.get("date") or not (c_from <= d(k["date"]) <= nom):
+                    continue
+                for o in holders:
+                    rel = A.get("conflict_relation", {}).get(o["level"], 0.0)
+                    if rel <= 0:
+                        continue
+                    base = 1.0 if k["agency"] == pos["organization"] else 0.7
+                    rec = 1.0 if (nom - d(k["date"])).days <= 365 else 0.7
+                    chain = ["Нэр дэвшигч"] + [NOM[r] for r in relmap.get(o["party"], ("", []))[1] if r in NOM]
+                    if o["level"] == "kin_hint":
+                        chain.append("ах, эгч, дүү (нотлогдоогүй)")
+                    if not o["party"].startswith("mn-person") and o["party"] in D.entities:
+                        chain.append(o["label"].split(" — ")[0])
+                    chain += [name, k["agency"]]
+                    amt = float(k["amountMNT"] or 0)
+                    paths.append({"chain": chain, "company": eid, "agency": k["agency"], "amount": amt,
+                                  "date": k["date"], "title": k.get("title", "")})
+                    add("conflict_path", base * rel * rec,
+                        f"{' → '.join(chain)}. {mn_date(k['date'])}-нд {fmt_mnt(amt)}-ийн гэрээ"
+                        f"{' («' + k['title'] + '»)' if k.get('title') else ''}. Нэр дэвшигч томилогдвол энэ байгууллагын "
+                        f"шийдвэрт оролцох тул ашиг сонирхлын зөрчил үүсэх эрсдэлтэй.", eid, hint=o["level"] == "kin_hint")
+                    break
+
         # 6. OpenData-гийн шууд бус холбоос
         for o in owners:
             if o["level"] == "kin_hint":
@@ -610,6 +655,9 @@ def assess(pid, pos, D, cfg):
             ln["segments"].append({"start": iv["start"], "end": iv["end"], "share": iv["share"]})
         companies.append({"id": eid, "name": name, "type": ent.get("entityTypeDetails", ""),
                           "lanes": sorted(lanes.values(), key=lambda l: min(s["start"] for s in l["segments"])),
+                          "contracts": [{"agency": k["agency"], "amount": float(k["amountMNT"] or 0), "date": k["date"],
+                                         "title": k.get("title", "")} for k in D.contracts.get(eid, [])
+                                        if pos and k["agency"] in ({pos["organization"]} | set(pos["overseenLicenseOrgs"].split(";")))],
                           "activity": "; ".join(f"{a['code']} {a['name']}" for a in D.acts.get(eid, [])),
                           "sector": "Шууд давхцалтай" if sec >= 1 else "Ойролцоо салбар" if sec > 0 else "Давхцалгүй",
                           "founded": ent.get("foundingDate", ""), "address": ent.get("registeredAddress", ""),
@@ -666,6 +714,7 @@ def assess(pid, pos, D, cfg):
               for p, (l, _) in relmap.items() if p != pid and p in D.persons]
     return {"headline": headline, "signalCount": len(signals), "checkRequiredCount": n, "priority": priority,
             "nominationDate": nom.isoformat(),
+            "conflictPaths": paths,
             "nextSteps": [s["recommendation"] for s in signals] or
                          ["Нэмэлт нягталгаа шаардлагагүй. Ердийн журмаар томилгоог үргэлжлүүлнэ."],
             "signals": signals, "summary": summary, "notes": info, "missingData": missing,

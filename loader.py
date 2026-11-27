@@ -41,6 +41,7 @@ SCHEMA = {
                       "roleName", "status", "sharePercent"],
     "kinship": ["personA", "personB", "relation", "source"],
     "declarations": ["personRecordId", "statementDate", "declaredEntities", "declaredTransfers", "conclusion"],
+    "contracts": ["contractId", "agency", "entityId", "date", "amountMNT", "title"],
     "positions": ["positionId", "organization", "department", "positionName", "plainSector", "directCodes",
                   "nearCodes", "overseenLicenseOrgs", "nominationDate"],
     "entity_events": ["recordId", "date", "kind", "detail"],
@@ -54,8 +55,9 @@ REQUIRED = {
     "declarations": ["personRecordId"],
     "positions": ["organization", "positionName", "directCodes", "nominationDate"],
     "entity_events": ["recordId", "date", "kind"],
+    "contracts": ["agency", "entityId"],
 }
-OPTIONAL_TABLES = {"kinship", "declarations", "entity_events"}
+OPTIONAL_TABLES = {"kinship", "declarations", "entity_events", "contracts"}
 
 ALIASES = {
     "recordId": ["recordid", "record_id", "id", "personid", "entityid", "бичлэгийндугаар", "дугаар"],
@@ -91,6 +93,9 @@ ALIASES = {
     "declaredEntities": ["declaredentities", "мэдүүлсэнаан"],
     "declaredTransfers": ["declaredtransfers", "мэдүүлсэншилжүүлэг"],
     "conclusion": ["conclusion", "дүгнэлт"],
+    "contractId": ["contractid", "гэрээнийдугаар"], "agency": ["agency", "procuringentity", "захиалагч", "байгууллага"],
+    "entityId": ["entityid", "supplierid", "нийлүүлэгч"], "amountMNT": ["amountmnt", "amount", "дүн", "гэрээнийдүн"],
+    "title": ["title", "гэрээнийнэр", "нэр"],
     "positionId": ["positionid", "албантушаалындугаар"],
     "organization": ["organization", "байгууллага"],
     "department": ["department", "дотооднэгж", "нэгж"],
@@ -105,6 +110,7 @@ ALIASES = {
 TABLE_FIELDS_EXTRA = {"persons": ["fullName"]}
 
 FILE_KEYS = [
+    ("contracts", ["contract", "гэрээ", "tender", "procurement", "худалданавах"]),
     ("relationships", ["relationship", "ownership", "эзэмш", "interest"]),
     ("activities", ["activit", "үйлажил", "isic"]),
     ("declarations", ["declaration", "мэдүүлэг"]),

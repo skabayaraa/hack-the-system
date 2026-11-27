@@ -148,7 +148,7 @@ class ServerTest(unittest.TestCase):
                 self.assertEqual(c["hidden"], 0 < c["value"] < 3, c)
             flagged = p["stats"]["Анхаарах тэмдэгтэй"]["value"]
             self.assertTrue(all(s["value"] <= flagged for s in p["signals"]), "Анхаарах тэмдэгтэй ≥ ангилал бүр")
-            self.assertEqual(len(p["signals"]), 6, "0 утгатай төрөл ч харагдана")
+            self.assertEqual(len(p["signals"]), 7, "0 утгатай төрөл ч харагдана")
 
     def test_open_access_guest_is_read_only(self):
         app = server.Handler.app

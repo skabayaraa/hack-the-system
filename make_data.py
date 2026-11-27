@@ -182,6 +182,13 @@ w("kinship.csv", ["personA", "personB", "relation", "source"], [
     [P + "0501", P + "0502", "spouse", "туршилтын иргэний бүртгэл"],
 ])
 
+# Төрийн байгууллагын гэрээ (ЗОХИОМОЛ). Бодит хэрэгжилтэд Худалдан авах ажиллагааны нээлттэй өгөгдлөөс авна.
+w("contracts.csv", ["contractId", "agency", "entityId", "date", "amountMNT", "title"], [
+    ["SYN-K-001", MIN_ORG, L + "1102", "2026-03-10", "1200000000", "Замын засварын хайрга, элс нийлүүлэх"],
+    ["SYN-K-002", EDU_ORG, L + "5103", "2026-06-01", "450000000", "Ерөнхий боловсролын сурах бичиг хэвлэх"],
+    ["SYN-K-003", EDU_ORG, L + "3102", "2025-09-15", "120000000", "Багш нарын сургалт зохион байгуулах"],
+])
+
 w("declarations.csv", ["personRecordId", "statementDate", "declaredEntities", "declaredTransfers", "conclusion"], [
     [P + "0101", "2026-09-01", "", "", "Зөрчилгүй"],
     [P + "0201", "2026-09-01", "", L + "2101", "Зөрчилгүй"],
@@ -195,11 +202,11 @@ labels = {
     "match": {"cand-1": P + "0101", "cand-2": P + "0201", "cand-3": P + "0301", "cand-4": P + "0401",
               "cand-5": P + "0501", "cand-6": None},
     "signals": {
-        "cand-1": ["sector_overlap", "pre_nomination_transfer", "declaration_gap", "new_entity"],
+        "cand-1": ["conflict_path", "sector_overlap", "pre_nomination_transfer", "declaration_gap", "new_entity"],
         "cand-2": ["sector_overlap", "pre_nomination_transfer"],
         "cand-3": [],
         "cand-4": ["sector_overlap", "pre_nomination_transfer", "round_trip", "declaration_gap", "opendata_hint"],
-        "cand-5": ["sector_overlap", "pre_nomination_transfer", "round_trip", "declaration_gap", "opendata_hint"],
+        "cand-5": ["conflict_path", "sector_overlap", "pre_nomination_transfer", "round_trip", "declaration_gap", "opendata_hint"],
         "cand-6": [],
     },
 }

@@ -47,6 +47,8 @@
     "min_holding_days": 1,
     "pass_through_max_days": 180,
     "new_entity_days": 365,
+    "contract_lookback_years": 3,
+    "conflict_relation": {"self": 1.0, "close": 1.0, "indirect": 0.8, "kin_hint": 0.6, "business": 0.5, "none": 0.0},
     "kin_hint_requires_family_name": true,
     "kin_hint_requires_shared_company": true,
     "rationale": {
@@ -63,7 +65,7 @@
   "signals": {
     "trigger": 0.30,
     "check_required": 0.70,
-    "priority_weights": {"sector_overlap": 0.30, "pre_nomination_transfer": 0.25, "round_trip": 0.20, "declaration_gap": 0.15, "new_entity": 0.05, "opendata_hint": 0.05},
+    "priority_weights": {"conflict_path": 0.20, "sector_overlap": 0.25, "pre_nomination_transfer": 0.20, "round_trip": 0.15, "declaration_gap": 0.10, "new_entity": 0.05, "opendata_hint": 0.05},
     "priority_bands": [[0.55, "Яаралтай"], [0.25, "Дунд"], [0.0, "Энгийн"]],
     "rationale": {
       "trigger": "Дохионы хүч ≥ 0.30 бол жагсаалтад гарна; түүнээс бага бол зөвхөн 'мэдээлэл' хэсэгт.",

@@ -1,0 +1,200 @@
+{
+ "asOf": "2026-11-27",
+ "since": "2024-11-28",
+ "source": "Улсын бүртгэлийн нээлттэй өгөгдөл: activities, relationships, interests",
+ "method": "Компанийг үйл ажиллагааны ISIC секцээр бүлэглэв (олон салбартай компани салбар бүрт тоологдоно). Эргүүлэн авалт: ижил эзэмшигч эзэмшлээсээ гараад 2–730 хоногийн дотор эргэж орсон. Түр эзэмшил: 1–180 хоног үргэлжилсэн. 0 хоногийн бүртгэлийн давхардлыг хассан.",
+ "note": "Нэгтгэсэн тоо. Компани, хүний нэр гаргаагүй. Эдгээр хэв маяг өөрөө зөрчил биш.",
+ "rows": [
+  {
+   "section": "B",
+   "name": "Уул уурхай, олборлолт",
+   "companies": 2110,
+   "changedLast2y": 261,
+   "roundTrip": 350,
+   "shortHolding": 62,
+   "roundTripPer1000": 165.9,
+   "changedPer1000": 123.7
+  },
+  {
+   "section": "E",
+   "name": "Ус хангамж, хог хаягдал",
+   "companies": 757,
+   "changedLast2y": 64,
+   "roundTrip": 87,
+   "shortHolding": 15,
+   "roundTripPer1000": 114.9,
+   "changedPer1000": 84.5
+  },
+  {
+   "section": "D",
+   "name": "Эрчим хүч",
+   "companies": 631,
+   "changedLast2y": 77,
+   "roundTrip": 68,
+   "shortHolding": 14,
+   "roundTripPer1000": 107.8,
+   "changedPer1000": 122.0
+  },
+  {
+   "section": "K",
+   "name": "Санхүү, даатгал",
+   "companies": 4363,
+   "changedLast2y": 616,
+   "roundTrip": 437,
+   "shortHolding": 134,
+   "roundTripPer1000": 100.2,
+   "changedPer1000": 141.2
+  },
+  {
+   "section": "M",
+   "name": "Мэргэжлийн, шинжлэх ухаан, техникийн үйлчилгээ",
+   "companies": 13712,
+   "changedLast2y": 979,
+   "roundTrip": 1027,
+   "shortHolding": 254,
+   "roundTripPer1000": 74.9,
+   "changedPer1000": 71.4
+  },
+  {
+   "section": "L",
+   "name": "Үл хөдлөх хөрөнгө",
+   "companies": 7021,
+   "changedLast2y": 486,
+   "roundTrip": 495,
+   "shortHolding": 139,
+   "roundTripPer1000": 70.5,
+   "changedPer1000": 69.2
+  },
+  {
+   "section": "F",
+   "name": "Барилга",
+   "companies": 32008,
+   "changedLast2y": 2022,
+   "roundTrip": 1957,
+   "shortHolding": 499,
+   "roundTripPer1000": 61.1,
+   "changedPer1000": 63.2
+  },
+  {
+   "section": "H",
+   "name": "Тээвэр, агуулах",
+   "companies": 12097,
+   "changedLast2y": 951,
+   "roundTrip": 738,
+   "shortHolding": 275,
+   "roundTripPer1000": 61.0,
+   "changedPer1000": 78.6
+  },
+  {
+   "section": "N",
+   "name": "Удирдлага, дэмжлэг үзүүлэх үйлчилгээ",
+   "companies": 30025,
+   "changedLast2y": 1934,
+   "roundTrip": 1740,
+   "shortHolding": 575,
+   "roundTripPer1000": 58.0,
+   "changedPer1000": 64.4
+  },
+  {
+   "section": "G",
+   "name": "Худалдаа",
+   "companies": 143421,
+   "changedLast2y": 8787,
+   "roundTrip": 8198,
+   "shortHolding": 2216,
+   "roundTripPer1000": 57.2,
+   "changedPer1000": 61.3
+  },
+  {
+   "section": "A",
+   "name": "Хөдөө аж ахуй",
+   "companies": 27406,
+   "changedLast2y": 1859,
+   "roundTrip": 1505,
+   "shortHolding": 476,
+   "roundTripPer1000": 54.9,
+   "changedPer1000": 67.8
+  },
+  {
+   "section": "C",
+   "name": "Боловсруулах үйлдвэрлэл",
+   "companies": 35440,
+   "changedLast2y": 2140,
+   "roundTrip": 1900,
+   "shortHolding": 530,
+   "roundTripPer1000": 53.6,
+   "changedPer1000": 60.4
+  },
+  {
+   "section": "J",
+   "name": "Мэдээлэл, харилцаа холбоо",
+   "companies": 12246,
+   "changedLast2y": 660,
+   "roundTrip": 645,
+   "shortHolding": 188,
+   "roundTripPer1000": 52.7,
+   "changedPer1000": 53.9
+  },
+  {
+   "section": "P",
+   "name": "Боловсрол",
+   "companies": 10423,
+   "changedLast2y": 465,
+   "roundTrip": 490,
+   "shortHolding": 190,
+   "roundTripPer1000": 47.0,
+   "changedPer1000": 44.6
+  },
+  {
+   "section": "R",
+   "name": "Урлаг, соёл, спорт",
+   "companies": 4244,
+   "changedLast2y": 221,
+   "roundTrip": 195,
+   "shortHolding": 77,
+   "roundTripPer1000": 45.9,
+   "changedPer1000": 52.1
+  },
+  {
+   "section": "I",
+   "name": "Зочид буудал, нийтийн хоол",
+   "companies": 16576,
+   "changedLast2y": 1099,
+   "roundTrip": 747,
+   "shortHolding": 267,
+   "roundTripPer1000": 45.1,
+   "changedPer1000": 66.3
+  },
+  {
+   "section": "O",
+   "name": "Төрийн удирдлага",
+   "companies": 20407,
+   "changedLast2y": 691,
+   "roundTrip": 913,
+   "shortHolding": 286,
+   "roundTripPer1000": 44.7,
+   "changedPer1000": 33.9
+  },
+  {
+   "section": "Q",
+   "name": "Эрүүл мэнд, нийгмийн халамж",
+   "companies": 3653,
+   "changedLast2y": 430,
+   "roundTrip": 140,
+   "shortHolding": 107,
+   "roundTripPer1000": 38.3,
+   "changedPer1000": 117.7
+  },
+  {
+   "section": "S",
+   "name": "Бусад үйлчилгээ",
+   "companies": 26839,
+   "changedLast2y": 546,
+   "roundTrip": 476,
+   "shortHolding": 280,
+   "roundTripPer1000": 17.7,
+   "changedPer1000": 20.3
+  }
+ ],
+ "seconds": 19.3
+}

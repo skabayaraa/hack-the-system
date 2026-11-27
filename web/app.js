@@ -118,7 +118,7 @@ async function loadCases() {
 
 function priorityChip(c) {
   if (!c.priority || c.priority === "—") return null;
-  const tone = c.priority === "Яаралтай" ? "check" : c.priority === "Дунд" ? "warn" : "muted";
+  const tone = c.priority === "Өндөр" ? "check" : c.priority === "Дунд" ? "warn" : "muted";
   return chip((c.riskIndex !== undefined && c.riskIndex !== null ? `Эрсдэл ${c.riskIndex}% · ` : "") + c.priority, tone);
 }
 
@@ -166,7 +166,7 @@ async function openCase(id) {
 function renderCase() {
   const c = S.caseData, d = $("#detail");
   const tabs = [["summary", "Хураангуй"], ["signals", `Илэрсэн зүйлс (${c.signalCount})`], ["timeline", "Эзэмшлийн түүх"],
-                ["explain", "Нэр дэвшигчийн тайлбар"]];
+                ["explain", "Горилогчийн тайлбар"]];
   d.replaceChildren(
     h("div", { class: "ethics" }, S.cfg.ethics),
     h("h1", {}, `${c.label} — ${c.masked.surname} ${c.masked.name} · ${c.masked.register}`),
@@ -197,8 +197,8 @@ function matchCard(c) {
 
 async function confirmMatch(decision, note) {
   const ok = await confirmDialog(decision === "confirm" ? "Мэдээллийн тохирлыг батлах уу?" : "Мэдээллийн тохирлоос татгалзах уу?",
-    decision === "confirm" ? "Батлагдсаны дараа илэрсэн зүйлс энэ нэр дэвшигчид хамаарна. Энэ үйлдэл хандалтын бүртгэлд үлдэнэ."
-                           : "Татгалзвал илэрсэн зүйлсийг энэ нэр дэвшигчид хамааруулахгүй.", decision === "confirm" ? "Батлах" : "Татгалзах");
+    decision === "confirm" ? "Батлагдсаны дараа илэрсэн зүйлс энэ горилогчид хамаарна. Энэ үйлдэл хандалтын бүртгэлд үлдэнэ."
+                           : "Татгалзвал илэрсэн зүйлсийг энэ горилогчид хамааруулахгүй.", decision === "confirm" ? "Батлах" : "Татгалзах");
   if (!ok) return;
   try { await api(`/api/cases/${S.current}/confirm-match`, { method: "POST", body: JSON.stringify({ decision, note }) });
         toast("Шийдвэр бүртгэгдлээ"); await loadCases(); openCase(S.current); }
@@ -211,17 +211,17 @@ function tabSummary(c, el) {
     h("div", { class: "headline " + (c.signalCount ? "check" : "calm") }, c.headline),
     h("div", { class: "row" }, priorityChip(c)),
     c.signals.length ? h("ul", { class: "found" }, c.signals.map((s) => h("li", { class: s.severity === "Нягтлах шаардлагатай" ? "check" : "" }, s.title))) : null,
-    conf && conf.decision === "reject" ? h("p", { class: "err" }, "Мэдээллийн тохирлыг ахлах шинжээч татгалзсан тул эдгээрийг энэ нэр дэвшигчид хамааруулахгүй.") : null,
+    conf && conf.decision === "reject" ? h("p", { class: "err" }, "Мэдээллийн тохирлыг ахлах шинжээч татгалзсан тул эдгээрийг энэ горилогчид хамааруулахгүй.") : null,
     h("h3", { style: "margin-top:12px" }, "Гол дүгнэлт"), h("ul", {}, c.summary.map((s) => h("li", {}, s))),
     c.nextSteps ? h("h3", { style: "margin-top:12px" }, "Шинжээчийн дараагийн алхам") : null,
     c.nextSteps ? h("ol", { class: "steps" }, c.nextSteps.map((s) => h("li", {}, s))) : null,
-    h("p", { class: "small muted", style: "margin-top:10px" }, "Анхаарах тэмдэг нь зөрчил гэсэн үг биш. Нэр дэвшигчийн тайлбарыг сонссоны дараа эрх бүхий албан тушаалтан шийднэ."));
+    h("p", { class: "small muted", style: "margin-top:10px" }, "Анхаарах тэмдэг нь зөрчил гэсэн үг биш. Горилогчийн тайлбарыг сонссоны дараа эрх бүхий албан тушаалтан шийднэ."));
   el.append(big);
   if (c.conflictPaths && c.conflictPaths.length) el.append(pathCard(c));
   if (c.riskIndex !== undefined && c.riskIndex !== null && c.riskBreakdown) el.append(riskCard(c));
   if (c.companies && c.companies.length)
     el.append(h("section", { class: "card" }, h("h2", {}, "Эзэмшлийн сүлжээ"),
-      h("p", { class: "small muted" }, "Нэр дэвшигч, түүний холбогдох компани, бусад эзэмшигчид. Хүнийг нууц нэр эсвэл хамаарлаар нь харуулна."),
+      h("p", { class: "small muted" }, "Горилогч, түүний холбогдох компани, бусад эзэмшигчид. Хүнийг нууц нэр эсвэл хамаарлаар нь харуулна."),
       network(c)));
   const grid = h("div", { class: "grid2" });
   grid.append(matchCard(c));
@@ -251,12 +251,12 @@ function fmtMnt(x) { return x >= 1e9 ? `${(x / 1e9).toFixed(1).replace(/\.0$/, "
 function pathCard(c) {
   return h("section", { class: "card conflict" },
     h("h2", { style: "margin:0 0 4px" }, "Ашиг сонирхлын зөрчлийн зам"),
-    h("p", { class: "small muted", style: "margin:0 0 12px" }, "Төрийн байгууллагын хөрөнгө нэр дэвшигчтэй холбоотой компани руу урссан зам."),
+    h("p", { class: "small muted", style: "margin:0 0 12px" }, "Төрийн байгууллагын хөрөнгө горилогчтой холбоотой компани руу урссан зам."),
     c.conflictPaths.map((p) => h("div", { class: "path" },
       h("div", { class: "chain" }, p.chain.map((n, i) => [i ? h("span", { class: "arr", "aria-hidden": "true" }, "→") : null,
         h("span", { class: "node" + (i === 0 ? " self" : i === p.chain.length - 1 ? " agency" : i === p.chain.length - 2 ? " co" : "") }, n)])),
       h("div", { class: "deal" }, h("b", {}, fmtMnt(p.amount)), ` · ${p.date}${p.title ? " · " + p.title : ""}`))),
-    h("p", { class: "risk-note" }, "Энэ нь гэрээг хууль бусаар байгуулсан гэсэн үг биш. Нэр дэвшигч томилогдвол энэ байгууллагын шийдвэрт оролцох тул ашиг сонирхлын зөрчил үүсэх эрсдэлийг урьдчилан харуулж байна."));
+    h("p", { class: "risk-note" }, "Энэ нь гэрээг хууль бусаар байгуулсан гэсэн үг биш. Горилогч томилогдвол энэ байгууллагын шийдвэрт оролцох тул ашиг сонирхлын зөрчил үүсэх эрсдэлийг урьдчилан харуулж байна."));
 }
 
 function riskCard(c) {
@@ -347,7 +347,7 @@ function tabTimeline(c, el) {
 // ------------------------------------------------------------------ эзэмшлийн график (Gantt)
 const LEVEL_COLOR = { self: "#1d5f7a", close: "#a8321c", indirect: "#c2410c", kin_hint: "#5b4fa8",
                       business: "#8a5a00", none: "#94a3b8" };
-const LEVEL_LABEL = { self: "Нэр дэвшигч", close: "Ойрын хүн", indirect: "Дам хамаарал", kin_hint: "Нотлогдоогүй хамаатан",
+const LEVEL_LABEL = { self: "Горилогч", close: "Ойрын хүн", indirect: "Дам хамаарал", kin_hint: "Нотлогдоогүй хамаатан",
                       business: "Бизнесийн хамтрагч", none: "Хамааралгүй" };
 
 function svg(tag, attrs, text) {
@@ -413,12 +413,12 @@ function network(c) {
   const W = Math.max(520, Math.min(860, (document.querySelector(".detail")?.clientWidth || 860) - 80)), H = 460, cx = W / 2, cy = H / 2;
   const FS = 13;
   const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img",
-                            "aria-label": "Нэр дэвшигч, компани, эзэмшигчдийн холбоо" });
+                            "aria-label": "Горилогч, компани, эзэмшигчдийн холбоо" });
   const cos = c.companies || [];
   const n = Math.max(cos.length, 1), R1 = cos.length > 1 ? 120 : 0, R2 = 190;
   const nodes = new Map(), edges = [];
   const add = (key, label, kind, x, y) => { if (!nodes.has(key)) nodes.set(key, { label, kind, x, y }); return nodes.get(key); };
-  add("self", "Нэр дэвшигч", "self", cx, cy);
+  add("self", "Горилогч", "self", cx, cy);
   cos.forEach((co, i) => {
     const a = (2 * Math.PI * i) / n - Math.PI / 2;
     const cxo = cos.length > 1 ? cx + R1 * Math.cos(a) * (W / 470) : cx + W / 4, cyo = cos.length > 1 ? cy + R1 * Math.sin(a) : cy;
@@ -492,7 +492,7 @@ function tabExplain(c, el) {
   ].sort((a, b) => a.at.localeCompare(b.at));
   const intro = h("section", { class: "card" }, h("h2", {}, "Тайлбар өгөх, хянуулах журам"),
     h("ol", { class: "small" },
-      h("li", {}, "Нэр дэвшигч өөрт хамаарах зүйлстэй танилцаж, тус бүрд нь албан ёсны тайлбар, нотлох баримт (PDF, PNG, JPEG, 2MB хүртэл) хавсаргана."),
+      h("li", {}, "Горилогч өөрт хамаарах зүйлстэй танилцаж, тус бүрд нь албан ёсны тайлбар, нотлох баримт (PDF, PNG, JPEG, 2MB хүртэл) хавсаргана."),
       h("li", {}, "Мэдээлэл алдаатай эсвэл өөр хүнтэй андуурсан гэж үзвэл «Хянуулах хүсэлт» гаргана."),
       h("li", {}, "Шинжээч тайлбарыг үнэлж, зүйл бүр дээр шийдвэр бүртгэнэ."),
       h("li", {}, "Бүх алхам хандалтын хяналтын бүртгэлд үлдэнэ. Эцсийн шийдвэрийг эрх бүхий албан тушаалтан гаргана.")));
@@ -548,7 +548,7 @@ async function download(a) {
 async function showSecurity() {
   S.view = "security"; renderNav();
   if (S.me.role === "auditor") $("#caseList").replaceChildren(h("p", { class: "small muted" },
-    "Аудитор нэр дэвшигчийн мэдээллийг харахгүй. Зөвхөн хэн, хэзээ, ямар зорилгоор хандсаныг хянана."));
+    "Аудитор горилогчийн мэдээллийг харахгүй. Зөвхөн хэн, хэзээ, ямар зорилгоор хандсаныг хянана."));
   const d = $("#detail");
   let sec, aud;
   try { [sec, aud] = await Promise.all([api("/api/security"), api("/api/audit")]); }

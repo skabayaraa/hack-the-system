@@ -158,3 +158,14 @@ dialog{font-family:Arial,Helvetica,sans-serif}
 .status li{position:relative;padding-left:22px;font-size:14.5px;color:var(--ink2)}
 .status li::before{content:"";position:absolute;left:4px;top:8px;width:8px;height:8px;border-radius:50%;background:var(--muted)}
 b.num{color:var(--ink);font-weight:700}
+
+/* харьцуулалт дээд хэсэгт, текст товч */
+.post-k{margin:0;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--state)}
+.vacancy h2{font-size:22px;margin:4px 0 10px}
+.compare{padding:18px 24px}
+.compare h2{margin-bottom:6px}
+.rank{display:inline-block;vertical-align:middle;margin-left:6px;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;color:var(--ink)}
+.rank.hi{background:var(--hi-bg);border:1px solid var(--hi)}
+.rank.mid{background:var(--mid-bg);border:1px solid var(--mid)}
+.rank.lo{background:var(--lo-bg);border:1px solid var(--lo)}
+.privacy-bar{font-weight:600;font-size:13.5px}

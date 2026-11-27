@@ -4,7 +4,7 @@
   python eval.py            → out/eval.json (UI-ийн "Аюулгүй байдал" хэсэгт харагдана)
 
 1. Тулгалт — 2000 хүнтэй ЗОХИОМОЛ популяц, 200 эерэг (популяцид байгаа) + 200 сөрөг (байхгүй ч ижил
-   нэрийн сангаас нэр авсан "ижил төстэй") нэр дэвшигч. OpenData-д регистрийн сүүлийн орон 60%,
+   нэрийн сангаас нэр авсан "ижил төстэй") горилогч. OpenData-д регистрийн сүүлийн орон 60%,
    зөвхөн үсэг 25%, огт байхгүй 15% гэж загварчилсан. Босго бүрээр FP/FN гаргана (калибровк).
 2. Дохио — data/labels.json-ийн хүний гараар тэмдэглэсэн үнэн хариутай харьцуулна.
 
@@ -116,7 +116,7 @@ def signal_eval(cfg):
 
 def background_rate(cfg, n=300, seed=5):
     """Хэв маяг суулгаагүй санамсаргүй хүмүүсийг (data/big_small-ийн шуугиан) уул уурхайн албан тушаалд нэр дэвшсэн
-    гэж үзээд үнэлнэ. Тэдний хэд нь «Яаралтай» гарч байгаа нь буруу анхааруулгын ойролцоо түвшин."""
+    гэж үзээд үнэлнэ. Тэдний хэд нь «Өндөр» гарч байгаа нь буруу анхааруулгын ойролцоо түвшин."""
     import csv as _csv, tempfile
     import biglink, loader, engine
     src = os.path.join(HERE, "data", "big_small")
@@ -171,16 +171,16 @@ def main():
         tp, fp, fn, tn = score_matching(matching_eval(c2), ("linked",))
         sweep.append({"autoLink": thr, **rates(tp, fp, fn, tn)})
     (tp, fp, fn, tn), per, errors = signal_eval(cfg)
-    rows.append({"name": "Анхаарах тэмдэг — бүх төрөл (6 туршилтын нэр дэвшигч)", **rates(tp, fp, fn, tn), "n": tp + fp + fn + tn})
+    rows.append({"name": "Анхаарах тэмдэг — бүх төрөл (6 туршилтын горилогч)", **rates(tp, fp, fn, tn), "n": tp + fp + fn + tn})
     names = {"sector_overlap": "салбартай давхцал", "pre_nomination_transfer": "эзэмшлийн шилжүүлэг", "round_trip": "эргүүлэн авалт",
              "declaration_gap": "мэдүүлгийн зөрүү", "new_entity": "шинэ компани", "opendata_hint": "дам холбоо"}
     for k, v in per.items():
         rows.append({"name": f"  · {names[k]}", **rates(*v), "n": sum(v)})
     bg = background_rate(cfg)
-    rows.append({"name": f"Энгийн хүнд «Яаралтай» гэж буруу гарсан ({bg['n']} хүн)", "fpRate": bg["urgentShare"],
+    rows.append({"name": f"Энгийн хүнд «Өндөр» гэж буруу гарсан ({bg['n']} хүн)", "fpRate": bg["urgentShare"],
                  "fnRate": None, "precision": None, "recall": None, "n": bg["n"]})
     out = {"note": "Синтетик туршилт. Тохирол: 2000 хүнтэй популяц, 200 эерэг + 200 ижил төстэй сөрөг. Анхаарах тэмдэг: "
-                   "6 тэмдэглэсэн нэр дэвшигч. Буруу анхааруулга: хэв маяг суулгаагүй энгийн хүмүүс. Бодит калибровкийг "
+                   "6 тэмдэглэсэн горилогч. Буруу анхааруулга: хэв маяг суулгаагүй энгийн хүмүүс. Бодит калибровкийг "
                    "шинжээчийн тэмдэглэсэн бодит хэргээр давтана.",
            "rows": rows, "autoLinkSweep": sweep, "signalErrors": errors, "background": bg}
     os.makedirs(os.path.join(HERE, "out"), exist_ok=True)

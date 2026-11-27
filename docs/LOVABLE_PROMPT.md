@@ -32,7 +32,7 @@ VITE_API_BASE empty = mock) so every screen works with the sample data in this p
   button "Ажилтан нэвтрэх".
 - Large soft violet orb (radial gradient, ~760px circle) centered behind the hero text.
 - Centered 2-line headline 34px extra-bold with gradient text: "Томилгооны өмнөх" cyan→light-blue,
-  "шалгалтын нээлттэй мэдээлэл" periwinkle→violet. Below: "2 албан тушаал · 6 нэр дэвшигч шалгагдсан".
+  "шалгалтын нээлттэй мэдээлэл" periwinkle→violet. Below: "2 албан тушаал · 6 горилогч шалгагдсан".
 - White rounded search panel (radius 16, big shadow) with 4 fields + button in one row:
   🏛 Байгууллага (select) · 📄 Албан тушаал (select) · ⚑ Бүх дохио/Дохиотой/Дохиогүй (select) ·
   ⌕ "Дурын үгээр хайх" (input) · navy button "Хайх". Fields 54px tall, light gray fill. Wraps to 2 cols / 1 col on mobile.
@@ -43,28 +43,28 @@ VITE_API_BASE empty = mock) so every screen works with the sample data in this p
 ### 1. /public — Нийтийн мэдээлэл (no login)
 - Title "Томилгооны өмнөх шалгалт". Info status bar: "Хувь хүний мэдээлэл биш. Дохио нь буруутгал биш."
 - For each position: card header (position name bold, organization muted, "Шинэчилсэн: YYYY-MM-DD" right).
-- 5 stat tiles in a grid (5 cols desktop, 3 tablet, 2 mobile): Нэр дэвшигч, Шалгасан, Дохиотой, Тайлбар өгсөн,
+- 5 stat tiles in a grid (5 cols desktop, 3 tablet, 2 mobile): Горилогч, Шалгасан, Дохиотой, Тайлбар өгсөн,
   Хаагдсан. Big bold number. "Дохиотой" tile amber when > 0.
 - "Дохионы төрөл": 6 rows, label left, pill right. pill amber if >0, gray if 0. If hidden=true show "<3".
 - Footer: "«<3» — 1 эсвэл 2 хүн тул нууцалсан." Top-right button "Ажилтан нэвтрэх".
 
 ### 2. /login
 - Centered card, token input (password type) + "Нэвтрэх". Under it 5 demo chips: Шинжээч (уул уурхай),
-  Шинжээч (боловсрол), Ахлах шинжээч, Аудитор, Нэр дэвшигч 5. Error text on 401/429
+  Шинжээч (боловсрол), Ахлах шинжээч, Аудитор, Горилогч 5. Error text on 401/429
   ("Токен буруу", "Олон удаа буруу оролдсон тул 5 минут түгжигдлээ"). Link "Нийтийн мэдээлэл →".
 
 ### 3. App shell (after login)
 - Top bar: logo, "Хандах зорилго" select (required before opening a case; values from /api/config purposes),
   role chip "Ахлах шинжээч", green dot "Хандалт бүртгэгдэж байна", "Гарах".
 - Left sidebar: tabs "Хэргүүд" | "Аюулгүй байдал" (only if permission). Case list grouped by position.
-  Each case row: "Нэр дэвшигч 4", masked line in monospace "Цэ** ГА******* · жш****4444",
+  Each case row: "Горилогч 4", masked line in monospace "Цэ** ГА******* · жш****4444",
   headline chip ("Шалгах шаардлагатай: 5 дохио" red / "Онцгой дохио илрээгүй" green),
   priority chip "Дараалал: Өндөр/Дунд/Бага", match chip ("Тулгалт баталгаажаагүй" purple dashed /
   "Тулгалт батлагдсан" green). Search + filter by priority.
 - If no purpose selected and user opens a case → empty state: "Хандах зорилгоо сонгоно уу".
 
 ### 4. Case detail — 4 tabs
-Header: "Нэр дэвшигч 4 — Цэ** ГА******* · жш****4444", sub "organization · positionName".
+Header: "Горилогч 4 — Цэ** ГА******* · жш****4444", sub "organization · positionName".
 a) Хураангуй: large headline; chips of signal titles; "Гол дүгнэлт" 1–2 bullets; two cards side by side:
    "Тулгалт" (statusText chip, pseudonymId chip, criteria list; supervisor sees "Тулгалтыг батлах" / "Татгалзах")
    and "Мэдээллийн бүрэн байдал" (missingData list, declaration date+conclusion, counts).
@@ -80,7 +80,7 @@ c) Эзэмшлийн цагийн шугам: per company card (name, activity,
    a vertical dashed line at nomination date. Highlight cycles with a red bracket labeled
    "↺ Шилжүүлээд буцааж авсан (276 хоног)" and pass-through with "⏱ Богино хугацааны эзэмшигч".
    Below the chart, a vertical event timeline (date mono, text, flag "Нэр дэвшихээс 4 сарын өмнө").
-d) Нэр дэвшигчийн тайлбар: 4-step explainer (ordered list), thread of explanations / review requests / decisions
+d) Горилогчийн тайлбар: 4-step explainer (ordered list), thread of explanations / review requests / decisions
    (different left border colors), candidate upload form (PDF/PNG/JPEG ≤2MB, drag-and-drop), review request form.
 
 ### 5. Аюулгүй байдал (supervisor, auditor)
@@ -98,7 +98,7 @@ d) Нэр дэвшигчийн тайлбар: 4-step explainer (ordered list), 
 - GET /api/config → {purposes: string[], decisions: string[], ethics: string}
 - GET /api/me → {user, role: "analyst"|"supervisor"|"auditor"|"candidate", roleName, displayName, permissions[], candidateId}
 - GET /api/public → {updated, note, positions:[{position, organization,
-    stats:{"Нэр дэвшигч":{value,hidden}, "Шалгасан":…, "Дохиотой":…, "Тайлбар өгсөн":…, "Хаагдсан":…},
+    stats:{"Горилогч":{value,hidden}, "Шалгасан":…, "Дохиотой":…, "Тайлбар өгсөн":…, "Хаагдсан":…},
     signals:[{title, value, hidden}]}]}
 - GET /api/cases → {cases:[{id,label,positionId,positionName,organization,masked:{surname,name,register},
     headline,signalCount,checkRequiredCount,priority,match:{status,statusText,confidence,pseudonymId},

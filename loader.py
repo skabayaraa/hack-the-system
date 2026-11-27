@@ -501,7 +501,7 @@ def load_normalized(d):
     return out
 
 
-# ---------------------------------------------------------------- нэр дэвшигчийн жагсаалт (se.csc.gov.mn)
+# ---------------------------------------------------------------- горилогчийн жагсаалт (se.csc.gov.mn)
 CAND_FIELDS = {"surname": ["Овог"], "name": ["Нэр"], "register": ["Регистрийн дугаар", "Регистр"],
                "organization": ["Байгууллага"], "department": ["Дотоод нэгж"],
                "positionName": ["Албан тушаалын нэр", "Албан тушаал"], "status": ["Төлөв"]}
@@ -520,7 +520,7 @@ def read_candidates(path):
 
 
 def position_for(cand, positions):
-    """Нэр дэвшигчийн мөрийг албан тушаалын профайлтай тааруулна (байгууллага + албан тушаалын нэр)."""
+    """Горилогчийн мөрийг албан тушаалын профайлтай тааруулна (байгууллага + албан тушаалын нэр)."""
     for p in positions:
         if key(p["positionName"]) == key(cand["positionName"]) and \
                 (not cand["organization"] or key(p["organization"]) == key(cand["organization"])):

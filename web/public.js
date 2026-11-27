@@ -46,8 +46,8 @@ function render() {
 fetch("/api/public").then((r) => r.json()).then((d) => {
   DATA = d;
   $("note").textContent = d.note;
-  const n = d.positions.reduce((a, p) => a + (p.stats["Нэр дэвшигч"].value || 0), 0);
-  $("lead").textContent = `${d.positions.length} албан тушаал · ${n} нэр дэвшигч хянагдсан`;
+  const n = d.positions.reduce((a, p) => a + (p.stats["Горилогч"].value || 0), 0);
+  $("lead").textContent = `${d.positions.length} албан тушаал · ${n} горилогч хянагдсан`;
   opt($("fOrg"), d.positions.map((p) => p.organization));
   opt($("fPos"), d.positions.map((p) => p.position));
   render();

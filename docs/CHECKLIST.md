@@ -25,7 +25,7 @@
 | | Зүйл | Хаана |
 |---|---|---|
 | ✅ | "Анхаарах тэмдэг нь зөрчил биш" | Хэргийн хуудас бүрийн дээд хэсэг, хураангуйн доод хэсэг, `/public` |
-| ✅ | Эрсдэлийн индекс (%) бүрэлдэхүүн, "магадлал биш" анхааруулгатай; нийтэд, нэр дэвшигчид харуулахгүй | Тест `test_risk_index_is_explained`, `test_risk_index_never_public_and_no_full_names`, `test_candidate_only_own_case_and_no_priority` |
+| ✅ | Эрсдэлийн индекс (%) бүрэлдэхүүн, "магадлал биш" анхааруулгатай; нийтэд, горилогчид харуулахгүй | Тест `test_risk_index_is_explained`, `test_risk_index_never_public_and_no_full_names`, `test_candidate_only_own_case_and_no_priority` |
 | ✅ | Бүтэн нэр, регистр харагдахгүй | Тест `test_no_names_or_full_registers_leak`, `test_risk_index_never_public_and_no_full_names` |
 | ✅ | Нийтэд 1–2 тоог нууцлах | Тест `test_public_summary_has_no_personal_data` |
 | ✅ | Бодит өгөгдөлд нэвтрэлт заавал | Тест `test_open_access_never_on_real_data` |
@@ -38,7 +38,7 @@
 |---|---|
 | ⬜ | `git pull` → `python start.py` → `/public` нээгдэж байгааг шалгах |
 | ⬜ | `python -m unittest discover -s tests -t .` → OK |
-| ⬜ | Хөтчид 3 таб урьдчилан нээх: `/public`, `/` (Нэр дэвшигч 1), `/` (Нэр дэвшигч 5 → Эзэмшлийн түүх) |
+| ⬜ | Хөтчид 3 таб урьдчилан нээх: `/public`, `/` (Горилогч 1), `/` (Горилогч 5 → Эзэмшлийн түүх) |
 | ⬜ | Интернэтгүй үед ч ажиллана (фонт л солигдоно) — Wi-Fi-гүй туршиж үзэх |
 | ⬜ | Нөөц: `docs/DEMO.md`-ийн дэлгэцийн зургууд / слайдыг PDF-ээр татаж авах |
 | ⬜ | Слайдыг Share цэснээс нээх эсвэл PDF/PPTX болгох |

@@ -1,6 +1,6 @@
 """ХУР (Төрийн мэдээлэл солилцооны систем, developer.xyp.gov.mn) гүүр.
 
-Зорилго: ТАЗ өөрийн дотоод жагсаалтын бүтэн регистрээр нэр дэвшигчийн биеийн байцаалтыг баталгаажуулна.
+Зорилго: ТАЗ өөрийн дотоод жагсаалтын бүтэн регистрээр горилогчийн биеийн байцаалтыг баталгаажуулна.
   1. WS100125_checkCitizenRegnum         — регистр үнэн эсэх (Улсын бүртгэлийн ерөнхий газар)
   2. WS100139_getCitizenChangeRegnumInfo — регистр өөрчилсөн түүх: хуучин регистрээр эзэмшсэн
                                            компанийг алдахгүйн тулд
@@ -125,7 +125,7 @@ class RealXyp:
 
 # ------------------------------------------------------------------ гол урсгал
 def verify(rows, client, purpose, basis, cfg, audit=None, user=None):
-    """rows: [{"candidateRow": "1", "register": "ЖШ99010101"}] → нэр дэвшигч бүрийн баталгаажуулалт."""
+    """rows: [{"candidateRow": "1", "register": "ЖШ99010101"}] → горилогч бүрийн баталгаажуулалт."""
     if not (purpose or "").strip() or not (basis or "").strip():
         raise PermissionError("ХУР-аас мэдээлэл татахад зорилго (--purpose) ба хуулийн үндэслэл (--basis) заавал.")
     limit = cfg.get("max_per_run", 200)
@@ -171,7 +171,7 @@ FIELDS = ["candidateRow", "regnumValid", "regnumChanged", "previousRegnums", "ch
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="ХУР гүүр: нэр дэвшигчийн регистрийг баталгаажуулах")
+    ap = argparse.ArgumentParser(description="ХУР гүүр: горилогчийн регистрийг баталгаажуулах")
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("ping", help="ХУР-тай холболт шалгах (WS100002_mock)")
     p.add_argument("--mock", action="store_true")
@@ -197,7 +197,7 @@ def main(argv=None):
         w.writerows(res)
     n_ok = sum(r["regnumValid"] == "1" for r in res)
     n_ch = sum(r["regnumChanged"] == "1" for r in res)
-    print(f"{len(res)} нэр дэвшигч: {n_ok} баталгаажсан, {n_ch} регистрээ өөрчилсөн → {a.out}")
+    print(f"{len(res)} горилогч: {n_ok} баталгаажсан, {n_ch} регистрээ өөрчилсөн → {a.out}")
     for r in res:
         if r["note"]:
             print(f"  мөр {r['candidateRow']}: {r['note']}")

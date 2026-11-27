@@ -33,14 +33,14 @@
     "tokenHash": "d9cc5e4f53b365d37565cfcc245053e2518cc0e451d8d418fa77a841edfe9168",
     "user": "candidate.1",
     "role": "candidate",
-    "displayName": "Нэр дэвшигч 1",
+    "displayName": "Горилогч 1",
     "candidateId": "cand-1"
   },
   {
     "tokenHash": "0e99239a86dbdb5cf116dd8079dd2a496156147d7cc9babcacb62eee3efed34d",
     "user": "candidate.5",
     "role": "candidate",
-    "displayName": "Нэр дэвшигч 5",
+    "displayName": "Горилогч 5",
     "candidateId": "cand-5"
   }
 ]

@@ -129,7 +129,7 @@ def public_summary(A):
         rows.append({
             "position": p.get("positionName", "Тодорхойгүй"), "organization": p.get("organization", ""),
             "stats": {
-                "Нэр дэвшигч": cell(len(cs)),
+                "Горилогч": cell(len(cs)),
                 "Шалгасан": cell(sum(1 for c in cs if c["match"]["status"] in ("linked", "review"))),
                 "Анхаарах тэмдэгтэй": cell(sum(1 for c in cs if c.get("signalCount"))),
                 "Тайлбар өгсөн": cell(sum(1 for c in cs if wf[c["id"]]["explanations"])),
@@ -262,7 +262,7 @@ class Handler(BaseHTTPRequestHandler):
                                   f"Олноор татах хамгаалалт: {A.cfg['security']['bulk_access_window_min']} минутад "
                                   f"{A.cfg['security']['bulk_access_max_cases']}-аас олон хэрэг нээвэл хаана",
                                   "Мэдээллийн тохирлыг ахлах шинжээч батлах хүртэл 'хараахан батлагдаагүй' гэж тэмдэглэнэ",
-                                  "Нэр дэвшигч өөрийн хэрэгтэй танилцаж, тайлбар/нотлох баримт хавсаргана",
+                                  "Горилогч өөрийн хэрэгтэй танилцаж, тайлбар/нотлох баримт хавсаргана",
                                   "Богино настай сешн (идэвхгүй 30 мин / нийт 8 цаг); 5 буруу оролдлогод 5 мин түгжинэ",
                                   "Хандалтын бүртгэлийн баталгаажуулах түлхүүрийг гадагш хадгална (бүртгэлийг бүхэлд нь сольсон ч илэрнэ)",
                                   "Хавсралт AES-256-GCM шифрлэлттэй" if A.vault.encrypted else
@@ -369,7 +369,7 @@ class Handler(BaseHTTPRequestHandler):
         if kind == "explanations":
             if not can(u, "explanation.submit"):
                 A.audit.append(u, kind, cid, result="denied")
-                return self.err(403, "Зөвхөн нэр дэвшигч тайлбар хавсаргана")
+                return self.err(403, "Зөвхөн горилогч тайлбар хавсаргана")
             text = (b.get("text") or "").strip()
             if not text or len(text) > 5000 or b.get("signalKey", "") not in sig_keys:
                 return self.err(400, "Тайлбар хоосон, хэт урт эсвэл асуудал буруу сонгогдсон")

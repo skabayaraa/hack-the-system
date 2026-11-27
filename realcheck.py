@@ -31,7 +31,7 @@ def count_rows(path):
 
 
 def name_blocks(path):
-    """Нэр дэвшигчийн маскаас мэдэгдэх хэсгээр (овог: 2 үсэг+урт, нэр: 2 үсэг) хүмүүсийг бүлэглэнэ."""
+    """Горилогчийн маскаас мэдэгдэх хэсгээр (овог: 2 үсэг+урт, нэр: 2 үсэг) хүмүүсийг бүлэглэнэ."""
     keys = Counter()
     with open(path, encoding="utf-8-sig", errors="replace", newline="") as f:
         r = csv.DictReader(f)

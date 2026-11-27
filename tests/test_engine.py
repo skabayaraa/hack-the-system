@@ -105,14 +105,14 @@ class EngineTest(unittest.TestCase):
     def test_conflict_path_through_family_to_ministry_contract(self):
         c1 = self.by["cand-1"]
         p = c1["conflictPaths"][0]
-        self.assertEqual(p["chain"][:3], ["Нэр дэвшигч", "эхнэр, нөхөр", "ах, эгч, дүү"])
+        self.assertEqual(p["chain"][:3], ["Горилогч", "эхнэр, нөхөр", "ах, эгч, дүү"])
         self.assertEqual(p["agency"], "Аж үйлдвэр, эрдэс баялгийн яам")
         self.assertEqual(p["amount"], 1.2e9)
         sig = next(s for s in c1["signals"] if s["key"] == "conflict_path")
         self.assertEqual(sig["severity"], "Нягтлах шаардлагатай")
 
     def test_contract_with_other_ministry_is_not_a_conflict(self):
-        """Нэр дэвшигч 3-ын эхнэр, нөхрийн компани Боловсролын яамнаас гэрээ авсан ч уул уурхайн албан тушаалд хамаарахгүй."""
+        """Горилогч 3-ын эхнэр, нөхрийн компани Боловсролын яамнаас гэрээ авсан ч уул уурхайн албан тушаалд хамаарахгүй."""
         self.assertEqual(self.by["cand-3"]["conflictPaths"], [])
 
     def test_multi_position(self):

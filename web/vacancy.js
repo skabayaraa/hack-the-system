@@ -109,28 +109,29 @@ function timeline(c, compact) {
   const nx = x(D.nomination);
   svg.append(el("svg:line", { x1: nx, x2: nx, y1: TOP - 6, y2: H - 24, stroke: "#13263a", "stroke-width": 1.5, "stroke-dasharray": "4 3" }));
   svg.append(el("svg:text", { x: nx - 4, y: TOP - 8, "text-anchor": "end", class: "yr", text: "томилгоо" }));
-  return el("div", { class: "tl" }, el("h4", { text: "Эзэмшил, албан тушаалын хугацааны шугам" }), svg);
+  return el("div", { class: "tl" }, el("h4", { text: "Хугацааны шугам" }), svg);
 }
 
 // ------------------------------------------------------------------ карт
+const rankOf = (c) => 1 + D.candidates.filter((x) => x.pct > c.pct).length;
 function card(c, i, compact) {
   const L = level(c.pct);
   return el("article", { class: "card cand", "aria-labelledby": `c${i}` },
     el("div", { class: "cand-h" },
       el("div", { class: "who" },
         el("div", { class: "id", text: `РД: ${c.reg}  |  Нэр: ${c.name}` }),
-        el("h3", { id: `c${i}`, text: `Горилогч ${i + 1}` }),
-        el("div", { class: "now" }, "Одоогийн ажил: ", rich(c.now))),
+        el("h3", { id: `c${i}` }, `Горилогч ${i + 1} `, el("span", { class: `rank ${L.k}`, text: `эрсдэлээр ${rankOf(c)}-р` })),
+        el("div", { class: "now" }, rich(c.now))),
       el("div", { class: `badge ${L.k}` },
         el("span", { class: "pct", text: `${c.pct}%` }),
         el("span", { class: "lvl" }, el("span", { class: "dot", style: `background:${L.c}`, "aria-hidden": "true" }), L.t),
         el("div", { class: "meter", "aria-hidden": "true" }, el("b", { style: `width:${c.pct}%;background:${L.c}` })))),
     el("div", { class: "tldr" }, el("span", { class: "tldr-k", text: "Гол дүгнэлт" }), el("p", {}, rich(c.summary))),
-    el("h4", { class: "sec", text: "Эрсдэлийн шалтгаан" }),
+    el("h4", { class: "sec", text: "Шалтгаан" }),
     el("ul", { class: "reasons" }, c.reasons.map((r) => el("li", {},
       el("span", { class: "r-h" }, el("b", { text: r.label }), el("span", { class: `pts ${L.k}`, text: `+${fmtPts(r.pts)}%`, title: "Эрсдэлийн индекст нэмэгдсэн хувь" })),
       el("span", { class: "r-t" }, rich(r.text))))),
-    el("h4", { class: "sec", text: "Одоогийн төлөв" }),
+    el("h4", { class: "sec", text: "Анхаарах" }),
     el("ul", { class: "status" }, c.status.map((t) => el("li", {}, rich(t)))),
     timeline(c, compact));
 }
@@ -167,8 +168,8 @@ function render() {
   $("privBar").hidden = staff;
   $("loginT").textContent = staff ? "Гарах" : "Ажилтны нэвтрэх";
   $("loginS").textContent = staff ? "Ажилтны горим — дахин нууцлах" : "Нэвтэрвэл нууцлалгүй дэлгэрэнгүй мэдээлэл харагдана";
-  $("vacT").textContent = D.vacancy.title;
-  $("post").textContent = D.vacancy.post;
+  $("vacT").textContent = D.vacancy.post;
+  $("post").textContent = `${D.vacancy.title} · ${D.candidates.length} горилогчийг харьцуулж байна`;
   $("duties").replaceChildren(...D.vacancy.duties.map((d) => el("li", { text: d })));
   $("cands").replaceChildren(...D.candidates.map((c, i) => card(c, i, true)));
   compare();

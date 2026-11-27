@@ -23,22 +23,17 @@
 </header>
 
 <main class="wrap">
-  <p class="privacy-bar" id="privBar">Хүний хувийн мэдээллийг Хүний хувийн мэдээлэл хамгаалах тухай хуулийн дагуу нууцлав. Дэлгэрэнгүйг зөвхөн эрх бүхий ажилтан харна.</p>
-  <p class="staff-bar" id="staffBar" hidden>Ажилтны горим — нууцлалгүй мэдээлэл. Нэвтрэлт, хандалт бүр бүртгэлд хадгалагдана. «Гарах» дарах эсвэл хуудсыг шинэчлэхэд Хүний хувийн мэдээлэл хамгаалах тухай хуулийн дагуу дахин нууцлагдана.</p>
-  <p class="demo-note">opendata.burtgel.mn болон Төрийн албаны зөвлөлийн сонгон шалгаруулалтад бүртгүүлсэн хүмүүсийн өгөгдлийг дуурайсан зохиомол өгөгдөл. Эрсдэлийн хувь нь зөрчил гарсныг нотлохгүй, нэмэлт нягтлах дарааллыг харуулна.</p>
+  <p class="privacy-bar" id="privBar">Хувийн мэдээллийг хуулийн дагуу нууцлав · Зохиомол өгөгдөл · Эрсдэлийн хувь зөрчлийг нотлохгүй</p>
+  <p class="staff-bar" id="staffBar" hidden>Ажилтны горим: нууцлалгүй мэдээлэл. Хандалт бүр бүртгэгдэнэ.</p>
 
   <section class="card vacancy" aria-labelledby="vacT">
-    <h2 id="vacT">Сонгон шалгаруулалтын зар</h2>
-    <p class="post" id="post"></p>
+    <p class="post-k" id="post"></p>
+    <h2 id="vacT"></h2>
     <ul class="duties" id="duties"></ul>
   </section>
 
-  <div class="legend" id="legend" aria-label="Хугацааны шугамын тайлбар"></div>
-  <section id="cands" class="cands" aria-label="Горилогчид"></section>
-
   <section class="card compare" aria-labelledby="cmpT">
-    <h2 id="cmpT">Горилогчдын эрсдэлийн харьцуулалт</h2>
-    <p class="muted">Эрсдэлийн индекс (0–100%). 55%-иас дээш — өндөр, 25–54% — дунд, 25%-иас доош — бага эрсдэл.</p>
+    <h2 id="cmpT">3 горилогчийн харьцуулалт</h2>
     <div id="cmp" class="cmp"></div>
     <details class="tbl">
       <summary>Хүснэгтээр харах</summary>
@@ -46,7 +41,10 @@
     </details>
   </section>
 
-  <footer class="foot">Эх сурвалж: Улсын бүртгэлийн нээлттэй өгөгдөл (эзэмшлийн түүх), Төрийн албаны зөвлөлийн зар, худалдан авах ажиллагааны гэрээ. Шийдвэрийг хүн гаргана; горилогч тайлбар өгөх эрхтэй.</footer>
+  <div class="legend" id="legend" aria-label="Хугацааны шугамын тайлбар"></div>
+  <section id="cands" class="cands" aria-label="Горилогчид"></section>
+
+  <footer class="foot">Шийдвэрийг хүн гаргана; горилогч тайлбар өгөх эрхтэй.</footer>
 </main>
 <dialog id="dlg" aria-labelledby="dlgT">
   <form id="dlgForm" method="dialog">

@@ -222,7 +222,7 @@ class ServerTest(unittest.TestCase):
         code, c = self.call("/api/cases/cand-5", "demo-candidate-5")
         self.assertEqual(code, 200)
         self.assertNotIn("priority", c)
-        self.assertNotIn("riskIndex", c, "нэр дэвшигчид индекс харуулахгүй")
+        self.assertNotIn("riskIndex", c, "горилогчид индекс харуулахгүй")
         self.assertEqual(self.call("/api/cases/cand-1", "demo-candidate-5")[0], 403)
 
     def test_explanation_with_attachment_type_check(self):
@@ -235,7 +235,7 @@ class ServerTest(unittest.TestCase):
                         {"signalKey": "round_trip", "text": "x", "attachments": [{"name": "a.pdf", "data": exe}]})
         self.assertEqual(bad[0], 400)
         self.assertEqual(self.call("/api/cases/cand-5/explanations", "demo-analyst-edu",
-                                   {"signalKey": "", "text": "x"})[0], 403, "шинжээч нэр дэвшигчийн нэрээр тайлбар бичихгүй")
+                                   {"signalKey": "", "text": "x"})[0], 403, "шинжээч горилогчийн нэрээр тайлбар бичихгүй")
 
     def test_only_supervisor_confirms_match(self):
         self.assertEqual(self.call("/api/cases/cand-1/confirm-match", "demo-analyst-min", {"decision": "confirm"})[0], 403)

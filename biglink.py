@@ -6,7 +6,7 @@
   python biglink.py link    <opendata_хавтас> --candidates data/candidates.csv [--db idx.sqlite]
                             [--extra data/raw] [--out data/linked] [--mem]
 
-Санах ойд бүх файлыг ачаалахгүй. Мөр мөрөөр (streaming) уншиж, зөвхөн нэр дэвшигчтэй холбогдох ID-уудын
+Санах ойд бүх файлыг ачаалахгүй. Мөр мөрөөр (streaming) уншиж, зөвхөн горилогчтой холбогдох ID-уудын
 жижиг олонлогийг санах ойд барина.
 
   ТАЗ жагсаалт (далдалсан)

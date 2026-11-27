@@ -4,7 +4,7 @@
   python loader.py data/raw                       # түүхий → data/normalized
   python engine.py [--data data/normalized] [--candidates data/candidates.csv]
 
-Гаралт нь эрсдэлийн ХУВЬ БИШ. Нэр дэвшигч бүрт "Шалгах шаардлагатай: N дохио" ба дохио тус бүрийн
+Гаралт нь эрсдэлийн ХУВЬ БИШ. Горилогч бүрт "Шалгах шаардлагатай: N дохио" ба дохио тус бүрийн
 нотолгоо (аль бүртгэлээс, баталгаажсан уу эсвэл шинж үү) гарна. Дохионууд:
   sector_overlap           Салбарын чиглэлийн давхцал
   pre_nomination_transfer  Томилгооны өмнөх өмчлөлийн өөрчлөлт
@@ -32,7 +32,7 @@ OWNER_ROLES = {"Үүсгэн байгуулагч", "Эцсийн өмчлөгч
 RELATED = {"self", "close", "indirect", "kin_hint"}
 FAMILY = {"self", "close", "indirect", "kin_hint"}
 LEVEL_RANK = {"self": 6, "close": 5, "indirect": 4, "kin_hint": 3, "business": 2, "none": 0}
-LEVEL_MN = {"self": "Нэр дэвшигч өөрөө", "close": "Ойрын хамаарал (бүртгэлээр)", "indirect": "Дам хамаарал (бүртгэлээр)",
+LEVEL_MN = {"self": "Горилогч өөрөө", "close": "Ойрын хамаарал (бүртгэлээр)", "indirect": "Дам хамаарал (бүртгэлээр)",
             "kin_hint": "Хамаатан байж болзошгүй (баталгаажаагүй)", "business": "Бизнесийн холбоо (OpenData)",
             "none": "Хамаарал илрээгүй"}
 NOM = {"spouse": "эхнэр, нөхөр", "sibling": "ах, эгч, дүү", "child": "хүүхэд", "parent": "эцэг, эх"}
@@ -41,19 +41,19 @@ CLOSE = {"spouse", "sibling", "child", "parent"}
 
 # Илэрсэн зүйл бүрт шинжээчийн хийх дараагийн алхам (зөвлөмж). Яллах биш — нягтлах арга.
 RECOMMEND = {
-    "conflict_path": "Гэрээг байгуулах шийдвэрт нэр дэвшигч болон түүний хамаарал бүхий хүн оролцсон эсэхийг шалгах; томилогдвол "
+    "conflict_path": "Гэрээг байгуулах шийдвэрт горилогч болон түүний хамаарал бүхий хүн оролцсон эсэхийг шалгах; томилогдвол "
                      "уг компанитай холбоотой шийдвэрээс татгалзах үүргийг (ашиг сонирхлын зөрчлөөс урьдчилан сэргийлэх) тогтоох.",
-    "sector_overlap": "Нэр дэвшигчээс компанийн оролцоо, удирдлагын үүргээ хэрхэн зохицуулах (татгалзах, итгэмжлэлд шилжүүлэх) төлөвлөгөө авах.",
+    "sector_overlap": "Горилогчоос компанийн оролцоо, удирдлагын үүргээ хэрхэн зохицуулах (татгалзах, итгэмжлэлд шилжүүлэх) төлөвлөгөө авах.",
     "pre_nomination_transfer": "Шилжүүлгийн гэрээ, төлбөр бодитоор хийгдсэн эсэх, шилжүүлэн авагчтай ямар холбоотойг тодруулах.",
-    "round_trip": "Түр эзэмшигчтэй хийсэн гэрээ, эзэмшлээ эргүүлэн авсан шалтгааныг нэр дэвшигчээр тайлбарлуулах.",
+    "round_trip": "Түр эзэмшигчтэй хийсэн гэрээ, эзэмшлээ эргүүлэн авсан шалтгааныг горилогчоор тайлбарлуулах.",
     "declaration_gap": "Ашиг сонирхлын мэдүүлгийг нөхөж, шинэчлэн гаргуулахыг АТГ-аар дамжуулан хүсэх.",
     "new_entity": "Шинэ компанийн үйл ажиллагаа, төрийн байгууллагатай байгуулсан гэрээ, тендерийг шалгах.",
-    "opendata_hint": "Холбоо бодит эсэхийг ураг төрлийн бүртгэл эсвэл нэр дэвшигчийн тайлбараар батлах; батлагдахаас өмнө дүгнэлтэд ашиглахгүй.",
+    "opendata_hint": "Холбоо бодит эсэхийг ураг төрлийн бүртгэл эсвэл горилогчийн тайлбараар батлах; батлагдахаас өмнө дүгнэлтэд ашиглахгүй.",
 }
 
 SIGNAL_META = {
     "conflict_path": ("Ашиг сонирхлын зөрчлийн зам",
-                      "Нэр дэвшигч эсвэл хамаарал бүхий хүний компани энэ албан тушаалын байгууллагаас гэрээ, санхүүжилт авсан уу?"),
+                      "Горилогч эсвэл хамаарал бүхий хүний компани энэ албан тушаалын байгууллагаас гэрээ, санхүүжилт авсан уу?"),
     "sector_overlap": ("Албан тушаалын салбартай давхцал",
                        "Холбогдох компани энэ албан тушаалын хариуцах салбарт үйл ажиллагаа явуулдаг уу?"),
     "pre_nomination_transfer": ("Томилгооны өмнөх эзэмшлийн өөрчлөлт",
@@ -283,7 +283,7 @@ def relation_map(root, D, nom, cfg):
     me = D.persons.get(root, {})
     pat, fam = (me.get("patronymicName") or "").lower(), (me.get("familyName") or "").lower()
     need_fam = cfg["analysis"].get("kin_hint_requires_family_name", True)
-    # Том популяцид эцгийн нэр + ургийн овог олонтаа давхцдаг тул шинжийг зөвхөн нэр дэвшигч (эсвэл ойрын
+    # Том популяцид эцгийн нэр + ургийн овог олонтаа давхцдаг тул шинжийг зөвхөн горилогч (эсвэл ойрын
     # хүн) нь ямар нэгэн үед оролцож байсан компанид тэр хүн мөн оролцсон үед л тооцно.
     shared = cfg["analysis"].get("kin_hint_requires_shared_company", True)
     touched = {iv["subject"] for iv in D.intervals if iv["party"] in out}
@@ -314,7 +314,7 @@ def person_label(pid, relmap, D):
     lvl, path = relmap.get(pid, ("none", []))
     ps = D.persons.get(pid, {}).get("pseudonymId", pid)
     if lvl == "self":
-        return "Нэр дэвшигч", lvl
+        return "Горилогч", lvl
     if lvl == "business":
         return f"Бизнесийн хамтрагч ({ps})", lvl
     if lvl == "kin_hint":
@@ -329,7 +329,7 @@ def person_label_gen(pid, relmap):
     if lvl in ("close", "indirect"):
         return " ".join(GEN[p] for p in path), lvl
     if lvl == "self":
-        return "нэр дэвшигчийн", lvl
+        return "горилогчийн", lvl
     if lvl == "kin_hint":
         return "ах, эгч, дүү байж болзошгүй хүний", lvl
     return "", lvl
@@ -491,7 +491,7 @@ def recency(days, cfg):
     return 0.0
 
 
-# ------------------------------------------------------------------ нэр дэвшигчийн үнэлгээ
+# ------------------------------------------------------------------ горилогчийн үнэлгээ
 def assess(pid, pos, D, cfg):
     A, S = cfg["analysis"], cfg["signals"]
     nom = d(pos["nominationDate"]) if pos and pos.get("nominationDate") else date.today()
@@ -539,7 +539,7 @@ def assess(pid, pos, D, cfg):
         s_e = sec * strength
         if s_e > 0:
             who = "; ".join(f"{low1(o['label'].split(' — ')[0])}" + (f" — {share_word(o['share'])}" if o["share"] else "")
-                            for o in owners if o["level"] != "none") or "саяхныг хүртэл нэр дэвшигч өөрөө"
+                            for o in owners if o["level"] != "none") or "саяхныг хүртэл горилогч өөрөө"
             txt = (f"{gen(name)} үйл ажиллагаа ({sec_desc}) нь {gen(pos['plainSector'])} салбарыг хариуцах энэ албан "
                    f"тушаалын чиг үүрэгтэй {'шууд' if sec >= 1 else 'шууд бусаар'} давхцаж байна. Одоогийн эзэмшигч: {who}.")
             if lic:
@@ -557,7 +557,7 @@ def assess(pid, pos, D, cfg):
             if v <= 0:
                 continue
             tos = "; ".join(f"{low1(x['label'])}" + (f" — {share_word(x['share'])}" if x["share"] else "") for x in t["to"])
-            who = "Нэр дэвшигч" if t["fromLevel"] == "self" else cap(t["fromLabel"])
+            who = "Горилогч" if t["fromLevel"] == "self" else cap(t["fromLabel"])
             add("pre_nomination_transfer", v,
                 f"{who} {mn_date(t['date'])}-нд, өөрөөр хэлбэл нэр дэвшихээс {months(t['daysBefore'])} өмнө "
                 f"{gen(name)} {share_acc(t['share']) or 'эзэмшлийг'} шилжүүлсэн. Хүлээн авагч: {tos}.", eid,
@@ -580,7 +580,7 @@ def assess(pid, pos, D, cfg):
             held = bool(fam_owners) or bool(recent_out)
             if held and eid not in declared:
                 only_hint = fam_owners and all(o["level"] == "kin_hint" for o in fam_owners) and not recent_out
-                who = fam_owners[0]["label"] if fam_owners else "нэр дэвшигч (сүүлийн 2 жилд эзэмшиж байсан)"
+                who = fam_owners[0]["label"] if fam_owners else "горилогч (сүүлийн 2 жилд эзэмшиж байсан)"
                 add("declaration_gap", 0.6 if only_hint else 1.0,
                     f"{acc(name)} ашиг сонирхлын мэдүүлэгт тусгаагүй байна. Эзэмшигч: {low1(who)}.", eid, hint=only_hint)
             elif eid in declared and sec >= 1 and fam_owners and dc.get("conclusion") == "Зөрчилгүй":
@@ -597,12 +597,12 @@ def assess(pid, pos, D, cfg):
                 add("new_entity", 0.6, f"{name} нэр дэвшихээс {months(fd)} өмнө байгуулагдсан бөгөөд "
                                        f"{low1(fam_owners[0]['label'])} эзэмшдэг.", eid)
 
-        # 7. Ашиг сонирхлын зөрчлийн зам: нэр дэвшигч → (гэр бүл) → компани → албан тушаалын байгууллагын гэрээ
+        # 7. Ашиг сонирхлын зөрчлийн зам: горилогч → (гэр бүл) → компани → албан тушаалын байгууллагын гэрээ
         if pos:
             agencies = {pos["organization"]} | {x for x in pos["overseenLicenseOrgs"].split(";") if x}
             c_from = date(nom.year - A.get("contract_lookback_years", 3), nom.month, min(nom.day, 28))
             holders = [o for o in owners if o["level"] in FAMILY] + \
-                      [{"label": "Нэр дэвшигч", "level": "self", "party": pid, "share": t["share"]} for t in recent_out
+                      [{"label": "Горилогч", "level": "self", "party": pid, "share": t["share"]} for t in recent_out
                        if t["fromLevel"] == "self" and not any(o["level"] == "self" for o in owners)]
             for k in D.contracts.get(eid, []):
                 if k["agency"] not in agencies or not k.get("date") or not (c_from <= d(k["date"]) <= nom):
@@ -613,7 +613,7 @@ def assess(pid, pos, D, cfg):
                         continue
                     base = 1.0 if k["agency"] == pos["organization"] else 0.7
                     rec = 1.0 if (nom - d(k["date"])).days <= 365 else 0.7
-                    chain = ["Нэр дэвшигч"] + [NOM[r] for r in relmap.get(o["party"], ("", []))[1] if r in NOM]
+                    chain = ["Горилогч"] + [NOM[r] for r in relmap.get(o["party"], ("", []))[1] if r in NOM]
                     if o["level"] == "kin_hint":
                         chain.append("ах, эгч, дүү (нотлогдоогүй)")
                     if not o["party"].startswith("mn-person") and o["party"] in D.entities:
@@ -624,14 +624,14 @@ def assess(pid, pos, D, cfg):
                                   "date": k["date"], "title": k.get("title", "")})
                     add("conflict_path", base * rel * rec,
                         f"{' → '.join(chain)}. {mn_date(k['date'])}-нд {fmt_mnt(amt)}-ийн гэрээ"
-                        f"{' («' + k['title'] + '»)' if k.get('title') else ''}. Нэр дэвшигч томилогдвол энэ байгууллагын "
+                        f"{' («' + k['title'] + '»)' if k.get('title') else ''}. Горилогч томилогдвол энэ байгууллагын "
                         f"шийдвэрт оролцох тул ашиг сонирхлын зөрчил үүсэх эрсдэлтэй.", eid, hint=o["level"] == "kin_hint")
                     break
 
         # 6. OpenData-гийн шууд бус холбоос
         for o in owners:
             if o["level"] == "kin_hint":
-                add("opendata_hint", 0.5, f"{gen(name)} одоогийн эзэмшигч нэр дэвшигчтэй ижил эцгийн нэр, ургийн овогтой "
+                add("opendata_hint", 0.5, f"{gen(name)} одоогийн эзэмшигч горилогчтой ижил эцгийн нэр, ургийн овогтой "
                                           f"тул ах, эгч, дүү байж болзошгүй. Ураг төрлийн бүртгэлээр нотлогдоогүй.", eid, hint=True)
         for iv in ivs:
             p = iv["party"]
@@ -665,7 +665,7 @@ def assess(pid, pos, D, cfg):
                           "declared": eid in declared, "cycles": cycles, "passThrough": passes})
 
     for e in D.events.get(pid, []):
-        info.append(f"{mn_date(e['date'])}: {e['detail']} (нэр дэвшигчийн нэр дээр бүртгэлтэй).")
+        info.append(f"{mn_date(e['date'])}: {e['detail']} (горилогчийн нэр дээр бүртгэлтэй).")
     for t in post_nom:
         info.append(f"{mn_date(t['date'])}: нэр дэвшсэний дараа эзэмшил шилжсэн ({low1(t['fromLabel'])}). "
                     f"Үнэлгээний хугацаанаас гадуур тул тооцоогүй.")
@@ -738,7 +738,7 @@ def run(data_dir, candidates_path, cfg):
         res = resolve(row, persons, cfg)
         best = res["best"]
         ok = res["status"] in ("linked", "review")
-        item = {"id": f"cand-{i}", "label": f"Нэр дэвшигч {i}", "positionId": pos["positionId"] if pos else None,
+        item = {"id": f"cand-{i}", "label": f"Горилогч {i}", "positionId": pos["positionId"] if pos else None,
                 "positionName": row["positionName"], "organization": row["organization"],
                 "masked": {"surname": row["surname"], "name": row["name"], "register": row["register"]},
                 "applicationStatus": row.get("status", ""),
@@ -766,7 +766,7 @@ def run(data_dir, candidates_path, cfg):
             "dataReport": {"counts": D.report.get("counts", {}), "warnings": D.report.get("warnings", [])},
             "ethics": "Энэхүү мэдээлэл нь хэнийг ч буруутгах, зөрчил тогтоох үндэслэл болохгүй. Нээлттэй өгөгдөлд "
                       "тулгуурласан урьдчилсан дүн шинжилгээ бөгөөд эрх бүхий байгууллагын хяналтын ажлыг эрэмбэлэхэд "
-                      "зориулагдсан. Эцсийн дүгнэлтийг нэр дэвшигчийн тайлбарыг сонссоны дараа эрх бүхий албан тушаалтан гаргана."}
+                      "зориулагдсан. Эцсийн дүгнэлтийг горилогчийн тайлбарыг сонссоны дараа эрх бүхий албан тушаалтан гаргана."}
 
 
 def main():

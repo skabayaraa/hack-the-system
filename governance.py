@@ -9,7 +9,7 @@
   analyst     ТАЗ/АТГ-ын эрх олгогдсон шинжээч — зөвхөн өөрт оноосон албан тушаалын хэргүүд
   supervisor  Ахлах шинжээч — бүх хэрэг, тулгалтыг баталгаажуулах, audit харах
   auditor     Дотоод аудитор — хэн юу харсныг (audit) харна, хувь хүний дохиог ХАРАХГҮЙ
-  candidate   Нэр дэвшигч — зөвхөн өөрийн хэрэг, тайлбар/нотлох баримт хавсаргах, хянуулах хүсэлт
+  candidate   Горилогч — зөвхөн өөрийн хэрэг, тайлбар/нотлох баримт хавсаргах, хянуулах хүсэлт
 """
 import hashlib
 import hmac
@@ -35,7 +35,7 @@ PERMS = {
 }
 GUEST = {"user": "guest", "role": "guest", "displayName": "Зочин"}
 ROLE_MN = {"analyst": "Шинжээч", "supervisor": "Ахлах шинжээч", "auditor": "Дотоод аудитор",
-           "candidate": "Нэр дэвшигч", "guest": "Нээлттэй үзэх"}
+           "candidate": "Горилогч", "guest": "Нээлттэй үзэх"}
 DECISIONS = ["Нэмэлт шалгалт шаардлагатай", "Тайлбараар хаагдсан", "Үндэслэлгүй болох нь тогтоогдсон", "Зөрчил нотлогдсон"]
 
 
@@ -312,8 +312,8 @@ DEMO = [
     ("demo-analyst-edu", "analyst.edu", "analyst", "Шинжээч (боловсрол)", {"positions": ["POS-EDU-01"]}),
     ("demo-supervisor", "supervisor", "supervisor", "Ахлах шинжээч", {}),
     ("demo-auditor", "auditor", "auditor", "Дотоод аудитор", {}),
-    ("demo-candidate-1", "candidate.1", "candidate", "Нэр дэвшигч 1", {"candidateId": "cand-1"}),
-    ("demo-candidate-5", "candidate.5", "candidate", "Нэр дэвшигч 5", {"candidateId": "cand-5"}),
+    ("demo-candidate-1", "candidate.1", "candidate", "Горилогч 1", {"candidateId": "cand-1"}),
+    ("demo-candidate-5", "candidate.5", "candidate", "Горилогч 5", {"candidateId": "cand-5"}),
 ]
 
 if __name__ == "__main__":
